@@ -1,0 +1,169 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block content %}
+<div class="bulk-upload-container">
+    <h1>🔧 Fix Quotes Without Images</h1>
+    
+    <div class="help-text">
+        <strong>💡 How it works:</strong> Upload image files and the system will automatically match them with quotes that don't have images. 
+        Matching is done by comparing image filenames with quote titles and text.
+    </div>
+    
+    {% if quotes_without_images %}
+        <div class="quotes-list">
+            <h3>📝 Quotes without images ({{ quotes_without_images.count }}):</h3>
+            <div class="quotes-grid">
+                {% for quote in quotes_without_images %}
+                    <div class="quote-item">
+                        <strong>{{ quote.title }}</strong><br>
+                        <em>"{{ quote.quote_text|truncatechars:100 }}"</em><br>
+                        <small>Author: {{ quote.quote_author|default:"Unknown" }}</small>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-section">
+                <h3>🖼️ Upload Images</h3>
+                <p>Select image files that correspond to the quotes above:</p>
+                
+                <div class="file-upload-area">
+                    <input type="file" name="image_files" id="id_image_files" multiple accept=".webp,.jpg,.jpeg,.png">
+                    <br>
+                    <small>Select all image files that should be matched with quotes. The system will try to match them automatically.</small>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="default">Upload and Fix Quotes</button>
+                <a href="../" class="button">Back to Quotes</a>
+            </div>
+        </form>
+    {% else %}
+        <div class="success-message">
+            <h3>✅ All quotes have images!</h3>
+            <p>There are no quotes without images to fix.</p>
+            <a href="../" class="button">Back to Quotes</a>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+.bulk-upload-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.help-text {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid #007cba;
+}
+
+.quotes-list {
+    margin-bottom: 30px;
+}
+
+.quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.quote-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.quote-item strong {
+    color: #333;
+    font-size: 14px;
+}
+
+.quote-item em {
+    color: #666;
+    font-size: 13px;
+    display: block;
+    margin: 8px 0;
+}
+
+.quote-item small {
+    color: #999;
+    font-size: 12px;
+}
+
+.form-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.form-section h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.file-upload-area {
+    margin-top: 15px;
+}
+
+.file-upload-area input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #ddd;
+    border-radius: 5px;
+    background: #f9f9f9;
+}
+
+.form-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.form-actions .button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 0 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    background: #f8f9fa;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.form-actions .default {
+    background: #007cba;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-weight: bold;
+}
+
+.success-message {
+    text-align: center;
+    padding: 40px;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 5px;
+    color: #155724;
+}
+
+.success-message h3 {
+    margin-top: 0;
+    color: #155724;
+}
+</style>
+{% endblock %} 

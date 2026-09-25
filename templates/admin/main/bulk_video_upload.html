@@ -1,0 +1,273 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <!-- Title is rendered by Django admin automatically via context 'title' -->
+    
+    <div class="help-section" style="background: #f8f9fa; padding: 15px; margin: 20px 0; border-radius: 5px;">
+        <h3>📋 Instructions</h3>
+        <ul>
+            <li><strong>Video files:</strong> Supported formats: .mp4, .mov, .avi, .mkv, .webm (max 100MB each)</li>
+            <li><strong>Preview images:</strong> Supported formats: .webp, .jpg, .jpeg, .png (max 10MB each)</li>
+            <li><strong>File naming:</strong> Preview images should have the same name as videos (e.g., video1.mp4 + video1.webp)</li>
+            <li><strong>Limits:</strong> No strict app limit. Large batches may be limited by server/proxy. Recommended ≤ 1000 files per request for stability.</li>
+            <li><strong>Categories JSON (optional):</strong> Provide a JSON file or paste JSON to assign categories and an explicit preview per file. <strong>Preview must be .webp</strong>. Example:
+                <pre style="background:#eef;padding:8px;border-radius:4px;margin-top:6px;">[
+  {"file": "People_Outdoors_Travel.mp4", "categories": ["People"], "preview": "People_Outdoors_Travel.webp"},
+  {"file": "Lake_Waterfall_Mountains.mp4", "categories": ["Lake", "Snow"], "preview": "Lake_Waterfall_Mountains.webp"}
+]</pre>
+            </li>
+        </ul>
+    </div>
+    
+    <form id="bulk-upload-form" method="post" enctype="multipart/form-data" style="margin-top: 2em;">
+        {% csrf_token %}
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="id_video_files">Video and preview files:</label>
+                <input type="file" 
+                       name="video_files" 
+                       id="id_video_files" 
+                       multiple 
+                       accept="video/*,image/*">
+                <p class="help">Select all video files and their corresponding .webp preview images together. The preview image must have the same name as the video, but with the .webp extension. Maximum 500 files per upload.</p>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.default_seo.label_tag }}
+                {{ form.default_seo }}
+                {% if form.default_seo.help_text %}
+                    <p class="help">{{ form.default_seo.help_text }}</p>
+                {% endif %}
+                {% if form.default_seo.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.default_seo.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.categories.label_tag }}
+                {{ form.categories }}
+                {% if form.categories.help_text %}
+                    <p class="help">{{ form.categories.help_text }}</p>
+                {% endif %}
+                {% if form.categories.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.categories.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+
+        <fieldset style="margin:16px 0;">
+            <legend>Per-file Categories (optional)</legend>
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.categories_json_file.label_tag }}
+                    {{ form.categories_json_file }}
+                    {% if form.categories_json_file.help_text %}
+                        <p class="help">{{ form.categories_json_file.help_text }}</p>
+                    {% endif %}
+                    {% if form.categories_json_file.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.categories_json_file.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.categories_json_text.label_tag }}
+                    {{ form.categories_json_text }}
+                    {% if form.categories_json_text.help_text %}
+                        <p class="help">{{ form.categories_json_text.help_text }}</p>
+                    {% endif %}
+                    {% if form.categories_json_text.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.categories_json_text.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </fieldset>
+        
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.set_active }}
+                {{ form.set_active.label_tag }}
+                {% if form.set_active.help_text %}
+                    <p class="help">{{ form.set_active.help_text }}</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="submit-row">
+            <button id="upload-btn" type="submit" class="default">Upload Videos</button>
+            <a href="../" class="button">Back to Video List</a>
+        </div>
+    </form>
+    
+    <!-- Upload progress overlay -->
+    <div id="upload-overlay" class="upload-overlay" style="display:none;">
+        <div class="upload-card">
+            <div class="wave-loader">
+                <div class="wave"></div>
+                <div class="wave wave2"></div>
+                <div class="wave wave3"></div>
+                <div class="progress-circle">
+                    <span id="progress-percent">0%</span>
+                </div>
+            </div>
+            <div class="stats">
+                <div><strong>Files:</strong> <span id="files-count">0</span></div>
+                <div><strong>Uploaded:</strong> <span id="uploaded-size">0 MB</span> / <span id="total-size">0 MB</span></div>
+                <div><strong>Speed:</strong> <span id="speed">0 MB/s</span></div>
+                <div><strong>ETA:</strong> <span id="eta">--:--</span></div>
+            </div>
+            <div class="tip">Surfing the waves... Please keep this tab open while uploading 🌊</div>
+            <div class="submit-row" style="margin-top:12px; display:flex; gap:8px;">
+                <button id="cancel-upload" type="button" class="deletelink">Cancel upload</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        (function(){
+            const form = document.getElementById('bulk-upload-form');
+            const fileInput = document.getElementById('id_video_files');
+            const overlay = document.getElementById('upload-overlay');
+            const btn = document.getElementById('upload-btn');
+            const percentEl = document.getElementById('progress-percent');
+            const filesCountEl = document.getElementById('files-count');
+            const uploadedEl = document.getElementById('uploaded-size');
+            const totalEl = document.getElementById('total-size');
+            const speedEl = document.getElementById('speed');
+            const etaEl = document.getElementById('eta');
+            const cancelBtn = document.getElementById('cancel-upload');
+            let xhr = null;
+
+            function fmtBytes(bytes){
+                const units = ['B','KB','MB','GB','TB'];
+                let i=0; let v = bytes;
+                while(v >= 1024 && i < units.length-1){ v/=1024; i++; }
+                return v.toFixed(v>=100?0:v>=10?1:2) + ' ' + units[i];
+            }
+
+            cancelBtn && cancelBtn.addEventListener('click', function(){
+                if (xhr) { try { xhr.abort(); } catch(e){} }
+                overlay.style.display = 'none';
+                btn.disabled = false; fileInput.disabled = false;
+            });
+
+            form.addEventListener('submit', function(e){
+                const files = fileInput.files || [];
+                const jsonFileEl = document.getElementById('id_categories_json_file');
+                const jsonTextEl = document.getElementById('id_categories_json_text');
+                const hasJson = (
+                    (jsonFileEl && jsonFileEl.files && jsonFileEl.files.length > 0) ||
+                    (jsonTextEl && (jsonTextEl.value || '').trim().length > 0)
+                );
+
+                // If no files but JSON is provided, allow normal form POST without XHR/overlay
+                if (!files.length && hasJson) {
+                    return; // let browser submit the form normally
+                }
+
+                // If neither files nor JSON provided -> block with alert
+                if (!files.length && !hasJson) {
+                    e.preventDefault();
+                    alert('Please choose files to upload or provide Categories JSON.');
+                    return;
+                }
+
+                // Use XHR to track upload progress when files are present
+                e.preventDefault();
+
+                // Build FormData from the form
+                const fd = new FormData(form);
+                // Replace any existing entries for video_files to make sure all selected files are added
+                fd.delete('video_files');
+                for (let i=0; i<files.length; i++){
+                    fd.append('video_files', files[i], files[i].name);
+                }
+
+                // Compute total size
+                let total = 0; for (let i=0; i<files.length; i++) total += files[i].size;
+                filesCountEl.textContent = String(files.length);
+                totalEl.textContent = fmtBytes(total);
+                uploadedEl.textContent = '0 MB';
+                percentEl.textContent = '0%';
+                speedEl.textContent = '0 MB/s';
+                etaEl.textContent = '--:--';
+
+                // Lock UI and show overlay
+                btn.disabled = true; fileInput.disabled = true; overlay.style.display = 'flex';
+
+                xhr = new XMLHttpRequest();
+                let start = Date.now();
+                xhr.open('POST', window.location.href, true);
+                xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+
+                xhr.upload.onprogress = function(ev){
+                    if (ev.lengthComputable){
+                        const pct = Math.round((ev.loaded / ev.total) * 100);
+                        percentEl.textContent = pct + '%';
+                        uploadedEl.textContent = fmtBytes(ev.loaded);
+                        // speed
+                        const secs = (Date.now() - start) / 1000;
+                        const speed = secs > 0 ? (ev.loaded / secs) : 0;
+                        speedEl.textContent = fmtBytes(speed) + '/s';
+                        // eta
+                        const remaining = ev.total - ev.loaded;
+                        const etaSecs = speed > 0 ? Math.round(remaining / speed) : 0;
+                        const m = Math.floor(etaSecs/60).toString().padStart(2,'0');
+                        const s = (etaSecs%60).toString().padStart(2,'0');
+                        etaEl.textContent = m + ':' + s;
+                        // animate wave by setting CSS var
+                        document.documentElement.style.setProperty('--upload-pct', pct);
+                    }
+                };
+
+                xhr.onload = function(){
+                    if (xhr.status >= 200 && xhr.status < 400){
+                        // Reload page to show messages and new items
+                        window.location.href = '../?_=' + Date.now();
+                    } else {
+                        alert('Upload failed: ' + xhr.status + ' ' + xhr.statusText);
+                        overlay.style.display = 'none';
+                        btn.disabled = false; fileInput.disabled = false;
+                    }
+                };
+
+                xhr.onerror = function(){
+                    alert('Network error during upload.');
+                    overlay.style.display = 'none';
+                    btn.disabled = false; fileInput.disabled = false;
+                };
+
+                xhr.onabort = function(){
+                    overlay.style.display = 'none';
+                    btn.disabled = false; fileInput.disabled = false;
+                };
+
+                xhr.send(fd);
+            });
+        })();
+    </script>
+</div>
+{% endblock %}

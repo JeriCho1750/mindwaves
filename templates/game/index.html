@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if LANGUAGE_CODE == 'uk' %}Петля Дихання | MindWaves{% elif LANGUAGE_CODE == 'es' %}Ciclo de Respiración | MindWaves{% elif LANGUAGE_CODE == 'fr' %}Cycle de Respiration | MindWaves{% elif LANGUAGE_CODE == 'de' %}Atemschleife | MindWaves{% elif LANGUAGE_CODE == 'it' %}Ciclo del Respiro | MindWaves{% elif LANGUAGE_CODE == 'pt' %}Ciclo de Respiração | MindWaves{% elif LANGUAGE_CODE == 'nl' %}Ademlus | MindWaves{% elif LANGUAGE_CODE == 'pl' %}Pętla Oddechu | MindWaves{% else %}Breath Loop | MindWaves{% endif %}</title>
+    <meta name="description" content="{% if LANGUAGE_CODE == 'uk' %}Інтерактивна вправа з дихання для розслаблення та усвідомленості. Практикуйте ритмічне дихання, 4-7-8, бокс-бритинг та інше на тлі прекрасних природних пейзажів.{% elif LANGUAGE_CODE == 'es' %}Ejercicio de respiración interactivo para relajación y atención plena. Practica respiración rítmica, 4-7-8, respiración en caja y más con hermosos fondos naturales.{% elif LANGUAGE_CODE == 'fr' %}Exercice de respiration interactif pour la relaxation et la pleine conscience. Pratiquez la respiration rythmée, 4-7-8, respiration en boîte et plus avec de beaux arrière-plans naturels.{% elif LANGUAGE_CODE == 'de' %}Interaktive Atemübung für Entspannung und Achtsamkeit. Üben Sie getaktetes Atmen, 4-7-8, Box-Atmung und mehr mit schönen Naturhintergründen.{% elif LANGUAGE_CODE == 'it' %}Esercizio di respirazione interattivo per rilassamento e consapevolezza. Pratica respirazione a ritmo, 4-7-8, respirazione box e altro con splendidi sfondi naturali.{% elif LANGUAGE_CODE == 'pt' %}Exercício de respiração interativo para relaxamento e atenção plena. Pratique respiração ritmada, 4-7-8, respiração em caixa e mais com lindos fundos da natureza.{% elif LANGUAGE_CODE == 'nl' %}Interactieve ademhalings oefening voor ontspanning en mindfulness. Oefen getemporeerd ademhalen, 4-7-8, box-ademhaling en meer met prachtige natuurachtergronden.{% elif LANGUAGE_CODE == 'pl' %}Interaktywne ćwiczenie oddechowe dla relaksacji i uważności. Praktykuj rytmiczne oddychanie, 4-7-8, box breathing i więcej z pięknymi naturalnymi tłami.{% else %}Interactive breathing exercise for relaxation and mindfulness. Practice paced breathing, 4-7-8, box breathing and more with beautiful nature backgrounds.{% endif %}">
+    <meta name="keywords" content="{% if LANGUAGE_CODE == 'uk' %}вправа з дихання, усвідомленість, розслаблення, дихання 4-7-8, бокс-бритинг, психічне здоров'я, медитація{% elif LANGUAGE_CODE == 'es' %}ejercicio de respiración, atención plena, relajación, respiración 4-7-8, respiración en caja, salud mental, meditación{% elif LANGUAGE_CODE == 'fr' %}exercice de respiration, pleine conscience, relaxation, respiration 4-7-8, respiration en boîte, santé mentale, méditation{% elif LANGUAGE_CODE == 'de' %}atemübung, achtsamkeit, entspannung, 4-7-8 atmung, box-atemung, psychische gesundheit, meditation{% elif LANGUAGE_CODE == 'it' %}esercizio di respirazione, consapevolezza, rilassamento, respiro 4-7-8, respirazione box, salute mentale, meditazione{% elif LANGUAGE_CODE == 'pt' %}exercício de respiração, atenção plena, relaxamento, respiração 4-7-8, respiração em caixa, saúde mental, meditação{% elif LANGUAGE_CODE == 'nl' %}ademhalings oefening, mindfulness, ontspanning, 4-7-8 ademhaling, box-ademhaling, mentale gezondheid, meditatie{% elif LANGUAGE_CODE == 'pl' %}ćwiczenie oddechowe, uważność, relaksacja, oddychanie 4-7-8, box breathing, zdrowie psychiczne, medytacja{% else %}breathing exercise, mindfulness, relaxation, 4-7-8 breathing, box breathing, mental health, meditation{% endif %}">
+    <link rel="stylesheet" href="{% static 'game/css/game.css' %}">
+</head>
+<body>
+    <div id="scene-poster" class="scene-poster" aria-hidden="true"></div>
+    <video id="scene-video-a" class="scene-video" autoplay loop muted playsinline preload="metadata"></video>
+    <video id="scene-video-b" class="scene-video" autoplay loop muted playsinline preload="metadata"></video>
+
+    <div id="scene-loader" class="scene-loader" aria-hidden="true">
+        <div class="loader-symbol"></div>
+    </div>
+    <div id="app">
+        <header class="top">
+            <div class="brand">
+                <div class="title" data-i18n="title">Breath Loop</div>
+            </div>
+
+            <div class="controls">
+                <label class="select">
+                    <span class="select-label" data-i18n="mode">Mode</span>
+                    <select id="mode" class="select-input">
+                        <option value="manual" selected>Manual</option>
+                        <option value="paced">Paced</option>
+                    </select>
+                </label>
+                <label class="select">
+                    <span class="select-label" data-i18n="practice">Practice</span>
+                    <select id="practice" class="select-input">
+                        <option value="free">Free (hold-based)</option>
+                        <option value="4-4">4–4 (inhale 4, exhale 4)</option>
+                        <option value="4-6" selected>4–6 (calming)</option>
+                        <option value="6-2-8">6–2–8 (inhale–hold–exhale)</option>
+                        <option value="4-7-8">4–7–8</option>
+                        <option value="5-5">5–5 (coherent)</option>
+                    </select>
+                </label>
+                <label class="select">
+                    <span class="select-label" data-i18n="scene">Scene</span>
+                    <select id="scene" class="select-input">
+                        <option value="ocean" selected>Ocean</option>
+                        <option value="forest">Forest</option>
+                        <option value="meadow">Meadow</option>
+                        <option value="rain">Rain</option>
+                        <option value="fire">Fire</option>
+                        <option value="river">River</option>
+                    </select>
+                </label>
+            </div>
+        </header>
+
+        <main class="center">
+            <section class="breath">
+                <div id="ring" class="ring" aria-hidden="true">
+                    <div id="orb" class="orb"></div>
+                </div>
+
+                <div class="actions-under">
+                    <a href="/{% firstof LANGUAGE_CODE 'en' %}/" class="btn" data-i18n="home" title="Back to MindWaves">Home</a>
+                    <button id="manual" class="btn" data-i18n="help">Help</button>
+                    <button id="settings" class="btn" data-i18n="settings">Settings</button>
+                    <button id="mute" class="btn" aria-pressed="true" data-i18n="muted">Muted</button>
+                    <button id="pace" class="btn" data-i18n="start">Start</button>
+                    <button id="reset" class="btn" data-i18n="reset">Reset</button>
+                </div>
+
+                <div class="readout">
+                    <div id="phase" class="phase" data-i18n="ready">Ready</div>
+                    <div class="time">
+                        <span id="seconds" class="seconds">0.0</span>
+                        <span class="unit">s</span>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="label" data-i18n="inhale">Inhale</div>
+                            <div id="inhale-last" class="value">-</div>
+                        </div>
+                        <div class="stat">
+                            <div class="label" data-i18n="exhale">Exhale</div>
+                            <div id="exhale-last" class="value">-</div>
+                        </div>
+                        <div class="stat">
+                            <div class="label" data-i18n="cycles">Cycles</div>
+                            <div id="cycles" class="value">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="label" data-i18n="session">Session</div>
+                            <div id="session" class="value">0:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile">
+                    <button id="hold" class="hold" data-i18n="hold">Hold</button>
+                </div>
+
+                <div id="hint" class="hint" data-i18n="hint" style="display: none;">
+                    Hold Space to inhale. Release. Hold again to exhale.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Intro Modal -->
+    <div id="intro-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-i18n="close">&times;</button>
+            <h2 data-i18n="intro_title">Welcome</h2>
+            <div class="manual-section">
+                <h3 data-i18n="intro_rhythm_title">Which rhythm is for what</h3>
+                <p data-i18n="intro_rhythm_text">4–6 is calming. 4–4 is balancing. 4–7–8 is deep relaxation. 5–5 is coherent breathing.</p>
+            </div>
+            <div class="manual-section">
+                <h3 data-i18n="intro_howto_title">How to use</h3>
+                <p data-i18n="intro_howto_text">Choose Mode, Practice and Scene. Press Start. In Manual mode hold Space (or Hold button) to inhale and release to exhale.</p>
+            </div>
+            <div class="manual-section">
+                <h3 data-i18n="intro_settings_title">Settings</h3>
+                <p data-i18n="intro_settings_text">Video toggles the background. Sound toggles audio. Metronome adds gentle second ticks and a cue on phase changes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manual Modal -->
+    <div id="manual-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-i18n="close">&times;</button>
+            <h2 data-i18n="manual_title">How to Use Breath Loop</h2>
+            <div class="manual-section">
+                <h3 data-i18n="manual_modes">Modes</h3>
+                <p><strong data-i18n="manual_manual">Manual:</strong> <span data-i18n="manual_manual_desc">Press and hold Space (or Hold button on mobile) to inhale. Release to exhale. You control the rhythm.</span></p>
+                <p><strong data-i18n="manual_paced">Paced:</strong> <span data-i18n="manual_paced_desc">The app guides you through breathing cycles automatically. Choose a practice (4-4, 4-6, 4-7-8, etc.) and follow the visual guide.</span></p>
+            </div>
+            <div class="manual-section">
+                <h3 data-i18n="manual_controls">Controls</h3>
+                <ul>
+                    <li><strong>Start/Stop:</strong> <span data-i18n="manual_start_desc">Begins or ends your breathing session. Starts video, sound, and breathing animation.</span></li>
+                    <li><strong>Reset:</strong> <span data-i18n="manual_reset_desc">Clears all timers, cycles, and returns to initial state.</span></li>
+                    <li><strong>Space:</strong> <span data-i18n="manual_space_desc">In Manual mode: hold to inhale, release to exhale.</span></li>
+                </ul>
+            </div>
+            <div class="manual-section">
+                <h3 data-i18n="manual_practices">Breathing Practices</h3>
+                <ul>
+                    <li><strong>4-4:</strong> <span data-i18n="manual_44_desc">Equal breathing. Good for balance and focus.</span></li>
+                    <li><strong>4-6:</strong> <span data-i18n="manual_46_desc">Longer exhale. Calming, reduces anxiety.</span></li>
+                    <li><strong>4-7-8:</strong> <span data-i18n="manual_478_desc">Deep relaxation. Inhale 4, hold 7, exhale 8.</span></li>
+                    <li><strong>5-5:</strong> <span data-i18n="manual_55_desc">Coherent breathing. Heart rate variability training.</span></li>
+                </ul>
+            </div>
+            <div class="manual-section">
+                <h3 data-i18n="intro_rhythm_title">Which rhythm is for what</h3>
+                <p data-i18n="intro_rhythm_text">4–6 is calming. 4–4 is balancing. 4–7–8 is deep relaxation. 5–5 is coherent breathing.</p>
+            </div>
+            <div class="manual-section">
+                <h3 data-i18n="intro_settings_title">Settings</h3>
+                <p data-i18n="intro_settings_text">Video toggles the background. Sound toggles audio. Metronome adds gentle second ticks and a cue on phase changes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-i18n="close">&times;</button>
+            <h2 data-i18n="settings_title">Settings</h2>
+            
+            <div class="settings-section">
+                <label class="settings-label">
+                    <span data-i18n="settings_language">Language</span>
+                    <select id="settings-language" class="settings-select">
+                        <option value="en">English</option>
+                        <option value="de">Deutsch</option>
+                        <option value="fr">Français</option>
+                        <option value="es">Español</option>
+                        <option value="it">Italiano</option>
+                        <option value="pt">Português</option>
+                        <option value="nl">Nederlands</option>
+                        <option value="pl">Polski</option>
+                        <option value="uk">Українська</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="settings-section">
+                <label class="settings-toggle">
+                    <input type="checkbox" id="settings-video" checked>
+                    <span class="toggle-slider"></span>
+                    <span data-i18n="settings_video">Video Background</span>
+                </label>
+                <p class="settings-hint" data-i18n="settings_video_hint">Show animated nature scenes as background</p>
+            </div>
+            
+            <div class="settings-section">
+                <label class="settings-toggle">
+                    <input type="checkbox" id="settings-audio">
+                    <span class="toggle-slider"></span>
+                    <span data-i18n="settings_audio">Sound</span>
+                </label>
+                <p class="settings-hint" data-i18n="settings_audio_hint">Play ambient tones during breathing</p>
+            </div>
+
+            <div class="settings-section">
+                <label class="settings-toggle">
+                    <input type="checkbox" id="settings-metronome">
+                    <span class="toggle-slider"></span>
+                    <span data-i18n="settings_metronome">Metronome</span>
+                </label>
+                <p class="settings-hint" data-i18n="settings_metronome_hint">Gentle ticks each second and a cue on phase change</p>
+            </div>
+            
+            <div class="settings-section">
+                <label class="settings-toggle">
+                    <input type="checkbox" id="settings-gradient" checked>
+                    <span class="toggle-slider"></span>
+                    <span data-i18n="settings_gradient">Gradient Background</span>
+                </label>
+                <p class="settings-hint" data-i18n="settings_gradient_hint">Show animated gradient when video is off</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'game/js/i18n.js' %}"></script>
+    <script>window.BREATHLOOP_ASSET_BASE = "{{ breathloop_asset_base }}";</script>
+    <script src="{% static 'game/js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load site_text %}
+
+{% block title %}{% site_text 'support.meta.title' default='Support MindWaves' %}{% endblock %}
+{% block seo_h1 %}{% site_text 'support.meta.h1' default='Keep this space alive' %}{% endblock %}
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}{% site_text 'support.meta.description' default='MindWaves is a small independent project. If this space helps you, your support keeps it online.' %}{% endblock %}
+{% block meta_keywords %}{% site_text 'support.meta.keywords' default='support mindwaves, donate, ko-fi, independent project, mental wellness' %}{% endblock %}
+
+{% block og_title %}{% site_text 'support.og.title' default='Keep this space alive — MindWaves' %}{% endblock %}
+{% block og_description %}{% site_text 'support.og.description' default='If MindWaves helps you, your support keeps it online.' %}{% endblock %}
+{% block og_image %}https://{{ request.get_host }}{% static 'images/og-about-1200x630.jpg' %}{% endblock %}
+
+{% block twitter_title %}{% site_text 'support.twitter.title' default='Keep this space alive — MindWaves' %}{% endblock %}
+{% block twitter_description %}{% site_text 'support.twitter.description' default='Support MindWaves on Ko-fi.' %}{% endblock %}
+{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-about-1200x630.jpg' %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+  "name": "{% site_text 'support.meta.title' default='Support MindWaves'|escapejs %}",
+  "description": "{% site_text 'support.meta.description' default='MindWaves is a small independent project. If this space helps you, your support keeps it online.'|striptags|escapejs %}",
+  "url": "https://{{ request.get_host }}{{ request.path }}",
+  "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+  "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+  "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .support-section { padding: 120px 0 60px; min-height: 100svh; background: linear-gradient(180deg, #3a1c71 0%, #d76d77 45%, #ffaf7b 100%); color: #fff; }
+  .support-card { max-width: 900px; margin: 0 auto; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); padding: 26px 24px; backdrop-filter: blur(16px); }
+  .support-card h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.2; }
+  .support-lead { font-size: 1.08rem; opacity: 0.95; line-height: 1.7; margin: 0 0 16px; }
+  .support-body { line-height: 1.85; font-size: 1.02rem; opacity: 0.98; }
+  .support-body p { margin: 0 0 14px; }
+  .support-actions { margin-top: 18px; display: flex; justify-content: center; }
+  .support-actions a { margin: 0 auto; }
+  .support-note { margin-top: 10px; opacity: 0.9; font-size: 0.95rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="support-section">
+  <div class="container">
+    <div class="support-card">
+      <h1>{% site_text 'support.page.title' default='Keep this space alive' %}</h1>
+      <p class="support-lead">{% site_text 'support.page.lead' default='MindWaves is a small independent project. If this space helps you slow down or feel a little calmer, your support keeps it online.' %}</p>
+
+      <div class="support-body">
+        <p>{% site_text 'support.page.p1' default="There are no ads, no sponsors, and no algorithms here. Just a quiet corner of the internet." %}</p>
+        <p>{% site_text 'support.page.p2' default="Hosting, maintenance, and development cost real money. If you have the desire and ability, supporting MindWaves helps keep this space available for you and for others." %}</p>
+      </div>
+
+      <div class="support-actions">
+        <a class="mw-donate-btn" href="https://ko-fi.com/D1D61FYB5A" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','donate_click',{event_category:'engagement', event_label:'support_page_primary', method:'kofi'});}">{% site_text 'support.page.cta' default='Keep this space alive' %}</a>
+      </div>
+
+      <div class="support-note">{% site_text 'support.page.note' default='Monthly or one-time support. No pressure — thank you for being here.' %}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

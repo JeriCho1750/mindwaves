@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load site_text %}
+{% load translations %}
+
+{% block title %}{% site_text 'articles.list.meta.title' default='Articles | MindWaves' %}{% endblock %}
+{% block meta_description %}{% site_text 'articles.list.meta.description' default='Thoughts, psychology notes, stories and tales from MindWaves.' %}{% endblock %}
+{% block meta_keywords %}{% site_text 'articles.list.meta.keywords' default='articles, psychology, stories, mindwaves' %}{% endblock %}
+{% block robots %}index, follow{% endblock %}
+{% block og_title %}{% site_text 'articles.list.og.title' default='Articles | MindWaves' %}{% endblock %}
+{% block og_description %}{% site_text 'articles.list.og.description' default='Thoughts, psychology notes, stories and tales from MindWaves.' %}{% endblock %}
+{% block og_image %}https://{{ request.get_host }}{% static 'images/og-articles-1200x630.jpg' %}{% endblock %}
+{% block twitter_title %}{% site_text 'articles.list.twitter.title' default='Articles | MindWaves' %}{% endblock %}
+{% block twitter_description %}{% site_text 'articles.list.twitter.description' default='Thoughts, psychology notes, stories and tales from MindWaves.' %}{% endblock %}
+{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-articles-1200x630.jpg' %}{% endblock %}
+
+{% block seo_h1 %}{% site_text 'articles.list.title' default='Articles' %} — {% site_text 'articles.list.subtitle' default='Notes, thoughts and stories for a calmer mind.' %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+      "url": "https://{{ request.get_host }}{{ request.path }}",
+      "name": "{% site_text 'articles.list.meta.title' default='Articles | MindWaves' %}",
+      "description": "{% site_text 'articles.list.meta.description' default='Thoughts, psychology notes, stories and tales from MindWaves.' %}",
+      "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+      "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+      "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}",
+      "mainEntity": {"@id": "https://{{ request.get_host }}{{ request.path }}#itemlist"}
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#itemlist",
+      "itemListElement": [
+        {% for a in articles %}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.counter }},
+          "url": "https://{{ request.get_host }}{% url 'main:article_detail' slug=a.slug %}"
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="articles-fixed-bg" aria-hidden="true"></div>
+<section class="articles-gallery">
+
+  <div class="container">
+    <div class="gallery-description">
+      <p>{% site_text 'articles.list.subtitle' default='Notes, thoughts and stories for a calmer mind.' %}</p>
+    </div>
+
+    <div class="gallery-grid articles-grid">
+      {% for a in articles %}
+        {% trans_field a 'title' as t_title %}
+        {% trans_field a 'cover_alt' as t_cover_alt %}
+        {% trans_field a 'excerpt' as t_excerpt %}
+        {% if not t_excerpt %}{% trans_field a 'content' as t_content %}{% endif %}
+        <a href="{% url 'main:article_detail' slug=a.slug %}" class="article-card">
+          <div class="article-thumb-wrap">
+            {% if a.cover_image %}
+              <img src="{{ a.cover_image.url }}" alt="{% if t_cover_alt %}{{ t_cover_alt }}{% elif a.cover_alt %}{{ a.cover_alt }}{% else %}{{ t_title|default:a.title }}{% endif %}" class="article-thumb" loading="lazy" decoding="async" fetchpriority="low"/>
+            {% else %}
+              <div class="article-thumb placeholder"></div>
+            {% endif %}
+          </div>
+          <div class="article-body">
+            <h2 class="article-title" data-mw-model="articlepost" data-mw-id="{{ a.id }}" data-mw-field="title">{{ t_title|default:a.title }}</h2>
+            <div class="article-excerpt ck-content" data-mw-model="articlepost" data-mw-id="{{ a.id }}" data-mw-field="excerpt" data-mw-rich="1">{% if t_excerpt %}{{ t_excerpt|safe }}{% elif t_content %}{{ t_content|truncatewords_html:40|safe }}{% else %}{{ a.excerpt|default:a.content|truncatewords_html:40|safe }}{% endif %}</div>
+          </div>
+        </a>
+      {% empty %}
+        <p class="empty-text">{% site_text 'empty.articles' default='No articles yet' %}.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include 'includes/category_filter.html' %}
+{% endblock %}
+
+{% block extra_css %}
+{# CKEditor styles are now loaded globally in base.html #}
+<style>
+  .articles-fixed-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);
+    pointer-events: none;
+  }
+  .articles-gallery {
+    padding: 120px 0 60px;
+    min-height: 100svh;
+    position: relative;
+    z-index: 1;
+
+    background: transparent;
+  }
+
+  .gallery-description {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: -30px;
+    margin-bottom: 16px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  }
+
+  .gallery-description p { margin: 0; color: rgba(255, 255, 255, 0.92); }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+  /* Card style unified with other pages (white cards on gradient bg) */
+  .article-card { background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10); transition: transform .2s ease, box-shadow .2s ease; color: inherit; text-decoration: none; display: flex; flex-direction: column; }
+  @media (hover: hover) { .article-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14); } }
+
+  .article-thumb-wrap { width: 100%; aspect-ratio: 16/9; background: #0b0e12; }
+  .article-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .article-thumb.placeholder { background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+
+  .article-body { padding: 14px 16px 16px 16px; color: #222; }
+  .article-meta { font-size: .82rem; opacity: .7; margin-bottom: 6px; }
+  .article-title { font-size: 1.12rem; margin: 4px 0 6px; font-weight: 700; }
+  /* Let CKEditor control excerpt styling via .ck-content */
+
+  .empty-text { color:#fff; opacity:.9 }
+
+  @media (max-width: 1000px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .articles-gallery { padding: 90px 0 36px; } .gallery-grid { grid-template-columns: 1fr; gap: 12px; } }
+</style>
+{% endblock %}

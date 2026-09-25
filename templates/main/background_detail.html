@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load site_text %}
+
+{% block title %}{% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %} - Background Image | MindWaves{% endblock %}
+
+{% block meta_description %}Beautiful background image: {% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %}. Find inspiration and visual therapy on MindWaves.{% endblock %}
+
+{% block meta_keywords %}background images, visual therapy, inspiration, mindfulness, {% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title as bg_title %}{{ bg_title|lower }}{% endblock %}
+
+{% block og_title %}{% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %} - Background Image{% endblock %}
+
+{% block og_description %}Beautiful background image: {% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %}. Find inspiration and visual therapy.{% endblock %}
+
+{% block og_image %}https://{{ request.get_host }}{{ background.image.url }}{% endblock %}
+
+{% block twitter_title %}{% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %} - Background Image{% endblock %}
+
+{% block twitter_description %}Beautiful background image: {% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %}. Find inspiration and visual therapy.{% endblock %}
+
+{% block twitter_image %}https://{{ request.get_host }}{{ background.image.url }}{% endblock %}
+
+{% block seo_h1_container %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .background-detail-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .background-image {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 10px;
+        margin: 20px 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .background-title {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    
+    .breadcrumb {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #666;
+    }
+    
+    .breadcrumb a {
+        color: #667eea;
+        text-decoration: none;
+    }
+    
+    .breadcrumb a:hover {
+        text-decoration: underline;
+    }
+    
+    .image-info {
+        margin: 20px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .download-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        margin-top: 20px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    @media (max-width: 768px) {
+        .background-detail-container {
+            margin: 20px auto;
+            padding: 15px;
+        }
+        
+        .background-title {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Structured Data for Background Image -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+            "url": "https://{{ request.get_host }}{{ request.path }}",
+            "name": "{% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title|escapejs %}",
+            "description": "Beautiful background image for inspiration and visual therapy",
+            "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+            "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+            "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+        },
+        {
+            "@type": "ImageObject",
+            "@id": "https://{{ request.get_host }}{{ request.path }}#imageobject",
+            "name": "{% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title|escapejs %}",
+            "description": "Beautiful background image for inspiration and visual therapy",
+            "image": "https://{{ request.get_host }}{{ background.image.url }}",
+            "url": "https://{{ request.get_host }}{{ request.path }}",
+            "datePublished": "{{ background.created_at|date:'c' }}",
+            "mainEntityOfPage": {"@id": "https://{{ request.get_host }}{{ request.path }}#webpage"},
+            "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+            "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+            "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+        }
+    ]
+}
+</script>
+
+<div class="background-detail-container">
+    <div class="breadcrumb">
+        <a href="{% url 'main:home' %}">{% site_text 'breadcrumbs.home' default='Home' %}</a> > 
+        <a href="{% url 'main:home' %}">{% site_text 'breadcrumbs.backgrounds' default='Backgrounds' %}</a> > 
+        {% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %}
+    </div>
+    
+    <h1 class="background-title">{% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %}</h1>
+    
+    <img src="{{ background.image.url }}" alt="{% site_text 'background.'|add:background.pk|stringformat:'s'|add:'.title' default=background.title %}" class="background-image" loading="eager" decoding="async" fetchpriority="high" width="{{ background.image.width }}" height="{{ background.image.height }}">
+    
+    <div class="image-info">
+        <p><strong>{% site_text 'background.labels.blur_intensity' default='Blur Intensity:' %}</strong> {{ background.blur_intensity }}px</p>
+        <p><strong>{% site_text 'background.labels.added' default='Added:' %}</strong> {{ background.created_at|date:"F j, Y" }}</p>
+    </div>
+    
+    <a href="{{ background.image.url }}" download class="download-btn">{% site_text 'background.download' default='Download Image' %}</a>
+</div>
+{% endblock %} 

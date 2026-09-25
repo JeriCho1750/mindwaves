@@ -1,0 +1,454 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+{% load site_text %}
+{% load guide_tags %}
+
+{% block title %}{% site_text 'guide.7days.title' default='7 Days to Calm' %} | MindWaves{% endblock %}
+
+{% block description %}{% site_text 'guide.7days.description' default='A practical guide to finding calm in 7 days. Genuine practices that work.' %}{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Fixed gradient background matching other pages */
+.guide-fixed-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);
+    pointer-events: none;
+}
+
+.guide-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 120px 20px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.guide-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    color: #333;
+}
+
+.guide-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.guide-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 15px;
+    color: #1a1a2e;
+}
+
+.guide-subtitle {
+    font-size: 1.2rem;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.email-capture-box {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 16px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    color: #fff;
+}
+
+.email-capture-title {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.email-capture-text {
+    opacity: 0.9;
+    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.email-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.email-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.email-input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.email-input:focus {
+    outline: none;
+    border-color: rgba(255,255,255,0.4);
+}
+
+.submit-btn {
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.consent-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.consent-checkbox input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+.honest-offer {
+    background: rgba(100,150,100,0.1);
+    border-left: 3px solid rgba(100,200,100,0.5);
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 0.9rem;
+    border-radius: 0 8px 8px 0;
+    color: #444;
+}
+
+.honest-offer strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #2a5a2a;
+}
+
+.form-message {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+}
+
+.form-message.success {
+    background: rgba(100,200,100,0.15);
+    border: 1px solid rgba(100,200,100,0.3);
+    color: #2a5a2a;
+    display: block;
+}
+
+.form-message.error {
+    background: rgba(200,100,100,0.15);
+    border: 1px solid rgba(200,100,100,0.3);
+    color: #5a2a2a;
+    display: block;
+}
+
+.guide-content {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: #444;
+}
+
+.guide-content h2 {
+    font-weight: 300;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #1a1a2e;
+}
+
+.guide-content p {
+    margin-bottom: 20px;
+}
+
+.pdf-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: rgba(100,150,200,0.2);
+    border: 1px solid rgba(100,150,200,0.4);
+    border-radius: 8px;
+    color: #2a4a6a;
+    text-decoration: none;
+    margin: 16px 0;
+    transition: background 0.2s;
+}
+
+.pdf-download:hover {
+    background: rgba(100,150,200,0.3);
+}
+
+.success-state {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.disclaimer {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    color: #666;
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+.pdf-language-selector {
+    margin: 20px 0;
+    padding: 16px;
+    background: rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.pdf-language-selector label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.pdf-language-selector select {
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 6px;
+    color: #333;
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+.pdf-language-selector select:focus {
+    outline: none;
+    border-color: rgba(100,150,200,0.5);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="guide-fixed-bg"></div>
+<div class="guide-wrapper">
+    <div class="guide-card">
+        <div class="guide-header">
+            <h1 class="guide-title">{% site_text 'guide.7days.title' default='7 Days to Calm' %}</h1>
+            <p class="guide-subtitle">{% site_text 'guide.7days.subtitle' default='A practical guide to finding calm in just one week. No spam, just genuine practices that work.' %}</p>
+        </div>
+
+        <div class="guide-content">
+            {{ guide_content|safe }}
+        </div>
+
+        <div class="honest-offer">
+            <strong>{% site_text 'guide.7days.offer.title' default='What you get:' %}</strong>
+            {% site_text 'guide.7days.offer.text' default='Daily micro-practices (5-10 min), science-backed techniques, printable tracking sheet, unsubscribe anytime.' %}
+        </div>
+
+        {% if not has_access %}
+        <div class="email-capture-box" id="email-capture">
+            <h3 class="email-capture-title">{% site_text 'guide.7days.cta.title' default='Get the Guide' %}</h3>
+            <p class="email-capture-text">{% site_text 'guide.7days.cta.text' default='Enter your email to receive the 7 Days to Calm guide as a printable PDF.' %}</p>
+            
+            <form id="guide-form" method="POST" action="{% url 'main:newsletter_subscribe' %}" onsubmit="return handleFormSubmit(event)">
+                {% csrf_token %}
+                <input type="hidden" name="source" value="7days_guide">
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+                
+                <div class="email-form">
+                    <input type="email" name="email" class="email-input" placeholder="{% site_text 'guide.7days.email.placeholder' default='your@email.com' %}" required>
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        {% site_text 'guide.7days.submit' default='Get Access' %}
+                    </button>
+                </div>
+                
+                <label class="consent-checkbox">
+                    <input type="checkbox" name="consent" value="1" required>
+                    <span>{% site_text 'guide.7days.consent' default='I agree to receive the guide and occasional updates. Unsubscribe anytime.' %}</span>
+                </label>
+            </form>
+            
+            <div id="form-message" class="form-message"></div>
+        </div>
+
+        <div class="success-state" id="success-state" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h3>{% site_text 'guide.7days.success.title' default="Thank you!" %}</h3>
+            <p>{% site_text 'guide.7days.success.text' default="Please check your email to confirm your subscription. If you don't see the email within a few minutes, check your spam/junk folder." %}</p>
+        </div>
+        {% endif %}
+
+        {% if has_access %}
+        <div class="success-state">
+            <h3>{% site_text 'guide.7days.download.title' default='Your guide is ready!' %}</h3>
+            <div class="pdf-language-selector">
+                <label for="pdf-lang">{% site_text 'guide.7days.language' default='Choose PDF language:' %}</label>
+                <select id="pdf-lang" onchange="updatePdfLink()">
+                    <option value="en" {% if current_lang == 'en' %}selected{% endif %}>English</option>
+                    <option value="de" {% if current_lang == 'de' %}selected{% endif %}>Deutsch</option>
+                    <option value="es" {% if current_lang == 'es' %}selected{% endif %}>Español</option>
+                    <option value="fr" {% if current_lang == 'fr' %}selected{% endif %}>Français</option>
+                    <option value="it" {% if current_lang == 'it' %}selected{% endif %}>Italiano</option>
+                    <option value="nl" {% if current_lang == 'nl' %}selected{% endif %}>Nederlands</option>
+                    <option value="pl" {% if current_lang == 'pl' %}selected{% endif %}>Polski</option>
+                    <option value="pt" {% if current_lang == 'pt' %}selected{% endif %}>Português</option>
+                    <option value="uk" {% if current_lang == 'uk' %}selected{% endif %}>Українська</option>
+                </select>
+            </div>
+            
+            <a id="pdf-download-link" href="{% if guide_asset.pdf_en %}{{ guide_asset.pdf_en.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-en.pdf' %}{% endif %}" class="pdf-download" download>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                {% site_text 'guide.7days.download' default='Download PDF' %}
+            </a>
+        </div>
+        {% endif %}
+
+        <p class="disclaimer">
+            {% site_text 'guide.7days.disclaimer' default='This guide is for informational purposes only and does not replace professional mental health support.' %}
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function handleFormSubmit(event) {
+    event.preventDefault();
+    
+    const form = event.target;
+    const btn = document.getElementById('submit-btn');
+    const originalText = btn.textContent;
+    const messageEl = document.getElementById('form-message');
+    
+    // Honeypot check
+    const hpField = form.querySelector('[name="website"]');
+    if (hpField && hpField.value) {
+        return false;
+    }
+    
+    // Validation
+    const email = form.querySelector('[name="email"]').value;
+    const consent = form.querySelector('[name="consent"]').checked;
+    
+    if (!email || !consent) {
+        messageEl.textContent = '{% site_text "guide.7days.error.required" default="Please enter your email and accept the terms." %}';
+        messageEl.className = 'form-message error';
+        return false;
+    }
+    
+    btn.disabled = true;
+    btn.textContent = '{% site_text "guide.7days.sending" default="Sending..." %}';
+    messageEl.className = 'form-message';
+    messageEl.textContent = '';
+    
+    const formData = new FormData(form);
+    
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': form.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.json().then(data => {
+                throw new Error(data.error || data.message || 'Server error: ' + response.status);
+            }).catch(() => {
+                throw new Error('Server error: ' + response.status);
+            });
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            document.getElementById('email-capture').style.display = 'none';
+            document.getElementById('success-state').style.display = 'block';
+        } else {
+            throw new Error(data.message || 'Subscription failed');
+        }
+    })
+    .catch(error => {
+        messageEl.textContent = error.message || '{% site_text "guide.7days.error.generic" default="Something went wrong. Please try again." %}';
+        messageEl.className = 'form-message error';
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.textContent = originalText;
+    });
+    
+    return false;
+}
+
+const pdfUrls = {
+    en: "{% if guide_asset.pdf_en %}{{ guide_asset.pdf_en.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-en.pdf' %}{% endif %}",
+    de: "{% if guide_asset.pdf_de %}{{ guide_asset.pdf_de.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-de.pdf' %}{% endif %}",
+    es: "{% if guide_asset.pdf_es %}{{ guide_asset.pdf_es.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-es.pdf' %}{% endif %}",
+    fr: "{% if guide_asset.pdf_fr %}{{ guide_asset.pdf_fr.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-fr.pdf' %}{% endif %}",
+    it: "{% if guide_asset.pdf_it %}{{ guide_asset.pdf_it.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-it.pdf' %}{% endif %}",
+    nl: "{% if guide_asset.pdf_nl %}{{ guide_asset.pdf_nl.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-nl.pdf' %}{% endif %}",
+    pl: "{% if guide_asset.pdf_pl %}{{ guide_asset.pdf_pl.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-pl.pdf' %}{% endif %}",
+    pt: "{% if guide_asset.pdf_pt %}{{ guide_asset.pdf_pt.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-pt.pdf' %}{% endif %}",
+    uk: "{% if guide_asset.pdf_uk %}{{ guide_asset.pdf_uk.url }}{% else %}{% static 'guides/pdf/7-days-to-calm-uk.pdf' %}{% endif %}"
+};
+
+function updatePdfLink() {
+    const lang = document.getElementById('pdf-lang').value;
+    const link = document.getElementById('pdf-download-link');
+    link.href = pdfUrls[lang] || pdfUrls.en;
+}
+
+document.addEventListener('DOMContentLoaded', updatePdfLink);
+</script>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load site_text %}
+{% load translations %}
+
+{% block title %}{% trans_field test 'seo_title' %}{% endblock %}
+{% block seo_h1 %}{% site_text 'quiz_result.meta.h1' default='Your results' %}{% endblock %}
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}{% trans_field test 'seo_description' %}{% endblock %}
+{% block meta_keywords %}{% trans_field test 'seo_keywords' %}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .lsr-section { padding: 80px 0 40px 0; min-height: 100vh; background: linear-gradient(180deg, #0b1020 0%, #111827 60%, #1f2937 100%); color: #fff; }
+  .lsr-wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+  .lsr-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 22px 18px; backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .lsr-title { font-size: 1.6rem; font-weight: 900; }
+  .lsr-sub { margin-top: 8px; opacity: 0.92; line-height: 1.6; }
+  .lsr-badges { margin-top: 14px; display:flex; flex-wrap:wrap; gap: 10px; }
+  .badge { display:inline-flex; align-items:center; gap: 8px; padding: 10px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); font-weight: 900; }
+  .badge.primary { background: rgba(99, 102, 241, 0.26); border-color: rgba(99, 102, 241, 0.55); }
+  .lsr-grid { margin-top: 18px; display:grid; grid-template-columns: 1fr; gap: 12px; }
+  .row { display:flex; justify-content:space-between; gap: 14px; padding: 12px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.10); background: rgba(0,0,0,0.14); }
+  .row strong { letter-spacing: 0.2px; }
+  .lsr-actions { margin-top: 18px; display:flex; gap: 12px; flex-wrap: wrap; }
+  .lsr-btn { appearance:none; border:0; border-radius: 14px; padding: 12px 16px; font-weight: 900; cursor:pointer; color:#fff; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%); box-shadow: 0 12px 28px rgba(0,0,0,0.28); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+  .lsr-btn.secondary { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); box-shadow: none; }
+  .lsr-block { margin-top: 18px; padding: 14px 14px; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); line-height: 1.7; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="lsr-section">
+  <div class="lsr-wrap">
+    <div class="lsr-card">
+      <div class="lsr-title">{% site_text 'quiz_result.title' default='Your results' %}</div>
+      <div class="lsr-sub">{% site_text 'quiz_result.subtitle' default='Interpret this as tendencies, not a diagnosis.' %}</div>
+
+      <div class="lsr-badges">
+        {% if primary %}
+          <div class="badge primary">{% site_text 'quiz_result.primary' default='Primary:' %} {% if primary_axis %}{% trans_field primary_axis 'title' %}{% else %}{{ primary|title }}{% endif %}</div>
+        {% endif %}
+        {% if secondary %}
+          <div class="badge">{% site_text 'quiz_result.secondary' default='Secondary:' %} {% if secondary_axis %}{% trans_field secondary_axis 'title' %}{% else %}{{ secondary|title }}{% endif %}</div>
+        {% endif %}
+      </div>
+
+      <div class="lsr-grid">
+        {% for row in axis_rows %}
+    <div class="row"><strong>{% if row.axis %}{% trans_field row.axis 'title' %}{% else %}{{ row.key|title }}{% endif %}</strong><span>{{ row.value|floatformat:2 }}</span></div>
+  {% endfor %}
+      </div>
+
+      <div class="lsr-block">
+        <strong>{% site_text 'quiz_result.how_to_use' default='How to use this:' %}</strong><br>
+        {% site_text 'quiz_result.text' default='Share your top 1–2 signals with your partner in one sentence.' %}
+      </div>
+
+      <div class="lsr-actions">
+        <a class="lsr-btn" href="{% url 'main:quiz' slug=test.slug %}">{% site_text 'quiz_result.retake' default='Retake test' %}</a>
+        <a class="lsr-btn secondary" href="{% url 'main:articles' %}">{% site_text 'quiz_result.read' default='Read articles' %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load site_text %}
+{% load translations %}
+
+{% block title %}{% trans_field resource 'title' as t_title %}{{ t_title|default:seo_title|default:resource.title }}{% endblock %}
+{% block seo_h1 %}{% trans_field resource 'title' as t_title %}{{ t_title|default:resource.title }}{% endblock %}
+{% block meta_description %}{% trans_field resource 'description' as t_desc %}{{ t_desc|default:seo_description|default:resource.description|striptags }}{% endblock %}
+{% block meta_keywords %}{{ seo_keywords }}{% endblock %}
+{% block og_title %}{% trans_field resource 'title' as t_title %}{{ t_title|default:seo_title|default:resource.title }}{% endblock %}
+{% block og_description %}{% trans_field resource 'description' as t_desc %}{{ t_desc|default:seo_description|default:resource.description|striptags }}{% endblock %}
+{% block og_image %}https://{{ request.get_host }}{% url 'main:social_card_resource' pk=resource.id %}{% endblock %}
+{% block twitter_title %}{% trans_field resource 'title' as t_title %}{{ t_title|default:seo_title|default:resource.title }}{% endblock %}
+{% block twitter_description %}{% trans_field resource 'description' as t_desc %}{{ t_desc|default:seo_description|default:resource.description|striptags }}{% endblock %}
+{% block twitter_image %}https://{{ request.get_host }}{% url 'main:social_card_resource' pk=resource.id %}{% endblock %}
+
+{% block seo_h1_container %}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .resource-detail-page { padding: 80px 0 30px 0; min-height: 100vh; background: linear-gradient(180deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%); color: #fff; }
+  .detail-card { max-width: 980px; margin: 0 auto; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .detail-inner { padding: 24px; }
+  .detail-title { margin: 0 0 12px 0; font-size: 1.8rem; }
+  .share-row { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .share-btn { display:inline-block; padding:6px 10px; border-radius:10px; font-weight:600; text-decoration:none; border:1px solid #e7e9ec; background:#fff; color:#111; box-shadow:0 2px 6px rgba(0,0,0,.06); font-size:.88rem; }
+  .share-btn:hover { transform: translateY(-1px); box-shadow:0 4px 10px rgba(0,0,0,.1); }
+  .share-btn.telegram { border-color:#27A7E7; }
+  .share-btn.whatsapp { border-color:#25D366; }
+  .share-btn.facebook { border-color:#1877F2; }
+  .share-btn.x { border-color:#111; }
+  .detail-meta { display:flex; gap: 16px; align-items: center; }
+  .detail-meta img { max-width: 160px; max-height: 160px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  .detail-desc { margin-top: 14px; line-height: 1.7; font-size: 1.06rem; color:#eaf6ff; white-space: pre-wrap; }
+  .detail-actions { display:flex; gap: 10px; margin-top: 18px; }
+  .btn { display:inline-block; background:#fff; color:#3a7bd5; font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,.08) }
+  .btn:hover { background:#3a7bd5; color:#fff }
+</style>
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+      "url": "https://{{ request.get_host }}{{ request.path }}",
+      "name": "{% trans_field resource 'title' as t_title %}{{ t_title|default:resource.title|escapejs }}",
+      "description": "{% trans_field resource 'description' as t_desc %}{{ t_desc|default:resource.description|striptags|escapejs }}",
+      "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+      "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+      "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#creativework",
+      "name": "{% trans_field resource 'title' as t_title %}{{ t_title|default:resource.title|escapejs }}",
+      "description": "{% trans_field resource 'description' as t_desc %}{{ t_desc|default:resource.description|striptags|escapejs }}",
+      "mainEntityOfPage": {"@id": "https://{{ request.get_host }}{{ request.path }}#webpage"},
+      "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+      "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+      "url": "https://{{ request.get_host }}{{ request.path }}",
+      {% if resource.image %}
+      "image": ["https://{{ request.get_host }}{{ resource.image.url }}"],
+      {% endif %}
+      "datePublished": "{{ resource.created_at|date:'c' }}",
+      "dateModified": "{{ resource.updated_at|date:'c' }}",
+      "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="resource-detail-page">
+  <div class="detail-card">
+    <div class="detail-inner">
+      {% trans_field resource 'title' as t_title %}
+      <h1 class="detail-title" data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="title">{{ t_title|default:resource.title }}</h1>
+      <!-- Share buttons -->
+      <div class="share-row">
+        {% with share_title=t_title|default:resource.title %}
+        {% with share_url="https://"|add:request.get_host|add:request.path %}
+        <a class="share-btn telegram" href="https://t.me/share/url?url={{ share_url|urlencode }}&text={{ share_title|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Telegram">Telegram</a>
+        <a class="share-btn whatsapp" href="https://api.whatsapp.com/send?text={{ share_title|urlencode }}%20{{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
+        <a class="share-btn x" href="https://twitter.com/intent/tweet?url={{ share_url|urlencode }}&text={{ share_title|urlencode }}" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Facebook">Facebook</a>
+        {% endwith %}
+        {% endwith %}
+      </div>
+      <div class="detail-meta">
+        {% if resource.image %}
+          <img src="{{ resource.image.url }}" alt="{{ t_title|default:resource.title }}" data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="image" loading="eager" decoding="async" fetchpriority="high" width="{{ resource.image.width }}" height="{{ resource.image.height }}">
+        {% endif %}
+      </div>
+      {% trans_field resource 'description' as t_desc %}
+      <div class="detail-desc" data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="description" data-mw-rich="1">{{ t_desc|default:resource.description|linebreaksbr }}</div>
+      <div class="detail-actions">
+        <a class="btn" href="{{ resource.url }}" data-mw-bind-url="usefulresource:{{ resource.id }}" target="_blank" rel="noopener">{% site_text 'resources.visit' default='Visit' %}</a>
+        <a class="btn" href="{% url 'main:useful_resources' %}">{% site_text 'common.back_to_list' default='Back to list' %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% if request.user.is_staff %}
+<section style="max-width:900px;margin:12px auto 0;">
+  <div style="background:#fff;color:#111;border:1px solid #eee;border-radius:10px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,.08)">
+    <div style="font-weight:700;margin-bottom:8px;">Admin: UsefulResource fields</div>
+    <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+      <div>
+        <div style="opacity:.7;">Title (EN / translated):</div>
+        <div data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="title">{{ resource.title }}</div>
+      </div>
+      <div>
+        <div style="opacity:.7;">Description (HTML allowed):</div>
+        <div class="ck-content" data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="description" data-mw-rich="1">{{ resource.description|safe }}</div>
+      </div>
+      <div>
+        <div style="opacity:.7;">URL:</div>
+        <div data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="url">{{ resource.url }}</div>
+      </div>
+      <div>
+        <div style="opacity:.7;">Tags (comma separated):</div>
+        <div data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="tags">{{ resource.tags }}</div>
+      </div>
+      <div>
+        <div style="opacity:.7;">SEO title (EN only):</div>
+        <div data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="seo_title">{{ resource.seo_title }}</div>
+      </div>
+      <div>
+        <div style="opacity:.7;">SEO description (EN only):</div>
+        <div data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="seo_description">{{ resource.seo_description }}</div>
+      </div>
+      <div>
+        <div style="opacity:.7;">SEO keywords (EN only):</div>
+        <div data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="seo_keywords">{{ resource.seo_keywords }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,236 @@
+<style>
+    .fab-filter {
+        position: fixed !important;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 16px !important;
+        z-index: 4000 !important;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(60, 60, 60, 0.7);
+        box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s;
+        border: none;
+        outline: none;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+    .fab-filter:hover {
+        background: rgba(60, 60, 60, 0.9);
+    }
+    .fab-filter-icon {
+        width: 25px;
+        height: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .fab-filter-icon span {
+        display: block;
+        width: 20px;
+        height: 3px;
+        margin: 2.2px 0;
+        background: #fff;
+        border-radius: 1.5px;
+        opacity: 0.95;
+    }
+    .category-menu {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -60%); /* slightly above center */
+        z-index: 3002;
+        background: rgba(40,40,40,0.85);
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+        padding: 8px 12px 6px 12px;
+        min-width: 100px;
+        max-width: 340px;
+        max-height: 80vh;
+        overflow-y: auto;
+        width: auto;
+        box-sizing: border-box;
+        display: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        animation: fadeScaleIn 0.32s cubic-bezier(.4,2,.6,1) both;
+        backdrop-filter: blur(10px) saturate(1.2);
+        border: 1px solid rgba(255,255,255,0.13);
+        justify-content: center;
+        align-items: center;
+        font-size: 0.85rem;
+    }
+    .category-menu.active {
+        display: flex;
+        animation: fadeScaleIn 0.32s cubic-bezier(.4,2,.6,1) both;
+    }
+    @keyframes fadeScaleIn {
+        from { opacity: 0; transform: translate(-50%, -60%) scale(0.85) translateY(15px); }
+        to { opacity: 1; transform: translate(-50%, -60%) scale(1) translateY(0); }
+    }
+    .category-menu-btn {
+        background: rgba(255,255,255,0.08);
+        border: none;
+        color: #fff;
+        font-size: 0.85rem;
+        padding: 5px 8px;
+        text-align: center;
+        border-radius: 6px;
+        transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+        cursor: pointer;
+        opacity: 0.96;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(80,80,80,0.04);
+        outline: none;
+        margin-bottom: 1px;
+        animation: btnFadeIn 0.4s cubic-bezier(.4,2,.6,1) both;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .category-menu-btn.active, .category-menu-btn:hover {
+        background: rgba(255,255,255,0.92);
+        color: #56ab2f;
+        box-shadow: 0 2px 8px rgba(86,171,47,0.08);
+        opacity: 1;
+    }
+    @keyframes btnFadeIn {
+        from { opacity: 0; transform: translateY(9px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .category-menu-btn:active::after {
+        content: '';
+        position: absolute;
+        left: 50%; top: 50%;
+        width: 120%; height: 120%;
+        background: rgba(86,171,47,0.13);
+        border-radius: 50%;
+        transform: translate(-50%,-50%) scale(0.7);
+        animation: ripple 0.5s linear;
+        pointer-events: none;
+    }
+    @keyframes ripple {
+        from { opacity: 0.5; transform: translate(-50%,-50%) scale(0.7); }
+        to { opacity: 0; transform: translate(-50%,-50%) scale(1.2); }
+    }
+    /* Responsive design */
+    @media (max-width: 900px) {
+        .fab-filter { width: 44px; height: 44px; right: 12px !important; bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important; }
+        .fab-filter-icon { width: 20px; height: 20px; }
+        .fab-filter-icon span { width: 20px; height: 3px; margin: 2.2px 0; background: #fff; border-radius: 1.5px; opacity: 0.95; }
+        .category-menu {
+            min-width: unset;
+            width: auto;
+            max-width: 95vw;
+            box-sizing: border-box;
+            left: 50%;
+            top: 50%;
+            right: unset;
+            bottom: unset;
+            transform: translate(-50%, -60%);
+        }
+    }
+    @media (max-width: 600px) {
+        .fab-filter { width: 54px; height: 54px; right: 12px !important; bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important; }
+        .fab-filter-icon { width: 24px; height: 24px; }
+        .fab-filter-icon span { width: 20px; height: 3px; margin: 2.2px 0; background: #fff; border-radius: 1.5px; opacity: 0.95; }
+        .category-menu {
+            min-width: unset;
+            width: auto;
+            max-width: 98vw;
+            box-sizing: border-box;
+            left: 50%;
+            top: 50%;
+            right: unset;
+            bottom: unset;
+            transform: translate(-50%, -60%);
+        }
+        .category-menu-btn { font-size: 0.72rem; padding: 2px 5px; border-radius: 4px; min-width: 44%; max-width: 49%; }
+    }
+    /* Two horizontal rows */
+    .category-menu {
+        max-width: 340px;
+    }
+    .category-menu-btn {
+        flex: 1 1 40%;
+        min-width: 40%;
+        max-width: 48%;
+        text-align: center;
+    }
+    @media (max-width: 600px) {
+        .category-menu { max-width: 98vw; }
+        .category-menu-btn { font-size: 0.72rem; padding: 2px 5px; border-radius: 4px; min-width: 44%; max-width: 49%; }
+    }
+</style>
+
+{% comment %} universal category filter: categories come from views (VideoCategory/YouTubeCategory/ArticleCategory). Always render button; show All even if no categories. {% endcomment %}
+{% load site_text %}
+<!-- Floating Filter Button -->
+<button class="fab-filter" id="fabFilterBtn" title="{% site_text 'common.filter.tooltip' default='Filter by category' %}">
+    <span class="fab-filter-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+    </span>
+</button>
+<div class="category-menu" id="categoryMenu">
+    {% if is_article_filter %}
+        <a href="{% url 'main:articles' %}" class="category-menu-btn{% if not active_category %} active{% endif %}">{% site_text 'common.categories.all' default='All categories' %}</a>
+        {% if categories %}
+            {% for category in categories %}
+                <a href="{% url 'main:articles_by_category' slug=category.slug %}"
+                   class="category-menu-btn{% if active_category == category.slug %} active{% endif %}">{% site_text 'category.'|add:category.slug default=category.name %}</a>
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        <a href="?" class="category-menu-btn{% if not active_category %} active{% endif %}">{% site_text 'common.categories.all' default='All categories' %}</a>
+        {% if categories %}
+            {% for category in categories %}
+                <a href="?category={{ category.slug }}" class="category-menu-btn{% if active_category == category.slug %} active{% endif %}">{% site_text 'category.'|add:category.slug default=category.name %}</a>
+            {% endfor %}
+        {% endif %}
+    {% endif %}
+</div>
+<script>
+(function() {
+    function initCategoryFilter() {
+        const fabBtn = document.getElementById('fabFilterBtn');
+        const menu = document.getElementById('categoryMenu');
+        if (!fabBtn || !menu) return;
+
+        let menuOpen = false;
+        
+        // Remove existing listener by replacing the button to avoid duplication
+        const cleanBtn = fabBtn.cloneNode(true);
+        fabBtn.parentNode.replaceChild(cleanBtn, fabBtn);
+
+        cleanBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            menu.classList.toggle('active');
+            menuOpen = menu.classList.contains('active');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (menuOpen && !menu.contains(e.target) && !cleanBtn.contains(e.target)) {
+                menu.classList.remove('active');
+                menuOpen = false;
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCategoryFilter);
+    } else {
+        initCategoryFilter();
+    }
+})();
+</script>

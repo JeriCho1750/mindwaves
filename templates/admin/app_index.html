@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}{{ app_config.verbose_name }} | {% trans 'Site administration' %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+  <h1 style="margin-bottom: 8px;">{{ app_config.verbose_name }}</h1>
+  <p class="help">Grouped models for quicker access.</p>
+
+  <style>
+    details { border: 1px solid #e5e5e5; border-radius: 8px; margin: 12px 0; }
+    details > summary { cursor: pointer; padding: 10px 12px; font-weight: 600; background: #f7f7f7; border-radius: 8px; }
+    details[open] > summary { border-bottom: 1px solid #e5e5e5; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .details-body { padding: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .panel { border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 12px; background: #fff; }
+    .panel h3 { margin: 0 0 8px; font-size: 15px; }
+    .panel ul { margin: 0; padding-left: 16px; }
+  </style>
+
+  {% with all_models=app_list.0.models %}
+  {% regroup all_models by section as grouped %}
+
+  {% for group in grouped %}
+  <details {% if forloop.first %}open{% endif %}>
+    <summary>{{ group.grouper }}</summary>
+    <div class="details-body grid">
+      <div class="panel">
+        <ul>
+          {% for m in group.list %}
+            <li><a href="{{ m.admin_url }}">{{ m.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </details>
+  {% endfor %}
+{% endwith %}
+
+  {% if not app_list %}
+    {% include "admin/index.html" %}
+  {% endif %}
+</div>
+{% endblock %}

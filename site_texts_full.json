@@ -1,0 +1,1771 @@
+{
+  "keys": {
+    "common.read_more": {
+      "default_en": "Read more",
+      "translations": {
+        "de": "Mehr lesen",
+        "fr": "Lire la suite",
+        "es": "Leer más",
+        "it": "Leggi di più",
+        "pt": "Ler mais",
+        "nl": "Lees meer",
+        "pl": "Czytaj więcej",
+        "uk": "Читати далі"
+      }
+    },
+    "common.back": {
+      "default_en": "Back",
+      "translations": {
+        "de": "Zurück",
+        "fr": "Retour",
+        "es": "Atrás",
+        "it": "Indietro",
+        "pt": "Voltar",
+        "nl": "Terug",
+        "pl": "Wstecz",
+        "uk": "Назад"
+      }
+    },
+    "common.load_more": {
+      "default_en": "Load more",
+      "translations": {
+        "de": "Mehr laden",
+        "fr": "Charger plus",
+        "es": "Cargar más",
+        "it": "Carica altro",
+        "pt": "Carregar mais",
+        "nl": "Meer laden",
+        "pl": "Załaduj więcej",
+        "uk": "Завантажити ще"
+      }
+    },
+    "common.no_results": {
+      "default_en": "No results found",
+      "translations": {
+        "de": "Keine Ergebnisse gefunden",
+        "fr": "Aucun résultat",
+        "es": "No se encontraron resultados",
+        "it": "Nessun risultato trovato",
+        "pt": "Nenhum resultado encontrado",
+        "nl": "Geen resultaten gevonden",
+        "pl": "Nie znaleziono wyników",
+        "uk": "Нічого не знайдено"
+      }
+    },
+
+    "home.meta.title": {
+      "default_en": "MindWaves — Healing Words, Visual Therapy & Quotes",
+      "translations": {
+        "de": "MindWaves — Heilende Worte, visuelle Therapie & Zitate",
+        "fr": "MindWaves — Mots guérisseurs, thérapie visuelle & citations",
+        "es": "MindWaves — Palabras sanadoras, terapia visual y citas",
+        "it": "MindWaves — Parole che guariscono, terapia visiva e citazioni",
+        "pt": "MindWaves — Palavras curativas, terapia visual e citações",
+        "nl": "MindWaves — Helende woorden, visuele therapie & citaten",
+        "pl": "MindWaves — Uzdrowicielskie słowa, terapia wizualna i cytaty",
+        "uk": "MindWaves — Цілющі слова, візуальна терапія та цитати"
+      }
+    },
+    "home.meta.h1": {
+      "default_en": "MindWaves — Healing Words and Visual Therapy for Inner Calm",
+      "translations": {
+        "de": "MindWaves — Heilende Worte und visuelle Therapie für innere Ruhe",
+        "fr": "MindWaves — Mots guérisseurs et thérapie visuelle pour la paix intérieure",
+        "es": "MindWaves — Palabras sanadoras y terapia visual para la calma interior",
+        "it": "MindWaves — Parole che guariscono e terapia visiva per la calma interiore",
+        "pt": "MindWaves — Palavras curativas e terapia visual para a paz interior",
+        "nl": "MindWaves — Helende woorden en visuele therapie voor innerlijke rust",
+        "pl": "MindWaves — Uzdrowicielskie słowa i terapia wizualna dla wewnętrznego spokoju",
+        "uk": "MindWaves — Цілющі слова та візуальна терапія для внутрішнього спокою"
+      }
+    },
+    "home.meta.description": {
+      "default_en": "Find gentle words and visual therapy to restore inner calm. Motivational quotes, relaxing visuals, and mindful content for mental wellness.",
+      "translations": {
+        "de": "Finde sanfte Worte und visuelle Therapie für innere Ruhe. Motivationszitate, beruhigende Visuals und achtsame Inhalte für mentales Wohlbefinden.",
+        "fr": "Trouvez des mots doux et une thérapie visuelle pour retrouver votre calme intérieur. Citations motivantes, visuels apaisants et contenus bienveillants.",
+        "es": "Encuentra palabras suaves y terapia visual para recuperar la calma interior. Citas motivadoras, imágenes relajantes y contenido consciente para el bienestar mental.",
+        "it": "Trova parole gentili e terapia visiva per ritrovare la calma interiore. Citazioni motivazionali, visual rilassanti e contenuti mindful per il benessere mentale.",
+        "pt": "Encontre palavras suaves e terapia visual para restaurar a calma interior. Citações motivacionais, visuais relaxantes e conteúdo mindful.",
+        "nl": "Vind zachte woorden en visuele therapie voor innerlijke rust. Motiverende citaten, rustgevende visuals en mindful content.",
+        "pl": "Odnajdź łagodne słowa i terapię wizualną przywracającą spokój. Motywujące cytaty, kojące obrazy i uważne treści.",
+        "uk": "Знайдіть лагідні слова та візуальну терапію, щоб відновити внутрішній спокій. Мотиваційні цитати, заспокійливі візуали та усвідомлений контент."
+      }
+    },
+    "home.inspiration.text": {
+      "default_en": "Find the perfect words to light your path forward. Discover inspiration that speaks to your soul.",
+      "translations": {
+        "de": "Finde die richtigen Worte, die deinen Weg erhellen. Entdecke Inspiration, die deine Seele berührt.",
+        "fr": "Trouvez les mots justes pour éclairer votre chemin. Découvrez une inspiration qui parle à votre âme.",
+        "es": "Encuentra las palabras adecuadas para iluminar tu camino. Descubre inspiración que hable a tu alma.",
+        "it": "Trova le parole giuste per illuminare il tuo cammino. Scopri un'ispirazione che parla alla tua anima.",
+        "pt": "Encontre as palavras certas para iluminar seu caminho. Descubra inspiração que fale à sua alma.",
+        "nl": "Vind de juiste woorden om je pad te verlichten. Ontdek inspiratie die tot je ziel spreekt.",
+        "pl": "Znajdź słowa, które rozświetlą twoją drogę. Odkryj inspirację przemawiającą do duszy.",
+        "uk": "Знайдіть слова, що освітлять ваш шлях. Відкрийте натхнення, яке відгукується вашій душі."
+      }
+    },
+    "home.inspiration.tagline": {
+      "default_en": "Transform your mindset with powerful quotes",
+      "translations": {
+        "de": "Verändere dein Mindset mit kraftvollen Zitaten",
+        "fr": "Transformez votre état d'esprit avec des citations puissantes",
+        "es": "Transforma tu mentalidad con citas poderosas",
+        "it": "Trasforma la tua mentalità con citazioni potenti",
+        "pt": "Transforme sua mentalidade com citações poderosas",
+        "nl": "Verander je mindset met krachtige citaten",
+        "pl": "Zmień nastawienie dzięki potężnym cytatom",
+        "uk": "Змініть мислення завдяки потужним цитатам"
+      }
+    },
+
+    "home.intro.title": {
+      "default_en": "What is MindWaves",
+      "translations": {
+        "de": "Was ist MindWaves",
+        "fr": "Qu'est-ce que MindWaves",
+        "es": "Qué es MindWaves",
+        "it": "Che cos'è MindWaves",
+        "pt": "O que é o MindWaves",
+        "nl": "Wat is MindWaves",
+        "pl": "Czym jest MindWaves",
+        "uk": "Що таке MindWaves"
+      }
+    },
+    "home.intro.sub": {
+      "default_en": "A calm, clutter‑free space to pause, breathe, and reset.",
+      "translations": {
+        "de": "Ein ruhiger, klarer Raum zum Innehalten, Atmen und Neustarten.",
+        "fr": "Un espace calme et épuré pour faire une pause, respirer et se recentrer.",
+        "es": "Un espacio tranquilo y despejado para pausar, respirar y reiniciar.",
+        "it": "Uno spazio calmo e ordinato per fermarsi, respirare e ripartire.",
+        "pt": "Um espaço calmo e organizado para pausar, respirar e recomeçar.",
+        "nl": "Een rustige, opgeruimde plek om te pauzeren, adem te halen en te resetten.",
+        "pl": "Spokojna, uporządkowana przestrzeń, by się zatrzymać, odetchnąć i zresetować.",
+        "uk": "Спокійний, чистий простір, щоб зупинитися, вдихнути і перезавантажитися."
+      }
+    },
+    "home.intro.desc": {
+      "default_en": "We curate gentle words, soothing visuals, and simple tools to ease tension and support your day. Nothing loud — just small moments that help you feel a little better.",
+      "translations": {
+        "de": "Wir kuratieren sanfte Worte, beruhigende Visuals und einfache Tools, um Spannung zu lösen und deinen Tag zu unterstützen. Nichts Lautes — nur kleine Momente, die dir gut tun.",
+        "fr": "Nous sélectionnons des mots doux, des visuels apaisants et des outils simples pour alléger les tensions et soutenir votre journée. Rien de bruyant — juste de petits moments qui font du bien.",
+        "es": "Seleccionamos palabras amables, imágenes reconfortantes y herramientas sencillas para aliviar la tensión y apoyar tu día. Nada ruidoso — solo pequeños momentos que ayudan.",
+        "it": "Curiamo parole gentili, visual rilassanti e strumenti semplici per sciogliere la tensione e sostenere la tua giornata. Niente di rumoroso — solo piccoli momenti che aiutano.",
+        "pt": "Curamos palavras suaves, visuais calmantes e ferramentas simples para aliviar a tensão e apoiar o seu dia. Nada barulhento — apenas pequenos momentos que ajudam.",
+        "nl": "We cureren zachte woorden, rustgevende visuals en eenvoudige tools om spanning te verlichten en je dag te ondersteunen. Niets luid — slechts kleine momenten die helpen.",
+        "pl": "Kuratorem łagodne słowa, kojące obrazy i proste narzędzia, by złagodzić napięcie i wesprzeć twój dzień. Nic głośnego — tylko małe chwile, które pomagają.",
+        "uk": "Ми підбираємо лагідні слова, заспокійливі візуали та прості інструменти, щоб зняти напругу й підтримати день. Нічого гучного — лише маленькі моменти, що полегшують."
+      }
+    },
+    "home.intro.cta.videos": {
+      "default_en": "Watch Calming Videos",
+      "translations": {
+        "de": "Beruhigende Videos ansehen",
+        "fr": "Regarder des vidéos apaisantes",
+        "es": "Ver videos relajantes",
+        "it": "Guarda video rilassanti",
+        "pt": "Ver vídeos relaxantes",
+        "nl": "Rustgevende video’s bekijken",
+        "pl": "Obejrzyj kojące filmy",
+        "uk": "Дивитися заспокійливі відео"
+      }
+    },
+    "home.intro.cta.youtube": {
+      "default_en": "YouTube Favorites",
+      "translations": {
+        "de": "YouTube‑Favoriten",
+        "fr": "Favoris YouTube",
+        "es": "Favoritos de YouTube",
+        "it": "Preferiti di YouTube",
+        "pt": "Favoritos do YouTube",
+        "nl": "YouTube‑favorieten",
+        "pl": "Ulubione na YouTube",
+        "uk": "Улюблене на YouTube"
+      }
+    },
+    "home.intro.cta.resources": {
+      "default_en": "Explore Resources",
+      "translations": {
+        "de": "Ressourcen entdecken",
+        "fr": "Explorer les ressources",
+        "es": "Explorar recursos",
+        "it": "Esplora le risorse",
+        "pt": "Explorar recursos",
+        "nl": "Bronnen verkennen",
+        "pl": "Odkrywaj zasoby",
+        "uk": "Переглянути ресурси"
+      }
+    },
+    "home.intro.cta.articles": {
+      "default_en": "Read Articles",
+      "translations": {
+        "de": "Artikel lesen",
+        "fr": "Lire des articles",
+        "es": "Leer artículos",
+        "it": "Leggi gli articoli",
+        "pt": "Ler artigos",
+        "nl": "Artikelen lezen",
+        "pl": "Czytaj artykuły",
+        "uk": "Читати статті"
+      }
+    },
+
+    "video.gallery.title": {
+      "default_en": "Video Gallery",
+      "translations": {
+        "de": "Videogalerie",
+        "fr": "Galerie vidéo",
+        "es": "Galería de videos",
+        "it": "Galleria video",
+        "pt": "Galeria de vídeos",
+        "nl": "Videogalerij",
+        "pl": "Galeria wideo",
+        "uk": "Відеогалерея"
+      }
+    },
+    "video.gallery.description": {
+      "default_en": "Curated visuals for relaxation, focus, and gentle mood.",
+      "translations": {
+        "de": "Kuratiere Visuals für Entspannung, Fokus und sanfte Stimmung.",
+        "fr": "Visuels sélectionnés pour la détente, la concentration et une humeur apaisée.",
+        "es": "Visuales seleccionados para relajación, enfoque e inspiración.",
+        "it": "Visual curati per relax, concentrazione e umore sereno.",
+        "pt": "Visuais curados para relaxamento, foco e um humor suave.",
+        "nl": "Geselecteerde visuals voor ontspanning, focus en een zachte stemming.",
+        "pl": "Wyselekcjonowane wizualizacje na relaks, skupienie i dobry nastrój.",
+        "uk": "Добірні візуали для відпочинку, фокусу та м’якого настрою."
+      }
+    },
+
+    "video.detail.title": {
+      "default_en": "Video",
+      "translations": {
+        "de": "Video",
+        "fr": "Vidéo",
+        "es": "Vídeo",
+        "it": "Video",
+        "pt": "Vídeo",
+        "nl": "Video",
+        "pl": "Wideo",
+        "uk": "Відео"
+      }
+    },
+    "video.detail.description": {
+      "default_en": "A calm visual moment to ease your mind.",
+      "translations": {
+        "de": "Ein ruhiger visueller Moment, um den Geist zu beruhigen.",
+        "fr": "Un moment visuel calme pour apaiser l'esprit.",
+        "es": "Un momento visual tranquilo para calmar la mente.",
+        "it": "Un momento visivo tranquillo per calmare la mente.",
+        "pt": "Um momento visual calmo para acalmar a mente.",
+        "nl": "Een kalm visueel moment om je geest te verzachten.",
+        "pl": "Spokojna chwila wizualna dla ukojenia umysłu.",
+        "uk": "Спокійна візуальна мить, щоб полегшити думки."
+      }
+    },
+
+    "youtube.favorites.title": {
+      "default_en": "YouTube Favorites",
+      "translations": {
+        "de": "YouTube‑Favoriten",
+        "fr": "Favoris YouTube",
+        "es": "Favoritos de YouTube",
+        "it": "Preferiti di YouTube",
+        "pt": "Favoritos do YouTube",
+        "nl": "YouTube‑favorieten",
+        "pl": "Ulubione na YouTube",
+        "uk": "Улюблене на YouTube"
+      }
+    },
+    "youtube.favorites.subtitle": {
+      "default_en": "Best videos for relaxation, focus, and inspiration.",
+      "translations": {
+        "de": "Beste Videos für Entspannung, Fokus und Inspiration.",
+        "fr": "Meilleures vidéos pour la détente, la concentration et l'inspiration.",
+        "es": "Los mejores videos para relajación, enfoque e inspiración.",
+        "it": "I migliori video per relax, concentrazione e ispirazione.",
+        "pt": "Melhores vídeos para relaxamento, foco e inspiração.",
+        "nl": "Beste video's voor ontspanning, focus en inspiratie.",
+        "pl": "Najlepsze filmy do relaksu, skupienia i inspiracji.",
+        "uk": "Найкращі відео для відпочинку, фокусу та натхнення."
+      }
+    },
+    "youtube.video.detail.title": {
+      "default_en": "YouTube Video",
+      "translations": {
+        "de": "YouTube‑Video",
+        "fr": "Vidéo YouTube",
+        "es": "Vídeo de YouTube",
+        "it": "Video YouTube",
+        "pt": "Vídeo do YouTube",
+        "nl": "YouTube‑video",
+        "pl": "Wideo YouTube",
+        "uk": "Відео YouTube"
+      }
+    },
+
+    "resources.title": {
+      "default_en": "Useful Resources",
+      "translations": {
+        "de": "Nützliche Ressourcen",
+        "fr": "Ressources utiles",
+        "es": "Recursos útiles",
+        "it": "Risorse utili",
+        "pt": "Recursos úteis",
+        "nl": "Nuttige bronnen",
+        "pl": "Przydatne zasoby",
+        "uk": "Корисні ресурси"
+      }
+    },
+    "resources.subtitle": {
+      "default_en": "Practical tools and links to support your day.",
+      "translations": {
+        "de": "Praktische Tools und Links zur Unterstützung deines Tages.",
+        "fr": "Outils pratiques et liens pour soutenir votre journée.",
+        "es": "Herramientas y enlaces prácticos para acompañarte durante el día.",
+        "it": "Strumenti pratici e link per sostenere la tua giornata.",
+        "pt": "Ferramentas e links práticos para apoiar o seu dia.",
+        "nl": "Praktische tools en links om je dag te ondersteunen.",
+        "pl": "Praktyczne narzędzia i linki, które wspierają twój dzień.",
+        "uk": "Практичні інструменти та посилання для підтримки протягом дня."
+      }
+    },
+    "resource.detail.title": {
+      "default_en": "Resource",
+      "translations": {
+        "de": "Ressource",
+        "fr": "Ressource",
+        "es": "Recurso",
+        "it": "Risorsa",
+        "pt": "Recurso",
+        "nl": "Bron",
+        "pl": "Zasób",
+        "uk": "Ресурс"
+      }
+    },
+
+    "articles.list.title": {
+      "default_en": "Articles",
+      "translations": {
+        "de": "Artikel",
+        "fr": "Articles",
+        "es": "Artículos",
+        "it": "Articoli",
+        "pt": "Artigos",
+        "nl": "Artikelen",
+        "pl": "Artykuły",
+        "uk": "Статті"
+      }
+    },
+    "articles.list.subtitle": {
+      "default_en": "Notes, thoughts and stories for a calmer mind.",
+      "translations": {
+        "de": "Notizen, Gedanken und Geschichten für einen ruhigeren Geist.",
+        "fr": "Notes, réflexions et histoires pour un esprit plus apaisé.",
+        "es": "Notas, ideas e historias para una mente más tranquila.",
+        "it": "Appunti, pensieri e storie per una mente più serena.",
+        "pt": "Notas, pensamentos e histórias para uma mente mais calma.",
+        "nl": "Notities, gedachten en verhalen voor een rustigere geest.",
+        "pl": "Notatki, myśli i historie dla spokojniejszego umysłu.",
+        "uk": "Нотатки, думки та історії для спокійнішого розуму."
+      }
+    },
+    "articles.detail.title": {
+      "default_en": "Article",
+      "translations": {
+        "de": "Artikel",
+        "fr": "Article",
+        "es": "Artículo",
+        "it": "Articolo",
+        "pt": "Artigo",
+        "nl": "Artikel",
+        "pl": "Artykuł",
+        "uk": "Стаття"
+      }
+    },
+    "articles.detail.share": {
+      "default_en": "Share",
+      "translations": {
+        "de": "Teilen",
+        "fr": "Partager",
+        "es": "Compartir",
+        "it": "Condividi",
+        "pt": "Compartilhar",
+        "nl": "Delen",
+        "pl": "Udostępnij",
+        "uk": "Поділитися"
+      }
+    },
+
+    "about.title": {
+      "default_en": "About",
+      "translations": {
+        "de": "Über",
+        "fr": "À propos",
+        "es": "Acerca de",
+        "it": "Chi siamo",
+        "pt": "Sobre",
+        "nl": "Over",
+        "pl": "O nas",
+        "uk": "Про проєкт"
+      }
+    },
+    "about.subtitle": {
+      "default_en": "Our story, vision and values.",
+      "translations": {
+        "de": "Unsere Geschichte, Vision und Werte.",
+        "fr": "Notre histoire, notre vision et nos valeurs.",
+        "es": "Nuestra historia, visión y valores.",
+        "it": "La nostra storia, visione e valori.",
+        "pt": "Nossa história, visão e valores.",
+        "nl": "Ons verhaal, onze visie en waarden.",
+        "pl": "Nasza historia, wizja i wartości.",
+        "uk": "Наша історія, бачення та цінності."
+      }
+    },
+
+    "tired.title": {
+      "default_en": "When You're Tired",
+      "translations": {
+        "de": "Wenn du müde bist",
+        "fr": "Quand vous êtes fatigué",
+        "es": "Cuando estás cansado",
+        "it": "Quando sei stanco",
+        "pt": "Quando você está cansado",
+        "nl": "Wanneer je moe bent",
+        "pl": "Gdy jesteś zmęczony",
+        "uk": "Коли ви втомилися"
+      }
+    },
+    "tired.subtitle": {
+      "default_en": "A gentle corner to pause and breathe.",
+      "translations": {
+        "de": "Ein sanfter Ort, um innezuhalten und zu atmen.",
+        "fr": "Un coin doux pour faire une pause et respirer.",
+        "es": "Un rincón suave para pausar y respirar.",
+        "it": "Un angolo delicato per fermarsi e respirare.",
+        "pt": "Um canto suave para parar e respirar.",
+        "nl": "Een zachte plek om te pauzeren en te ademen.",
+        "pl": "Delikatne miejsce, by się zatrzymać i odetchnąć.",
+        "uk": "Ніжне місце, щоб зупинитися й видихнути."
+      }
+    },
+
+    "home.og.title": {
+      "default_en": "MindWaves — Space of Inspiration",
+      "translations": {
+        "de": "MindWaves — Raum der Inspiration",
+        "fr": "MindWaves — Espace d'inspiration",
+        "es": "MindWaves — Espacio de inspiración",
+        "it": "MindWaves — Spazio di ispirazione",
+        "pt": "MindWaves — Espaço de inspiração",
+        "nl": "MindWaves — Ruimte voor inspiratie",
+        "pl": "MindWaves — Przestrzeń inspiracji",
+        "uk": "MindWaves — Простір натхнення"
+      }
+    },
+    "home.og.description": {
+      "default_en": "Find words that heal and visual therapy for inner peace.",
+      "translations": {
+        "de": "Finde heilende Worte und visuelle Therapie für inneren Frieden.",
+        "fr": "Trouvez des mots qui guérissent et une thérapie visuelle pour la paix intérieure.",
+        "es": "Encuentra palabras que sanan y terapia visual para la paz interior.",
+        "it": "Trova parole che guariscono e terapia visiva per la pace interiore.",
+        "pt": "Encontre palavras que curam e terapia visual para a paz interior.",
+        "nl": "Vind helende woorden en visuele therapie voor innerlijke rust.",
+        "pl": "Odnajdź słowa, które leczą, i terapię wizualną dla wewnętrznego spokoju.",
+        "uk": "Знайдіть слова, що зцілюють, і візуальну терапію для внутрішнього спокою."
+      }
+    },
+    "home.twitter.title": {
+      "default_en": "MindWaves — Healing Words & Visual Therapy",
+      "translations": {
+        "de": "MindWaves — Heilende Worte & visuelle Therapie",
+        "fr": "MindWaves — Mots guérisseurs & thérapie visuelle",
+        "es": "MindWaves — Palabras sanadoras y terapia visual",
+        "it": "MindWaves — Parole che guariscono e terapia visiva",
+        "pt": "MindWaves — Palavras curativas e terapia visual",
+        "nl": "MindWaves — Helende woorden & visuele therapie",
+        "pl": "MindWaves — Uzdrowicielskie słowa i terapia wizualna",
+        "uk": "MindWaves — Цілющі слова та візуальна терапія"
+      }
+    },
+    "home.twitter.description": {
+      "default_en": "Gentle quotes and calming visuals for inner peace.",
+      "translations": {
+        "de": "Sanfte Zitate und beruhigende Visuals für inneren Frieden.",
+        "fr": "Citations douces et visuels apaisants pour la paix intérieure.",
+        "es": "Citas suaves e imágenes relajantes para la paz interior.",
+        "it": "Citazioni delicate e visual rilassanti per la pace interiore.",
+        "pt": "Citações suaves e visuais calmantes para a paz interior.",
+        "nl": "Zachte citaten en rustgevende visuals voor innerlijke rust.",
+        "pl": "Delikatne cytaty i kojące obrazy dla wewnętrznego spokoju.",
+        "uk": "Ніжні цитати та заспокійливі візуали для внутрішнього спокою."
+      }
+    },
+
+    "video_gallery.meta.title": {
+      "default_en": "Video Gallery | MindWaves",
+      "translations": {
+        "de": "Videogalerie | MindWaves",
+        "fr": "Galerie vidéo | MindWaves",
+        "es": "Galería de videos | MindWaves",
+        "it": "Galleria video | MindWaves",
+        "pt": "Galeria de vídeos | MindWaves",
+        "nl": "Videogalerij | MindWaves",
+        "pl": "Galeria wideo | MindWaves",
+        "uk": "Відеогалерея | MindWaves"
+      }
+    },
+    "video_gallery.meta.description": {
+      "default_en": "Curated calming visuals and motion designed to relax your eyes and ease your mind.",
+      "translations": {
+        "de": "Kuratiere beruhigende Visuals und Bewegung für entspannte Augen und einen ruhigen Geist.",
+        "fr": "Visuels apaisants et mouvements doux pour détendre les yeux et apaiser l'esprit.",
+        "es": "Visuales calmantes y movimiento suave para relajar la vista y calmar la mente.",
+        "it": "Visual rilassanti e movimenti dolci per rilassare gli occhi e calmare la mente.",
+        "pt": "Visuais calmantes e movimentos suaves para relaxar os olhos e acalmar a mente.",
+        "nl": "Rustgevende visuals en zachte bewegingen voor ontspannen ogen en een rustige geest.",
+        "pl": "Kojące obrazy i łagodny ruch dla odprężenia oczu i uspokojenia umysłu.",
+        "uk": "Заспокійливі візуали і м’який рух для відпочинку очей і полегшення думок."
+      }
+    },
+    "video_gallery.og.title": {
+      "default_en": "Video Gallery",
+      "translations": {
+        "de": "Videogalerie",
+        "fr": "Galerie vidéo",
+        "es": "Galería de videos",
+        "it": "Galleria video",
+        "pt": "Galeria de vídeos",
+        "nl": "Videogalerij",
+        "pl": "Galeria wideo",
+        "uk": "Відеогалерея"
+      }
+    },
+    "video_gallery.og.description": {
+      "default_en": "Relaxing video selection",
+      "translations": {
+        "de": "Entspannte Videoauswahl",
+        "fr": "Sélection vidéo apaisante",
+        "es": "Selección de videos relajantes",
+        "it": "Selezione di video rilassanti",
+        "pt": "Seleção de vídeos relaxantes",
+        "nl": "Ontspannende videoselectie",
+        "pl": "Relaksujący wybór wideo",
+        "uk": "Добірка розслаблюючих відео"
+      }
+    },
+    "video_gallery.twitter.title": {
+      "default_en": "Video Gallery",
+      "translations": {
+        "de": "Videogalerie",
+        "fr": "Galerie vidéo",
+        "es": "Galería de videos",
+        "it": "Galleria video",
+        "pt": "Galeria de vídeos",
+        "nl": "Videogalerij",
+        "pl": "Galeria wideo",
+        "uk": "Відеогалерея"
+      }
+    },
+    "video_gallery.twitter.description": {
+      "default_en": "Curated visuals for a quick reset",
+      "translations": {
+        "de": "Kuratiere Visuals für einen schnellen Reset",
+        "fr": "Visuels sélectionnés pour un reset rapide",
+        "es": "Visuales seleccionados para un reinicio rápido",
+        "it": "Visual curati per un reset rapido",
+        "pt": "Visuais selecionados para um reset rápido",
+        "nl": "Geselecteerde visuals voor een snelle reset",
+        "pl": "Wyselekcjonowane obrazy na szybki reset",
+        "uk": "Добірні візуали для швидкого перезавантаження"
+      }
+    },
+
+    "youtube_favorites.meta.title": {
+      "default_en": "YouTube Favorites | MindWaves",
+      "translations": {
+        "de": "YouTube‑Favoriten | MindWaves",
+        "fr": "Favoris YouTube | MindWaves",
+        "es": "Favoritos de YouTube | MindWaves",
+        "it": "Preferiti di YouTube | MindWaves",
+        "pt": "Favoritos do YouTube | MindWaves",
+        "nl": "YouTube‑favorieten | MindWaves",
+        "pl": "Ulubione na YouTube | MindWaves",
+        "uk": "Улюблене на YouTube | MindWaves"
+      }
+    },
+    "youtube_favorites.meta.description": {
+      "default_en": "Best videos for relaxation, focus, and inspiration.",
+      "translations": {
+        "de": "Beste Videos für Entspannung, Fokus und Inspiration.",
+        "fr": "Meilleures vidéos pour la détente, la concentration et l'inspiration.",
+        "es": "Los mejores videos para relajación, enfoque e inspiración.",
+        "it": "I migliori video per relax, concentrazione e ispirazione.",
+        "pt": "Melhores vídeos para relaxamento, foco e inspiração.",
+        "nl": "Beste video's voor ontspanning, focus en inspiratie.",
+        "pl": "Najlepsze filmy do relaksu, skupienia i inspiracji.",
+        "uk": "Найкращі відео для відпочинку, фокусу та натхнення."
+      }
+    },
+    "youtube_favorites.og.title": {
+      "default_en": "YouTube Favorites",
+      "translations": {
+        "de": "YouTube‑Favoriten",
+        "fr": "Favoris YouTube",
+        "es": "Favoritos de YouTube",
+        "it": "Preferiti di YouTube",
+        "pt": "Favoritos do YouTube",
+        "nl": "YouTube‑favorieten",
+        "pl": "Ulubione na YouTube",
+        "uk": "Улюблене на YouTube"
+      }
+    },
+    "youtube_favorites.og.description": {
+      "default_en": "Curated selection of YouTube videos",
+      "translations": {
+        "de": "Kuratiere Auswahl an YouTube‑Videos",
+        "fr": "Sélection de vidéos YouTube",
+        "es": "Selección de videos de YouTube",
+        "it": "Selezione curata di video YouTube",
+        "pt": "Seleção curada de vídeos do YouTube",
+        "nl": "Geselecteerde YouTube‑video's",
+        "pl": "Wybrana kolekcja filmów z YouTube",
+        "uk": "Добірка відео з YouTube"
+      }
+    },
+    "youtube_favorites.twitter.title": {
+      "default_en": "YouTube Favorites",
+      "translations": {
+        "de": "YouTube‑Favoriten",
+        "fr": "Favoris YouTube",
+        "es": "Favoritos de YouTube",
+        "it": "Preferiti di YouTube",
+        "pt": "Favoritos do YouTube",
+        "nl": "YouTube‑favorieten",
+        "pl": "Ulubione na YouTube",
+        "uk": "Улюблене на YouTube"
+      }
+    },
+    "youtube_favorites.twitter.description": {
+      "default_en": "Favorite videos to accompany your day",
+      "translations": {
+        "de": "Lieblingsvideos für deinen Tag",
+        "fr": "Vidéos favorites pour accompagner votre journée",
+        "es": "Vídeos favoritos para acompañar tu día",
+        "it": "Video preferiti per accompagnare la giornata",
+        "pt": "Vídeos favoritos para acompanhar o seu dia",
+        "nl": "Favoriete video's voor je dag",
+        "pl": "Ulubione filmy na każdy dzień",
+        "uk": "Улюблені відео для вашого дня"
+      }
+    },
+
+    "youtube_video_detail.meta.title": {
+      "default_en": "YouTube Video | MindWaves",
+      "translations": {
+        "de": "YouTube‑Video | MindWaves",
+        "fr": "Vidéo YouTube | MindWaves",
+        "es": "Vídeo de YouTube | MindWaves",
+        "it": "Video YouTube | MindWaves",
+        "pt": "Vídeo do YouTube | MindWaves",
+        "nl": "YouTube‑video | MindWaves",
+        "pl": "Wideo YouTube | MindWaves",
+        "uk": "Відео YouTube | MindWaves"
+      }
+    },
+    "youtube_video_detail.meta.description": {
+      "default_en": "A favorite YouTube pick for relaxation and focus.",
+      "translations": {
+        "de": "Ein YouTube‑Favorit für Entspannung und Fokus.",
+        "fr": "Un favori YouTube pour la détente et la concentration.",
+        "es": "Un favorito de YouTube para relajación y enfoque.",
+        "it": "Un preferito di YouTube per relax e concentrazione.",
+        "pt": "Um favorito do YouTube para relaxamento e foco.",
+        "nl": "Een YouTube‑favoriet voor ontspanning en focus.",
+        "pl": "Ulubione wideo z YouTube dla relaksu i koncentracji.",
+        "uk": "Улюблене відео YouTube для відпочинку та фокусу."
+      }
+    },
+
+    "useful_resources.meta.title": {
+      "default_en": "Useful Resources | MindWaves",
+      "translations": {
+        "de": "Nützliche Ressourcen | MindWaves",
+        "fr": "Ressources utiles | MindWaves",
+        "es": "Recursos útiles | MindWaves",
+        "it": "Risorse utili | MindWaves",
+        "pt": "Recursos úteis | MindWaves",
+        "nl": "Nuttige bronnen | MindWaves",
+        "pl": "Przydatne zasoby | MindWaves",
+        "uk": "Корисні ресурси | MindWaves"
+      }
+    },
+    "useful_resources.meta.description": {
+      "default_en": "Practical tools and links to support your day.",
+      "translations": {
+        "de": "Praktische Tools und Links zur Unterstützung deines Tages.",
+        "fr": "Outils pratiques et liens pour soutenir votre journée.",
+        "es": "Herramientas y enlaces prácticos para acompañarte durante el día.",
+        "it": "Strumenti pratici e link per sostenere la tua giornata.",
+        "pt": "Ferramentas e links práticos para apoiar o seu dia.",
+        "nl": "Praktische tools en links om je dag te ondersteunen.",
+        "pl": "Praktyczne narzędzia i linki, które wspierają twój dzień.",
+        "uk": "Практичні інструменти та посилання для підтримки протягом дня."
+      }
+    },
+    "useful_resources.og.title": {
+      "default_en": "Useful Resources",
+      "translations": {
+        "de": "Nützliche Ressourcen",
+        "fr": "Ressources utiles",
+        "es": "Recursos útiles",
+        "it": "Risorse utili",
+        "pt": "Recursos úteis",
+        "nl": "Nuttige bronnen",
+        "pl": "Przydatne zasoby",
+        "uk": "Корисні ресурси"
+      }
+    },
+    "useful_resources.og.description": {
+      "default_en": "Links and tools to help you",
+      "translations": {
+        "de": "Links und Tools, die helfen",
+        "fr": "Liens et outils pour vous aider",
+        "es": "Enlaces y herramientas que ayudan",
+        "it": "Link e strumenti utili",
+        "pt": "Links e ferramentas para ajudar",
+        "nl": "Links en tools die helpen",
+        "pl": "Linki i narzędzia, które pomagają",
+        "uk": "Посилання та інструменти, що допомагають"
+      }
+    },
+
+    "resource_detail.meta.title": {
+      "default_en": "Resource | MindWaves",
+      "translations": {
+        "de": "Ressource | MindWaves",
+        "fr": "Ressource | MindWaves",
+        "es": "Recurso | MindWaves",
+        "it": "Risorsa | MindWaves",
+        "pt": "Recurso | MindWaves",
+        "nl": "Bron | MindWaves",
+        "pl": "Zasób | MindWaves",
+        "uk": "Ресурс | MindWaves"
+      }
+    },
+    "resource_detail.meta.description": {
+      "default_en": "A practical resource to support your day.",
+      "translations": {
+        "de": "Eine praktische Ressource zur Unterstützung deines Tages.",
+        "fr": "Une ressource pratique pour soutenir votre journée.",
+        "es": "Un recurso práctico para acompañar tu día.",
+        "it": "Una risorsa pratica per sostenere la tua giornata.",
+        "pt": "Um recurso prático para apoiar o seu dia.",
+        "nl": "Een praktische bron ter ondersteuning van je dag.",
+        "pl": "Praktyczny zasób wspierający twój dzień.",
+        "uk": "Практичний ресурс для підтримки вашого дня."
+      }
+    },
+
+    "common.categories.title": {
+      "default_en": "Categories",
+      "translations": {
+        "de": "Kategorien",
+        "fr": "Catégories",
+        "es": "Categorías",
+        "it": "Categorie",
+        "pt": "Categorias",
+        "nl": "Categorieën",
+        "pl": "Kategorie",
+        "uk": "Категорії"
+      }
+    },
+    "common.categories.all": {
+      "default_en": "All categories",
+      "translations": {
+        "de": "Alle Kategorien",
+        "fr": "Toutes les catégories",
+        "es": "Todas las categorías",
+        "it": "Tutte le categorie",
+        "pt": "Todas as categorias",
+        "nl": "Alle categorieën",
+        "pl": "Wszystkie kategorie",
+        "uk": "Усі категорії"
+      }
+    },
+    "common.search.placeholder": {
+      "default_en": "Search...",
+      "translations": {
+        "de": "Suchen...",
+        "fr": "Rechercher...",
+        "es": "Buscar...",
+        "it": "Cerca...",
+        "pt": "Pesquisar...",
+        "nl": "Zoeken...",
+        "pl": "Szukaj...",
+        "uk": "Пошук..."
+      }
+    },
+    "common.sort.title": {
+      "default_en": "Sort by",
+      "translations": {
+        "de": "Sortieren nach",
+        "fr": "Trier par",
+        "es": "Ordenar por",
+        "it": "Ordina per",
+        "pt": "Ordenar por",
+        "nl": "Sorteren op",
+        "pl": "Sortuj według",
+        "uk": "Сортувати за"
+      }
+    },
+    "common.sort.latest": {
+      "default_en": "Latest",
+      "translations": {
+        "de": "Neueste",
+        "fr": "Les plus récents",
+        "es": "Más recientes",
+        "it": "Più recenti",
+        "pt": "Mais recentes",
+        "nl": "Nieuwste",
+        "pl": "Najnowsze",
+        "uk": "Найновіші"
+      }
+    },
+    "common.sort.popular": {
+      "default_en": "Popular",
+      "translations": {
+        "de": "Beliebt",
+        "fr": "Populaire",
+        "es": "Popular",
+        "it": "Popolare",
+        "pt": "Popular",
+        "nl": "Populair",
+        "pl": "Popularne",
+        "uk": "Популярні"
+      }
+    },
+
+    "youtube.category.chill": {
+      "default_en": "Chill Music",
+      "translations": {
+        "de": "Chill‑Musik",
+        "fr": "Musique chill",
+        "es": "Música chill",
+        "it": "Musica chill",
+        "pt": "Música chill",
+        "nl": "Chill‑muziek",
+        "pl": "Muzyka chill",
+        "uk": "Чил‑музика"
+      }
+    },
+    "youtube.category.meditation": {
+      "default_en": "Meditation Music",
+      "translations": {
+        "de": "Meditationsmusik",
+        "fr": "Musique de méditation",
+        "es": "Música de meditación",
+        "it": "Musica per meditazione",
+        "pt": "Música de meditação",
+        "nl": "Muziek voor meditatie",
+        "pl": "Muzyka do medytacji",
+        "uk": "Музика для медитації"
+      }
+    },
+    "youtube.category.study": {
+      "default_en": "Study/Focus Music",
+      "translations": {
+        "de": "Lern/Fokus‑Musik",
+        "fr": "Musique d'étude/concentration",
+        "es": "Música para estudiar/enfocarse",
+        "it": "Musica per studio/concentrazione",
+        "pt": "Música para estudo/foco",
+        "nl": "Studie/focus‑muziek",
+        "pl": "Muzyka do nauki/koncentracji",
+        "uk": "Музика для навчання/фокусу"
+      }
+    },
+    "youtube.category.classical": {
+      "default_en": "Classical Music",
+      "translations": {
+        "de": "Klassische Musik",
+        "fr": "Musique classique",
+        "es": "Música clásica",
+        "it": "Musica classica",
+        "pt": "Música clássica",
+        "nl": "Klassieke muziek",
+        "pl": "Muzyka klasyczna",
+        "uk": "Класична музика"
+      }
+    },
+    "youtube.category.lecture": {
+      "default_en": "Lectures/Science Films",
+      "translations": {
+        "de": "Vorträge/Wissenschaftsfilme",
+        "fr": "Conférences/Films scientifiques",
+        "es": "Conferencias/Películas científicas",
+        "it": "Conferenze/Film scientifici",
+        "pt": "Palestras/Filmes científicos",
+        "nl": "Lezingen/Wetenschapsfilms",
+        "pl": "Wykłady/Filmy naukowe",
+        "uk": "Лекції/наукові фільми"
+      }
+    },
+    "youtube.category.other": {
+      "default_en": "Other",
+      "translations": {
+        "de": "Andere",
+        "fr": "Autre",
+        "es": "Otro",
+        "it": "Altro",
+        "pt": "Outro",
+        "nl": "Overig",
+        "pl": "Inne",
+        "uk": "Інше"
+      }
+    },
+
+    "empty.video": {
+      "default_en": "No videos yet",
+      "translations": {
+        "de": "Noch keine Videos",
+        "fr": "Pas encore de vidéos",
+        "es": "Aún no hay videos",
+        "it": "Non ci sono ancora video",
+        "pt": "Ainda não há vídeos",
+        "nl": "Nog geen video's",
+        "pl": "Brak filmów",
+        "uk": "Поки що немає відео"
+      }
+    },
+    "empty.youtube": {
+      "default_en": "No YouTube favorites yet",
+      "translations": {
+        "de": "Noch keine YouTube‑Favoriten",
+        "fr": "Pas encore de favoris YouTube",
+        "es": "Aún no hay favoritos de YouTube",
+        "it": "Ancora nessun preferito YouTube",
+        "pt": "Ainda não há favoritos do YouTube",
+        "nl": "Nog geen YouTube‑favorieten",
+        "pl": "Brak ulubionych z YouTube",
+        "uk": "Поки що немає улюблених YouTube"
+      }
+    },
+    "empty.resources": {
+      "default_en": "No resources yet",
+      "translations": {
+        "de": "Noch keine Ressourcen",
+        "fr": "Pas encore de ressources",
+        "es": "Aún no hay recursos",
+        "it": "Ancora nessuna risorsa",
+        "pt": "Ainda não há recursos",
+        "nl": "Nog geen resources",
+        "pl": "Brak zasobów",
+        "uk": "Поки що немає ресурсів"
+      }
+    },
+    "empty.articles": {
+      "default_en": "No articles yet",
+      "translations": {
+        "de": "Noch keine Artikel",
+        "fr": "Pas encore d'articles",
+        "es": "Aún no hay artículos",
+        "it": "Ancora nessun articolo",
+        "pt": "Ainda não há artigos",
+        "nl": "Nog geen artikelen",
+        "pl": "Brak artykułów",
+        "uk": "Поки що немає статей"
+      }
+    },
+
+    "common.filter.tooltip": {
+      "default_en": "Filter by category",
+      "translations": {
+        "de": "Nach Kategorie filtern",
+        "fr": "Filtrer par catégorie",
+        "es": "Filtrar por categoría",
+        "it": "Filtra per categoria",
+        "pt": "Filtrar por categoria",
+        "nl": "Filteren op categorie",
+        "pl": "Filtruj wg kategorii",
+        "uk": "Фільтрувати за категорією"
+      }
+    },
+
+    "common.player.repeat": {
+      "default_en": "Repeat",
+      "translations": {
+        "de": "Wiederholen",
+        "fr": "Répéter",
+        "es": "Repetir",
+        "it": "Ripeti",
+        "pt": "Repetir",
+        "nl": "Herhalen",
+        "pl": "Powtórz",
+        "uk": "Повтор"
+      }
+    },
+    "common.player.shuffle": {
+      "default_en": "Shuffle",
+      "translations": {
+        "de": "Zufällig",
+        "fr": "Aléatoire",
+        "es": "Aleatorio",
+        "it": "Casuale",
+        "pt": "Aleatório",
+        "nl": "Shuffle",
+        "pl": "Losowo",
+        "uk": "Перемішати"
+      }
+    },
+    "common.player.swipe_hint": {
+      "default_en": "Tap to show controls • Swipe ↑↓ to close • Swipe ←→ to navigate",
+      "translations": {
+        "de": "Tippe, um Steuerelemente anzuzeigen • Wische ↑↓ zum Schließen • Wische ←→ zur Navigation",
+        "fr": "Touchez pour afficher les contrôles • Balayez ↑↓ pour fermer • Balayez ←→ pour naviguer",
+        "es": "Toca para mostrar controles • Desliza ↑↓ para cerrar • Desliza ←→ para navegar",
+        "it": "Tocca per mostrare i controlli • Scorri ↑↓ per chiudere • Scorri ←→ per navigare",
+        "pt": "Toque para mostrar os controles • Deslize ↑↓ para fechar • Deslize ←→ para navegar",
+        "nl": "Tik om bediening te tonen • Veeg ↑↓ om te sluiten • Veeg ←→ om te navigeren",
+        "pl": "Stuknij, aby pokazać sterowanie • Przesuń ↑↓ aby zamknąć • Przesuń ←→ aby nawigować",
+        "uk": "Торкніться, щоб показати керування • Проведіть ↑↓, щоб закрити • Проведіть ←→, щоб переміщатися"
+      }
+    },
+    "common.player.no_support": {
+      "default_en": "Your browser does not support the video tag.",
+      "translations": {
+        "de": "Ihr Browser unterstützt das Video-Tag nicht.",
+        "fr": "Votre navigateur ne prend pas en charge la balise vidéo.",
+        "es": "Tu navegador no admite la etiqueta de video.",
+        "it": "Il tuo browser non supporta il tag video.",
+        "pt": "Seu navegador não suporta a tag de vídeo.",
+        "nl": "Je browser ondersteunt het video-element niet.",
+        "pl": "Twoja przeglądarka nie obsługuje znacznika wideo.",
+        "uk": "Ваш браузер не підтримує відео-тег."
+      }
+    },
+
+    "breadcrumbs.home": {
+      "default_en": "Home",
+      "translations": {
+        "de": "Startseite",
+        "fr": "Accueil",
+        "es": "Inicio",
+        "it": "Home",
+        "pt": "Início",
+        "nl": "Home",
+        "pl": "Strona główna",
+        "uk": "Головна"
+      }
+    },
+    "breadcrumbs.articles": {
+      "default_en": "Articles",
+      "translations": {
+        "de": "Artikel",
+        "fr": "Articles",
+        "es": "Artículos",
+        "it": "Articoli",
+        "pt": "Artigos",
+        "nl": "Artikelen",
+        "pl": "Artykuły",
+        "uk": "Статті"
+      }
+    },
+    "breadcrumbs.backgrounds": {
+      "default_en": "Backgrounds",
+      "translations": {
+        "de": "Hintergründe",
+        "fr": "Fonds d'écran",
+        "es": "Fondos",
+        "it": "Sfondi",
+        "pt": "Fundos",
+        "nl": "Achtergronden",
+        "pl": "Tła",
+        "uk": "Тла"
+      }
+    },
+    "breadcrumbs.quotes": {
+      "default_en": "Quotes",
+      "translations": {
+        "de": "Zitate",
+        "fr": "Citations",
+        "es": "Citas",
+        "it": "Citazioni",
+        "pt": "Citações",
+        "nl": "Citaten",
+        "pl": "Cytaty",
+        "uk": "Цитати"
+      }
+    },
+
+    "common.visit": {
+      "default_en": "Visit",
+      "translations": {
+        "de": "Besuchen",
+        "fr": "Visiter",
+        "es": "Visitar",
+        "it": "Visita",
+        "pt": "Visitar",
+        "nl": "Bezoeken",
+        "pl": "Odwiedź",
+        "uk": "Відвідати"
+      }
+    },
+    "common.details": {
+      "default_en": "Details",
+      "translations": {
+        "de": "Details",
+        "fr": "Détails",
+        "es": "Detalles",
+        "it": "Dettagli",
+        "pt": "Detalhes",
+        "nl": "Details",
+        "pl": "Szczegóły",
+        "uk": "Деталі"
+      }
+    },
+    "common.back_to_list": {
+      "default_en": "Back to list",
+      "translations": {
+        "de": "Zurück zur Liste",
+        "fr": "Retour à la liste",
+        "es": "Volver a la lista",
+        "it": "Torna alla lista",
+        "pt": "Voltar à lista",
+        "nl": "Terug naar lijst",
+        "pl": "Powrót do listy",
+        "uk": "Назад до списку"
+      }
+    },
+
+    "article.related": {
+      "default_en": "Related Articles",
+      "translations": {
+        "de": "Ähnliche Artikel",
+        "fr": "Articles similaires",
+        "es": "Artículos relacionados",
+        "it": "Articoli correlati",
+        "pt": "Artigos relacionados",
+        "nl": "Gerelateerde artikelen",
+        "pl": "Powiązane artykuły",
+        "uk": "Схожі статті"
+      }
+    },
+    "article.nav.previous": {
+      "default_en": "Previous",
+      "translations": {
+        "de": "Zurück",
+        "fr": "Précédent",
+        "es": "Anterior",
+        "it": "Precedente",
+        "pt": "Anterior",
+        "nl": "Vorige",
+        "pl": "Poprzedni",
+        "uk": "Попередня"
+      }
+    },
+    "article.nav.next": {
+      "default_en": "Next",
+      "translations": {
+        "de": "Weiter",
+        "fr": "Suivant",
+        "es": "Siguiente",
+        "it": "Successivo",
+        "pt": "Próximo",
+        "nl": "Volgende",
+        "pl": "Następny",
+        "uk": "Наступна"
+      }
+    },
+    "article.nav.back_to": {
+      "default_en": "Back to Articles",
+      "translations": {
+        "de": "Zurück zu Artikeln",
+        "fr": "Retour aux articles",
+        "es": "Volver a artículos",
+        "it": "Torna agli articoli",
+        "pt": "Voltar aos artigos",
+        "nl": "Terug naar artikelen",
+        "pl": "Powrót do artykułów",
+        "uk": "Повернутися до статей"
+      }
+    },
+
+    "resources.visit": {
+      "default_en": "Visit",
+      "translations": {
+        "de": "Besuchen",
+        "fr": "Visiter",
+        "es": "Visitar",
+        "it": "Visita",
+        "pt": "Visitar",
+        "nl": "Bezoeken",
+        "pl": "Odwiedź",
+        "uk": "Відвідати"
+      }
+    },
+    "resources.details": {
+      "default_en": "Details",
+      "translations": {
+        "de": "Details",
+        "fr": "Détails",
+        "es": "Detalles",
+        "it": "Dettagli",
+        "pt": "Detalhes",
+        "nl": "Details",
+        "pl": "Szczegóły",
+        "uk": "Деталі"
+      }
+    },
+    "resources.support_project": {
+      "default_en": "Support the project",
+      "translations": {
+        "de": "Projekt unterstützen",
+        "fr": "Soutenir le projet",
+        "es": "Apoyar el proyecto",
+        "it": "Sostieni il progetto",
+        "pt": "Apoiar o projeto",
+        "nl": "Steun het project",
+        "pl": "Wesprzyj projekt",
+        "uk": "Підтримати проєкт"
+      }
+    },
+    "resources.or_donate_crypto": {
+      "default_en": "Or donate crypto:",
+      "translations": {
+        "de": "Oder spende in Krypto:",
+        "fr": "Ou faites un don en crypto :",
+        "es": "O dona en cripto:",
+        "it": "Oppure dona in crypto:",
+        "pt": "Ou doe em cripto:",
+        "nl": "Of doneer crypto:",
+        "pl": "Albo przekaż krypto:",
+        "uk": "Або задонатьте крипто:"
+      }
+    },
+    "common.copy": {
+      "default_en": "Copy",
+      "translations": {
+        "de": "Kopieren",
+        "fr": "Copier",
+        "es": "Copiar",
+        "it": "Copia",
+        "pt": "Copiar",
+        "nl": "Kopiëren",
+        "pl": "Kopiuj",
+        "uk": "Копіювати"
+      }
+    },
+    "common.copied": {
+      "default_en": "Wallet address copied!",
+      "translations": {
+        "de": "Wallet‑Adresse kopiert!",
+        "fr": "Adresse de portefeuille copiée !",
+        "es": "¡Dirección de billetera copiada!",
+        "it": "Indirizzo del portafoglio copiato!",
+        "pt": "Endereço da carteira copiado!",
+        "nl": "Walletadres gekopieerd!",
+        "pl": "Adres portfela skopiowany!",
+        "uk": "Адресу гаманця скопійовано!"
+      }
+    },
+    "common.copy_failed": {
+      "default_en": "Failed to copy. Please copy manually.",
+      "translations": {
+        "de": "Kopieren fehlgeschlagen. Bitte manuell kopieren.",
+        "fr": "Échec de la copie. Veuillez copier manuellement.",
+        "es": "Error al copiar. Por favor copie manualmente.",
+        "it": "Copia non riuscita. Copia manualmente.",
+        "pt": "Falha ao copiar. Copie manualmente.",
+        "nl": "Kopiëren mislukt. Kopieer handmatig.",
+        "pl": "Nie udało się skopiować. Skopiuj ręcznie.",
+        "uk": "Не вдалося скопіювати. Скопіюйте вручну."
+      }
+    },
+
+    "background.labels.blur_intensity": {
+      "default_en": "Blur Intensity:",
+      "translations": {
+        "de": "Unschärfe‑Intensität:",
+        "fr": "Intensité du flou :",
+        "es": "Intensidad de desenfoque:",
+        "it": "Intensità sfocatura:",
+        "pt": "Intensidade do desfoque:",
+        "nl": "Vervagingsintensiteit:",
+        "pl": "Intensywność rozmycia:",
+        "uk": "Інтенсивність розмиття:"
+      }
+    },
+    "background.labels.added": {
+      "default_en": "Added:",
+      "translations": {
+        "de": "Hinzugefügt:",
+        "fr": "Ajouté :",
+        "es": "Añadido:",
+        "it": "Aggiunto:",
+        "pt": "Adicionado:",
+        "nl": "Toegevoegd:",
+        "pl": "Dodano:",
+        "uk": "Додано:"
+      }
+    },
+    "background.download": {
+      "default_en": "Download Image",
+      "translations": {
+        "de": "Bild herunterladen",
+        "fr": "Télécharger l'image",
+        "es": "Descargar imagen",
+        "it": "Scarica immagine",
+        "pt": "Baixar imagem",
+        "nl": "Afbeelding downloaden",
+        "pl": "Pobierz obraz",
+        "uk": "Завантажити зображення"
+      }
+    },
+
+    "quote.share_title": {
+      "default_en": "Share this quote:",
+      "translations": {
+        "de": "Diesen Spruch teilen:",
+        "fr": "Partager cette citation :",
+        "es": "Compartir esta cita:",
+        "it": "Condividi questa citazione:",
+        "pt": "Compartilhe esta citação:",
+        "nl": "Deel dit citaat:",
+        "pl": "Udostępnij ten cytat:",
+        "uk": "Поділіться цією цитатою:"
+      }
+    },
+    "quote.share.twitter": {
+      "default_en": "Twitter",
+      "translations": {
+        "de": "Twitter",
+        "fr": "Twitter",
+        "es": "Twitter",
+        "it": "Twitter",
+        "pt": "Twitter",
+        "nl": "Twitter",
+        "pl": "Twitter",
+        "uk": "Twitter"
+      }
+    },
+    "quote.share.facebook": {
+      "default_en": "Facebook",
+      "translations": {
+        "de": "Facebook",
+        "fr": "Facebook",
+        "es": "Facebook",
+        "it": "Facebook",
+        "pt": "Facebook",
+        "nl": "Facebook",
+        "pl": "Facebook",
+        "uk": "Facebook"
+      }
+    },
+    "quote.share.linkedin": {
+      "default_en": "LinkedIn",
+      "translations": {
+        "de": "LinkedIn",
+        "fr": "LinkedIn",
+        "es": "LinkedIn",
+        "it": "LinkedIn",
+        "pt": "LinkedIn",
+        "nl": "LinkedIn",
+        "pl": "LinkedIn",
+        "uk": "LinkedIn"
+      }
+    },
+
+    "tired.form.send": {
+      "default_en": "Send",
+      "translations": {
+        "de": "Senden",
+        "fr": "Envoyer",
+        "es": "Enviar",
+        "it": "Invia",
+        "pt": "Enviar",
+        "nl": "Verzenden",
+        "pl": "Wyślij",
+        "uk": "Надіслати"
+      }
+    },
+    "tired.form.success": {
+      "default_en": "Thank you for your message! I will try to answer as soon as possible.",
+      "translations": {
+        "de": "Danke für deine Nachricht! Ich werde so bald wie möglich antworten.",
+        "fr": "Merci pour votre message ! Je répondrai dès que possible.",
+        "es": "¡Gracias por tu mensaje! Intentaré responder lo antes posible.",
+        "it": "Grazie per il tuo messaggio! Risponderò il prima possibile.",
+        "pt": "Obrigado pela sua mensagem! Tentarei responder o mais rápido possível.",
+        "nl": "Bedankt voor je bericht! Ik zal zo snel mogelijk reageren.",
+        "pl": "Dziękuję za wiadomość! Odpowiem tak szybko, jak to możliwe.",
+        "uk": "Дякую за ваше повідомлення! Я відповім якнайшвидше."
+      }
+    },
+    "tired.form.privacy": {
+      "default_en": "Privacy notice:",
+      "translations": {
+        "de": "Hinweis zum Datenschutz:",
+        "fr": "Avis de confidentialité :",
+        "es": "Aviso de privacidad:",
+        "it": "Informativa sulla privacy:",
+        "pt": "Aviso de privacidade:",
+        "nl": "Privacyverklaring:",
+        "pl": "Informacja o prywatności:",
+        "uk": "Повідомлення про конфіденційність:"
+      }
+    },
+
+    "articles.list.title": {
+      "default_en": "Articles",
+      "translations": {
+        "de": "Artikel",
+        "fr": "Articles",
+        "es": "Artículos",
+        "it": "Articoli",
+        "pt": "Artigos",
+        "nl": "Artikelen",
+        "pl": "Artykuły",
+        "uk": "Статті"
+      }
+    },
+    "articles.list.subtitle": {
+      "default_en": "Notes, thoughts and stories for a calmer mind.",
+      "translations": {
+        "de": "Notizen, Gedanken und Geschichten für einen ruhigeren Geist.",
+        "fr": "Notes, réflexions et histoires pour un esprit plus apaisé.",
+        "es": "Notas, ideas e historias para una mente más tranquila.",
+        "it": "Appunti, pensieri e storie per una mente più serena.",
+        "pt": "Notas, pensamentos e histórias para uma mente mais calma.",
+        "nl": "Notities, gedachten en verhalen voor een rustigere geest.",
+        "pl": "Notatki, myśli i historie dla spokojniejszego umysłu.",
+        "uk": "Нотатки, думки та історії для спокійнішого розуму."
+      }
+    },
+    "empty.resources": {
+      "default_en": "No resources yet. Please check back later!",
+      "translations": {
+        "de": "Noch keine Ressourcen. Bitte später erneut prüfen!",
+        "fr": "Pas encore de ressources. Revenez plus tard !",
+        "es": "Aún no hay recursos. ¡Vuelve más tarde!",
+        "it": "Nessuna risorsa disponibile. Ricontrolla più tardi!",
+        "pt": "Ainda não há recursos. Por favor, volte mais tarde!",
+        "nl": "Nog geen resources. Kom later terug!",
+        "pl": "Brak zasobów. Sprawdź ponownie później!",
+        "uk": "Поки що немає ресурсів. Будь ласка, перевірте пізніше!"
+      }
+    },
+    "youtube.watch": {
+      "default_en": "Watch on YouTube",
+      "translations": {
+        "de": "Auf YouTube ansehen",
+        "fr": "Regarder sur YouTube",
+        "es": "Ver en YouTube",
+        "it": "Guarda su YouTube",
+        "pt": "Assistir no YouTube",
+        "nl": "Bekijken op YouTube",
+        "pl": "Obejrzyj w YouTube",
+        "uk": "Дивитися на YouTube"
+      }
+    },
+    "youtube.related": {
+      "default_en": "More Curated Videos",
+      "translations": {
+        "de": "Weitere kuratierte Videos",
+        "fr": "Plus de vidéos sélectionnées",
+        "es": "Más videos curados",
+        "it": "Altri video curati",
+        "pt": "Mais vídeos selecionados",
+        "nl": "Meer gecureerde video's",
+        "pl": "Więcej wyselekcjonowanych filmów",
+        "uk": "Більше дібраних відео"
+      }
+    },
+    "video.related": {
+      "default_en": "More Peaceful Videos",
+      "translations": {
+        "de": "Weitere friedliche Videos",
+        "fr": "Plus de vidéos apaisantes",
+        "es": "Más videos tranquilos",
+        "it": "Altri video rilassanti",
+        "pt": "Mais vídeos tranquilos",
+        "nl": "Meer rustgevende video's",
+        "pl": "Więcej spokojnych filmów",
+        "uk": "Більше спокійних відео"
+      }
+    },
+    "common.close": {
+      "default_en": "Close",
+      "translations": {
+        "de": "Schließen",
+        "fr": "Fermer",
+        "es": "Cerrar",
+        "it": "Chiudi",
+        "pt": "Fechar",
+        "nl": "Sluiten",
+        "pl": "Zamknij",
+        "uk": "Закрити"
+      }
+    },
+    "common.back": {
+      "default_en": "Back",
+      "translations": {
+        "de": "Zurück",
+        "fr": "Retour",
+        "es": "Atrás",
+        "it": "Indietro",
+        "pt": "Voltar",
+        "nl": "Terug",
+        "pl": "Wstecz",
+        "uk": "Назад"
+      }
+    },
+    "donation.support_title": {
+      "default_en": "Support the project",
+      "translations": {
+        "de": "Unterstütze das Projekt",
+        "fr": "Soutenir le projet",
+        "es": "Apoya el proyecto",
+        "it": "Sostieni il progetto",
+        "pt": "Apoie o projeto",
+        "nl": "Steun het project",
+        "pl": "Wesprzyj projekt",
+        "uk": "Підтримати проєкт"
+      }
+    },
+    "donation.note": {
+      "default_en": "No ads. Independent and simple by design. Your help keeps it online.",
+      "translations": {
+        "de": "Keine Werbung. Unabhängig und bewusst einfach. Deine Hilfe hält es online.",
+        "fr": "Sans pub. Indépendant et simple par choix. Votre aide le maintient en ligne.",
+        "es": "Sin anuncios. Independiente y simple por diseño. Tu ayuda lo mantiene en línea.",
+        "it": "Niente pubblicità. Indipendente e semplice per scelta. Il tuo aiuto lo mantiene online.",
+        "pt": "Sem anúncios. Independente e simples por design. Sua ajuda o mantém online.",
+        "nl": "Geen advertenties. Onafhankelijk en eenvoudig van opzet. Jouw hulp houdt het online.",
+        "pl": "Bez reklam. Niezależny i prosty z założenia. Twoja pomoc utrzymuje go online.",
+        "uk": "Без реклами. Незалежний і простий за задумом. Ваша допомога тримає сайт онлайн."
+      }
+    },
+    "donation.or_crypto": {
+      "default_en": "Or donate crypto:",
+      "translations": {
+        "de": "Oder in Krypto spenden:",
+        "fr": "Ou faites un don en crypto :",
+        "es": "O dona en cripto:",
+        "it": "Oppure dona in crypto:",
+        "pt": "Ou doe em cripto:",
+        "nl": "Of doneer crypto:",
+        "pl": "Albo przekaż krypto:",
+        "uk": "Або задонатьте крипто:"
+      }
+    },
+
+    "about.title": {
+      "default_en": "About — MindWaves | Gentle Space for Healing & Clarity",
+      "translations": {
+        "de": "Über — MindWaves | Sanfter Raum für Heilung & Klarheit",
+        "fr": "À propos — MindWaves | Espace doux pour la guérison et la clarté",
+        "es": "Acerca de — MindWaves | Un espacio amable para la sanación y la claridad",
+        "it": "Informazioni — MindWaves | Spazio gentile per guarigione e chiarezza",
+        "pt": "Sobre — MindWaves | Espaço gentil para cura e clareza",
+        "nl": "Over — MindWaves | Zachte plek voor heling en helderheid",
+        "pl": "O nas — MindWaves | Delikatna przestrzeń dla ukojenia i jasności",
+        "uk": "Про — MindWaves | Ніжний простір для зцілення та ясності"
+      }
+    },
+    "about.seo_h1": {
+      "default_en": "About MindWaves — A Gentle Space for Support",
+      "translations": {
+        "de": "Über MindWaves — Ein sanfter Ort der Unterstützung",
+        "fr": "À propos de MindWaves — Un espace doux de soutien",
+        "es": "Sobre MindWaves — Un espacio amable de apoyo",
+        "it": "Su MindWaves — Uno spazio gentile di supporto",
+        "pt": "Sobre o MindWaves — Um espaço gentil de apoio",
+        "nl": "Over MindWaves — Een zachte plek voor steun",
+        "pl": "O MindWaves — Delikatna przestrzeń wsparcia",
+        "uk": "Про MindWaves — Ніжний простір підтримки"
+      }
+    },
+    "about.meta_description": {
+      "default_en": "MindWaves is a calm space for support and healing. Simple guidance, tools, and inspiration to help you feel steady and seen.",
+      "translations": {
+        "de": "MindWaves ist ein ruhiger Raum für Unterstützung und Heilung. Einfache Impulse, Werkzeuge und Inspiration für innere Stabilität.",
+        "fr": "MindWaves est un espace apaisant pour le soutien et la guérison. Des repères simples, des outils et de l'inspiration pour se sentir plus stable et vu.",
+        "es": "MindWaves es un espacio tranquilo para el apoyo y la sanación. Orientación simple, herramientas e inspiración para sentirte firme y visto.",
+        "it": "MindWaves è uno spazio calmo per supporto e guarigione. Semplici spunti, strumenti e ispirazione per sentirti stabile e visto.",
+        "pt": "MindWaves é um espaço calmo para apoio e cura. Orientação simples, ferramentas e inspiração para você se sentir firme e visto.",
+        "nl": "MindWaves is een rustige plek voor steun en heling. Eenvoudige aanwijzingen, tools en inspiratie om je stevig en gezien te voelen.",
+        "pl": "MindWaves to spokojna przestrzeń wsparcia i ukojenia. Proste wskazówki, narzędzia i inspiracje, by poczuć stabilność i zauważenie.",
+        "uk": "MindWaves — спокійний простір підтримки та зцілення. Прості підказки, інструменти й натхнення, щоб відчути опору і бути поміченим."
+      }
+    },
+    "about.meta_keywords": {
+      "default_en": "about MindWaves, mental wellness, healing, mindfulness, gentle support, inspiration, clarity",
+      "translations": {
+        "de": "über MindWaves, mentales Wohlbefinden, Heilung, Achtsamkeit, sanfte Unterstützung, Inspiration, Klarheit",
+        "fr": "à propos de MindWaves, bien-être mental, guérison, pleine conscience, soutien doux, inspiration, clarté",
+        "es": "sobre MindWaves, bienestar mental, sanación, atención plena, apoyo amable, inspiración, claridad",
+        "it": "su MindWaves, benessere mentale, guarigione, consapevolezza, supporto gentile, ispirazione, chiarezza",
+        "pt": "sobre MindWaves, bem-estar mental, cura, atenção plena, apoio gentil, inspiração, clareza",
+        "nl": "over MindWaves, mentaal welzijn, heling, mindfulness, zachte steun, inspiratie, helderheid",
+        "pl": "o MindWaves, dobrostan psychiczny, ukojenie, uważność, delikatne wsparcie, inspiracja, klarowność",
+        "uk": "про MindWaves, ментальне здоров'я, зцілення, усвідомленість, ніжна підтримка, натхнення, ясність"
+      }
+    },
+    "about.og_title": {
+      "default_en": "About — MindWaves | Healing & Clarity",
+      "translations": {
+        "de": "Über — MindWaves | Heilung & Klarheit",
+        "fr": "À propos — MindWaves | Guérison & Clarté",
+        "es": "Acerca de — MindWaves | Sanación y Claridad",
+        "it": "Informazioni — MindWaves | Guarigione e Chiarezza",
+        "pt": "Sobre — MindWaves | Cura e Clareza",
+        "nl": "Over — MindWaves | Heling & Helderheid",
+        "pl": "O nas — MindWaves | Ukojenie i Jasność",
+        "uk": "Про — MindWaves | Зцілення та ясність"
+      }
+    },
+    "about.og_description": {
+      "default_en": "A gentle space for mental wellness with guidance, inspiration, and useful tools.",
+      "translations": {
+        "de": "Ein sanfter Raum für mentales Wohlbefinden mit Impulsen, Inspiration und hilfreichen Tools.",
+        "fr": "Un espace doux pour le bien-être mental avec des repères, de l'inspiration et des outils utiles.",
+        "es": "Un espacio amable para el bienestar mental, con guía, inspiración y herramientas útiles.",
+        "it": "Uno spazio gentile per il benessere mentale, con spunti, ispirazione e strumenti utili.",
+        "pt": "Um espaço gentil para o bem-estar mental com orientação, inspiração e ferramentas úteis.",
+        "nl": "Een zachte plek voor mentaal welzijn met aanwijzingen, inspiratie en handige tools.",
+        "pl": "Delikatna przestrzeń dobrostanu psychicznego z wskazówkami, inspiracją i narzędziami.",
+        "uk": "Ніжний простір ментального благополуччя з підказками, натхненням і корисними інструментами."
+      }
+    },
+    "about.twitter_title": {
+      "default_en": "About MindWaves — Gentle Support",
+      "translations": {
+        "de": "Über MindWaves — Sanfte Unterstützung",
+        "fr": "À propos de MindWaves — Soutien doux",
+        "es": "Sobre MindWaves — Apoyo amable",
+        "it": "Su MindWaves — Supporto gentile",
+        "pt": "Sobre o MindWaves — Apoio gentil",
+        "nl": "Over MindWaves — Zachte steun",
+        "pl": "O MindWaves — Delikatne wsparcie",
+        "uk": "Про MindWaves — Ніжна підтримка"
+      }
+    },
+    "about.twitter_description": {
+      "default_en": "Calm guidance, tools, and inspiration for healing and clarity.",
+      "translations": {
+        "de": "Ruhige Impulse, Tools und Inspiration für Heilung und Klarheit.",
+        "fr": "Des repères apaisés, des outils et de l'inspiration pour la guérison et la clarté.",
+        "es": "Orientación serena, herramientas e inspiración para sanar y aclarar.",
+        "it": "Suggerimenti pacati, strumenti e ispirazione per guarigione e chiarezza.",
+        "pt": "Orientação tranquila, ferramentas e inspiração para cura e clareza.",
+        "nl": "Kalm advies, tools en inspiratie voor heling en helderheid.",
+        "pl": "Spokojne wskazówki, narzędzia i inspiracje dla ukojenia i jasności.",
+        "uk": "Спокійні підказки, інструменти й натхнення для зцілення та ясності."
+      }
+    },
+    "about.hero.title": {
+      "default_en": "About MindWaves",
+      "translations": {
+        "de": "Über MindWaves",
+        "fr": "À propos de MindWaves",
+        "es": "Acerca de MindWaves",
+        "it": "Informazioni su MindWaves",
+        "pt": "Sobre o MindWaves",
+        "nl": "Over MindWaves",
+        "pl": "O MindWaves",
+        "uk": "Про MindWaves"
+      }
+    },
+    "about.hero.subtitle": {
+      "default_en": "I started this project as a quiet corner for the mind — a place to pause and breathe. No pressure, no noise — just small pieces of support that help you stay steady.",
+      "translations": {
+        "de": "Ich habe dieses Projekt als ruhige Ecke für den Geist begonnen – ein Ort zum Innehalten und Durchatmen. Kein Druck, kein Lärm – nur kleine Stücke Unterstützung, die helfen, stabil zu bleiben.",
+        "fr": "J'ai créé ce projet comme un coin calme pour l'esprit — un lieu pour faire une pause et respirer. Sans pression, sans bruit — juste de petites formes de soutien pour rester stable.",
+        "es": "Inicié este proyecto como un rincón tranquilo para la mente — un lugar para hacer una pausa y respirar. Sin presión, sin ruido — solo pequeños apoyos que te ayudan a mantenerte firme.",
+        "it": "Ho iniziato questo progetto come un angolo tranquillo per la mente — un luogo per fermarsi e respirare. Niente pressione, niente rumore — solo piccoli supporti per restare saldi.",
+        "pt": "Comecei este projeto como um canto calmo para a mente — um lugar para pausar e respirar. Sem pressão, sem ruído — apenas pequenos apoios que ajudam você a se manter firme.",
+        "nl": "Ik begon dit project als een stille hoek voor de geest — een plek om te pauzeren en te ademen. Geen druk, geen lawaai — slechts kleine stukjes steun.",
+        "pl": "Rozpocząłem ten projekt jako cichy kącik dla umysłu — miejsce, by zatrzymać się i odetchnąć. Bez presji, bez hałasu — tylko małe formy wsparcia.",
+        "uk": "Я почав цей проєкт як тихий куточок для розуму — місце, де можна зупинитися і видихнути. Без тиску, без шуму — лише невеликі прояви підтримки."
+      }
+    },
+    "about.cta.label": {
+      "default_en": "Support MindWaves",
+      "translations": {
+        "de": "MindWaves unterstützen",
+        "fr": "Soutenir MindWaves",
+        "es": "Apoyar MindWaves",
+        "it": "Sostieni MindWaves",
+        "pt": "Apoiar MindWaves",
+        "nl": "Steun MindWaves",
+        "pl": "Wesprzyj MindWaves",
+        "uk": "Підтримати MindWaves"
+      }
+    },
+    "about.intro.p1": {
+      "default_en": "You know that feeling when your mind won't quiet down? When stress builds up and you need something that actually works? I live with this every day. In a country at war, with a small child, I'm constantly looking for ways to find moments of calm in the chaos.",
+      "translations": {
+        "de": "Kennst du das Gefühl, wenn der Geist nicht zur Ruhe kommt? Wenn sich Stress aufbaut und du etwas brauchst, das wirklich hilft? Damit lebe ich jeden Tag. In einem Land im Krieg, mit einem kleinen Kind, suche ich ständig nach Möglichkeiten, Momente der Ruhe im Chaos zu finden.",
+        "fr": "Vous connaissez ce sentiment lorsque l'esprit ne se calme pas ? Quand le stress monte et qu'il faut quelque chose qui fonctionne vraiment ? Je vis avec ça chaque jour. Dans un pays en guerre, avec un petit enfant, je cherche sans cesse des moments de calme au milieu du chaos.",
+        "es": "¿Conoces esa sensación cuando tu mente no se calla? Cuando el estrés se acumula y necesitas algo que de verdad funcione? Vivo con esto cada día. En un país en guerra, con un niño pequeño, busco continuamente momentos de calma en el caos.",
+        "it": "Conosci quella sensazione quando la mente non si placa? Quando lo stress aumenta e serve qualcosa che funzioni davvero? Ci convivo ogni giorno. In un paese in guerra, con un bambino piccolo, cerco costantemente momenti di calma nel caos.",
+        "pt": "Conhece aquela sensação quando a mente não desacelera? Quando o estresse aumenta e você precisa de algo que realmente funcione? Eu vivo isso todos os dias. Em um país em guerra, com uma criança pequena, busco constantemente momentos de calma no caos.",
+        "nl": "Ken je dat gevoel wanneer je geest niet tot rust komt? Wanneer de stress oploopt en je iets nodig hebt dat echt werkt? Ik leef hier elke dag mee. In een land in oorlog, met een klein kind, zoek ik voortdurend naar momenten van rust in de chaos.",
+        "pl": "Znasz to uczucie, gdy umysł nie potrafi się wyciszyć? Gdy narasta stres i potrzebujesz czegoś, co naprawdę działa? Żyję z tym codziennie. W kraju ogarniętym wojną, z małym dzieckiem, nieustannie szukam chwil spokoju w chaosie.",
+        "uk": "Знаєш це відчуття, коли розум не стихає? Коли стрес наростає і потрібно щось, що справді працює? Я живу з цим щодня. У країні, що воює, з малою дитиною, я постійно шукаю способи знайти миті тиші посеред хаосу."
+      }
+    },
+    "about.intro.p2": {
+      "default_en": "Every piece of content here — I try on myself first. If a short video helps me feel the beauty of our world again, if calming music actually quiets my racing thoughts, if something genuinely reduces my stress level — then I share it here. Simple as that. No fluff, just what works when you really need it.",
+      "translations": {}
+    },
+    "tired.intro.p1": {
+      "default_en": "It's okay to feel tired. It's okay to need a break. You don't have to be strong all the time.",
+      "translations": {}
+    },
+    "tired.intro.p2": {
+      "default_en": "Sometimes life feels overwhelming. Sometimes you just need to rest. That's completely normal and okay.",
+      "translations": {}
+    },
+    "tired.intro.p3": {
+      "default_en": "Here are some gentle reminders:",
+      "translations": {}
+    },
+    "tired.reminders.1": {
+      "default_en": "You don't have to be productive every moment",
+      "translations": {}
+    },
+    "tired.reminders.2": {
+      "default_en": "Rest is not a waste of time",
+      "translations": {}
+    },
+    "tired.reminders.3": {
+      "default_en": "It's okay to ask for help",
+      "translations": {}
+    },
+    "tired.reminders.4": {
+      "default_en": "Your feelings are valid",
+      "translations": {}
+    },
+    "tired.reminders.5": {
+      "default_en": "Tomorrow is a new day",
+      "translations": {}
+    },
+    "tired.intro.p4": {
+      "default_en": "Take a deep breath. You're doing better than you think.",
+      "translations": {}
+    },
+    "tired.support_message": {
+      "default_en": "If you feel tired, lost, or just need a warm word, you can write to me. I am not a psychologist, but sometimes a friendly word or advice is all we need to feel a little better. This is a place for support, not professional help, but you are not alone.",
+      "translations": {}
+    },
+    "tired.form.privacy_body": {
+      "default_en": "Your message is private and will be kept confidential. Your email is only needed so I can reply. Replies may be delayed; please also check your Spam folder in case my response lands there. Important: I am not a psychologist or licensed mental health professional. This is friendly support only and not medical or crisis advice. If you are in immediate danger or thinking about harming yourself, please contact local emergency services or a crisis hotline in your country.",
+      "translations": {}
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{% extends "admin/change_form.html" %}
+
+{% block object-tools-items %}
+  {% if original and change %}
+    <li>
+      <form action="{% url 'admin:game_gamemediaasset_import_from_static' original.pk %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <input type="hidden" name="delete_source" value="1" />
+        <button type="submit" class="button" style="margin-right:6px;">Import from static</button>
+      </form>
+    </li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

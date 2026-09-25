@@ -1,0 +1,525 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load site_text %}
+{% load i18n %}
+
+{% block title %}Welcome to MindWaves — A Corner of Calm in a Stressful World{% endblock title %}
+{% block seo_h1 %}MindWaves — Personal Methods for Mental Wellness & Stress Relief{% endblock seo_h1 %}
+
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}A personal sanctuary for mental calm created through lived experience. Short videos, peaceful music, psychology insights, and science-backed methods to ease your nervous system. Born from real stress, built for real relief.{% endblock meta_description %}
+{% block meta_keywords %}stress relief, mental calm, anxiety help, war stress, nervous system calm, peaceful videos, relaxation music, psychology science, mental resilience, mindfulness space, personal wellness{% endblock meta_keywords %}
+
+{% block og_title %}MindWaves — A Corner of Calm: Personal Methods for Stress Relief{% endblock og_title %}
+{% block og_description %}Real methods from real stress. Find calm through short videos, peaceful music, and psychology-backed techniques. Not a therapist—just someone sharing what works.{% endblock og_description %}
+
+{% block extra_css %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        overflow: hidden;
+        min-height: 100vh;
+        width: 100vw;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .welcome-container {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .welcome-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .welcome-bg .background-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .welcome-bg .background-image.loaded { opacity: 1; }
+
+    .welcome-content {
+        position: relative;
+        z-index: 10;
+        max-width: 800px;
+        width: 90%;
+        text-align: center;
+        padding: 46px 40px 40px;
+        margin-top: 60px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(35px);
+        -webkit-backdrop-filter: blur(35px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        animation: contentFadeIn 1s ease-out;
+    }
+
+    @keyframes contentFadeIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    .welcome-logo {
+        font-size: 48px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        letter-spacing: 1px;
+    }
+
+    .welcome-title {
+        font-size: 32px;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .welcome-story {
+        text-align: left;
+        margin-bottom: 30px;
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 15px;
+        padding-right: 20px;
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 12px;
+    }
+
+    .welcome-story::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .welcome-story::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+    }
+
+    .welcome-story::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+    }
+
+    .welcome-story::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    .welcome-paragraph {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.98);
+        margin-bottom: 18px;
+        line-height: 1.7;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .welcome-paragraph:last-child {
+        margin-bottom: 0;
+    }
+
+    .welcome-cta {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        margin-top: 40px;
+    }
+
+    .btn-enter {
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        padding: 16px 50px;
+        border-radius: 30px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-enter:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+        background: linear-gradient(45deg, #764ba2 0%, #667eea 100%);
+    }
+
+    .skip-text {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Language Selector Styles */
+    .welcome-lang-selector {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px 10px;
+        margin: -10px auto 20px;
+        width: fit-content;
+        max-width: 100%;
+        background: rgba(20, 20, 35, 0.35);
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .lang-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: #eef3ff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+        background: rgba(255, 255, 255, 0.10);
+        letter-spacing: 0.2px;
+    }
+
+    .lang-pill:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .lang-pill.active {
+        background: linear-gradient(45deg, rgba(102, 126, 234, 0.85), rgba(118, 75, 162, 0.85));
+        border-color: rgba(255, 255, 255, 0.45);
+        color: #fff;
+        box-shadow: 0 6px 14px rgba(102, 126, 234, 0.35);
+    }
+
+    .lang-flag { font-size: 14px; }
+
+    @media (max-width: 768px) {
+        .welcome-lang-selector {
+            margin: -8px auto 18px;
+            padding: 6px 8px;
+        }
+
+        .lang-pill {
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
+        .welcome-content {
+            padding: 34px 20px 28px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin-top: 70px;
+        }
+
+        .welcome-logo {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-story {
+            max-height: none;
+            margin-bottom: 25px;
+        }
+
+        .welcome-paragraph {
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .welcome-cta {
+            margin-top: 35px;
+        }
+
+        .btn-enter {
+            padding: 14px 40px;
+            font-size: 16px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .lang-pill {
+            padding: 4px 8px;
+            font-size: 10px;
+        }
+
+        .welcome-content {
+            padding: 28px 18px 24px;
+            margin-top: 58px;
+        }
+
+        .welcome-logo {
+            font-size: 28px;
+        }
+
+        .welcome-title {
+            font-size: 20px;
+        }
+
+        .welcome-story {
+            margin-bottom: 20px;
+        }
+
+        .welcome-paragraph {
+            font-size: 13px;
+            margin-bottom: 13px;
+            line-height: 1.5;
+        }
+
+        .welcome-cta {
+            margin-top: 30px;
+        }
+
+        .btn-enter {
+            padding: 12px 35px;
+            font-size: 15px;
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .btn-enter {
+        animation: pulse 2s infinite;
+    }
+
+    .btn-enter:hover {
+        animation: none;
+    }
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="welcome-container">
+    <!-- Background -->
+    <div class="welcome-bg" id="welcomeBg">
+        {% if background_images %}
+            {% for bg in background_images %}
+                {% if bg.image %}
+                    <img src="{{ bg.image.url }}"
+                         alt="MindWaves background"
+                         class="background-image"
+                         style="filter: blur({{ bg.blur_intensity|default:5 }}px)"
+                         loading="eager"
+                         data-index="{{ forloop.counter0 }}">
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Content -->
+    <div class="welcome-content">
+        {% with current_code=request.LANGUAGE_CODE|upper %}
+        {% with current_lang=request.LANGUAGE_CODE|lower %}
+        <nav class="welcome-lang-selector" aria-label="Language selector">
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="en">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'en' %}active{% endif %}">
+                    <span class="lang-flag">🇬🇧</span><span>English</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="de">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'de' %}active{% endif %}">
+                    <span class="lang-flag">🇩🇪</span><span>Deutsch</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="fr">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'fr' %}active{% endif %}">
+                    <span class="lang-flag">🇫🇷</span><span>Français</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="es">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'es' %}active{% endif %}">
+                    <span class="lang-flag">🇪🇸</span><span>Español</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="it">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'it' %}active{% endif %}">
+                    <span class="lang-flag">🇮🇹</span><span>Italiano</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="pt">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'pt' %}active{% endif %}">
+                    <span class="lang-flag">🇵🇹</span><span>Português</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="nl">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'nl' %}active{% endif %}">
+                    <span class="lang-flag">🇳🇱</span><span>Nederlands</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="pl">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'pl' %}active{% endif %}">
+                    <span class="lang-flag">🇵🇱</span><span>Polski</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="uk">
+                <input type="hidden" name="next" value="{% url 'main:welcome' %}">
+                <button type="submit" class="lang-pill {% if current_lang == 'uk' %}active{% endif %}">
+                    <span class="lang-flag">🇺🇦</span><span>Українська</span>
+                </button>
+            </form>
+        </nav>
+        {% endwith %}
+        {% endwith %}
+        <h1 class="welcome-title">{% site_text 'welcome.title' default="Hey there, friend." %}</h1>
+        
+        <div class="welcome-story">
+            <p class="welcome-paragraph">
+                {% site_text 'welcome.paragraph1' default="This site is a small corner of calm. It's not run by a professional psychologist — it's simply a space to unwind and find peace. Perhaps my methods will work for you too." %}
+            </p>
+            
+            <p class="welcome-paragraph">
+                {% site_text 'welcome.paragraph2' default="Life has me living in constant stress. My country is at war, I have a young child, and every single day tests the limits of my mental resilience. So I've had to constantly search for ways to calm my nervous system." %}
+            </p>
+            
+            <p class="welcome-paragraph">
+                {% site_text 'welcome.paragraph3' default="I'm not into esoteric practices or mysticism, and I don't believe in religion — but I do believe in the power of the human mind. After all, our brains run on electricity and magnetic fields, and that's pure physics. I also believe in psychology as a science, even though I understand we still know so little about how our bodies actually work." %}
+            </p>
+            
+            <p class="welcome-paragraph">
+                {% site_text 'welcome.paragraph4' default="Everything on this site reflects my own methods. They work for me: short videos you can lose yourself in and imagine being somewhere far away, beautiful music for rest and focus, and my thoughts on psychology backed by links to scientific research." %}
+            </p>
+            
+            <p class="welcome-paragraph">
+                {% site_text 'welcome.paragraph5' default="I'm constantly working on the site, but unfortunately I can't dedicate as much time as I'd like. Translation into different languages is still a work in progress, and I'm gradually adding new sections. Right now the site runs on my home server, so there may be occasional interruptions." %}
+            </p>
+            
+        </div>
+
+        <div class="welcome-cta">
+            <form method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-enter">{% site_text 'welcome.button' default="Enter MindWaves" %}</button>
+            </form>
+            <p class="skip-text">{% site_text 'welcome.skip_text' default="You'll see this page only once" %}</p>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+    // Show random background on load
+    function showRandomBackground() {
+        const backgrounds = document.querySelectorAll('.background-image');
+        if (backgrounds.length > 0) {
+            const randomIndex = Math.floor(Math.random() * backgrounds.length);
+            backgrounds.forEach((bg, index) => {
+                if (index === randomIndex) {
+                    bg.classList.add('loaded');
+                }
+            });
+        }
+    }
+
+    // Preload images
+    function preloadImages() {
+        const backgroundImages = document.querySelectorAll('.background-image');
+        let imagesLoaded = 0;
+        const totalImages = backgroundImages.length;
+        
+        if (totalImages === 0) {
+            return;
+        }
+
+        backgroundImages.forEach((img) => {
+            const preloadImg = new Image();
+            
+            preloadImg.onload = function() {
+                imagesLoaded++;
+                if (imagesLoaded === 1) {
+                    showRandomBackground();
+                }
+            };
+            
+            preloadImg.onerror = function() {
+                imagesLoaded++;
+                if (imagesLoaded === 1) {
+                    showRandomBackground();
+                }
+            };
+            
+            preloadImg.src = img.src;
+        });
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+        preloadImages();
+    });
+</script>
+{% endblock extra_js %}

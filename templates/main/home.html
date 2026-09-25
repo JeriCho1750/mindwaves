@@ -1,0 +1,1124 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load site_text %}
+
+{% block title %}{% site_text 'home.meta.title' default='MindWaves — Healing Words, Visual Therapy & Quotes' %}{% endblock title %}
+{% block seo_h1 %}{% site_text 'home.meta.h1' default='MindWaves — Healing Words and Visual Therapy for Inner Calm' %}{% endblock seo_h1 %}
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}{% site_text 'home.meta.description' default='Find gentle words and visual therapy to restore inner calm. Motivational quotes, relaxing visuals, and mindful content for mental wellness.' %}{% endblock meta_description %}
+{% block meta_keywords %}{% site_text 'home.meta.keywords' default='healing words, inspirational quotes, visual therapy, relaxation, mindfulness, mental wellness, inner peace, motivation' %}{% endblock meta_keywords %}
+
+{% block og_title %}{% site_text 'home.og.title' default='MindWaves — Healing Words & Visual Therapy' %}{% endblock og_title %}
+{% block og_description %}{% site_text 'home.og.description' default='Gentle quotes and calming visuals to help you unwind and feel supported. Mindful content for mental wellness and inner peace.' %}{% endblock og_description %}
+
+{% block og_image %}https://{{ request.get_host }}{% static 'images/og-home-1200x630.jpg' %}{% endblock %}
+
+{% block twitter_title %}{% site_text 'home.twitter.title' default='MindWaves — Healing Words & Visual Therapy' %}{% endblock twitter_title %}
+{% block twitter_description %}{% site_text 'home.twitter.description' default='Gentle quotes and calming visuals for inner peace and mental wellness.' %}{% endblock twitter_description %}
+
+{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-home-1200x630.jpg' %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+  "name": "{% site_text 'home.meta.title' default='MindWaves — Healing Words & Visual Therapy' %}",
+  "description": "{% site_text 'home.meta.description' default='Find gentle words and visual therapy to restore inner calm. Motivational quotes, relaxing visuals, and mindful content for mental wellness.' %}",
+  "url": "https://{{ request.get_host }}{{ request.path }}",
+  "image": "https://{{ request.get_host }}{% static 'images/og-home-1200x630.jpg' %}",
+  "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+  "publisher": {"@id": "https://{{ request.get_host }}/#organization"}
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .snap-container {
+        height: 100svh;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
+        position: relative;
+        isolation: isolate;
+    }
+
+    .snap-section {
+        min-height: 100svh;
+        scroll-snap-align: start;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+    }
+
+    .snap-section { z-index: 1; }
+
+    .home-fixed-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+        pointer-events: none;
+    }
+
+    .home-fixed-bg .background-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(var(--bg-blur, 5px));
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .home-fixed-bg .background-image.loaded { opacity: 1; }
+
+    .scroll-indicator {
+        position: absolute;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        color: rgba(255,255,255,0.9);
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        user-select: none;
+        opacity: 0.9;
+        transition: opacity 0.2s ease;
+    }
+    .scroll-indicator .arrow {
+        width: 22px;
+        height: 22px;
+        border-right: 2px solid rgba(255,255,255,0.9);
+        border-bottom: 2px solid rgba(255,255,255,0.9);
+        transform: rotate(45deg);
+        margin: 6px auto 0;
+        animation: arrowPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes arrowPulse {
+        0%, 100% { opacity: 0.4; transform: rotate(45deg) translateY(0); }
+        50% { opacity: 1; transform: rotate(45deg) translateY(4px); }
+    }
+    .scroll-indicator.hide { opacity: 0; pointer-events: none; }
+
+    .section-intro { position: relative; }
+    .section-intro::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.35));
+        pointer-events: none;
+    }
+    .intro-wrap { position: relative; z-index: 1; max-width: 900px; width: 100%; color: #fff; text-align: center; }
+    .intro-title { font-size: 36px; margin-bottom: 12px; text-shadow: 1px 1px 2px rgba(0,0,0,.6); }
+    .intro-sub { font-size: 18px; opacity: .95; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,.6); }
+    .intro-desc { font-size: 16px; opacity: .9; margin-bottom: 22px; text-shadow: 1px 1px 2px rgba(0,0,0,.6); }
+    .intro-cta { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .btn { background: rgba(255,255,255,.12); color: #fff; padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(4px); box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .16s ease, box-shadow .16s ease, background .16s ease; text-decoration: none; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.18); background: rgba(255,255,255,.16); }
+    .intro-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .intro-card { display: block; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 20px; color: #fff; backdrop-filter: blur(4px); transition: transform .16s ease, box-shadow .16s ease, background .16s ease; text-decoration: none; }
+    .intro-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.16); background: rgba(255,255,255,.14); }
+    .intro-card:hover .card-icon { transform: scale(1.1); }
+    .card-icon { font-size: 40px; margin-bottom: 12px; display: block; transition: transform .2s ease; }
+    .intro-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+    .intro-card p { margin: 0; font-size: 14px; opacity: .95; line-height: 1.5; }
+
+    @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+        .scroll-indicator .arrow { animation: none; }
+    }
+
+    /* Safe mobile fallback: some Android/WebView combinations glitch with scroll-snap + inner scroll container + fixed layers */
+    @media (hover: none) and (pointer: coarse) {
+        .snap-container {
+            height: 100vh;
+            min-height: 100vh;
+            scroll-snap-type: none;
+            scroll-behavior: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .snap-section {
+            min-height: 100vh;
+            scroll-snap-align: none;
+        }
+        .home-fixed-bg {
+            position: absolute;
+        }
+        .btn,
+        .intro-card {
+            backdrop-filter: none;
+        }
+    }
+
+    body {
+        overflow-x: hidden;
+        min-height: 100vh;
+        width: 100vw;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        transition: opacity 0.5s ease;
+    }
+    
+    .loading-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+    
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .main-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        max-width: 700px;
+        width: 90%;
+        opacity: 1;
+    }
+    
+    @keyframes newspaperReveal {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            filter: brightness(0.3) contrast(1.5);
+        }
+        25% {
+            opacity: 0.3;
+            transform: translate(-50%, -50%) scale(0.3) rotate(90deg);
+            filter: brightness(0.5) contrast(1.3);
+        }
+        50% {
+            opacity: 0.6;
+            transform: translate(-50%, -50%) scale(0.6) rotate(180deg);
+            filter: brightness(0.7) contrast(1.1);
+        }
+        75% {
+            opacity: 0.8;
+            transform: translate(-50%, -50%) scale(0.85) rotate(270deg);
+            filter: brightness(0.9) contrast(1.05);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotate(360deg);
+            filter: brightness(1) contrast(1);
+        }
+    }
+
+    .inspiration-section {
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .inspiration-content {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 15px;
+        padding: 20px 25px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: box-shadow 0.2s ease;
+    }
+    
+    @keyframes inspirationReveal {
+        0% {
+            opacity: 0;
+            transform: scale(0) rotate(0deg);
+            filter: brightness(0.4) contrast(1.6) sepia(0.2);
+        }
+        25% {
+            opacity: 0.4;
+            transform: scale(0.4) rotate(90deg);
+            filter: brightness(0.6) contrast(1.4) sepia(0.1);
+        }
+        50% {
+            opacity: 0.7;
+            transform: scale(0.7) rotate(180deg);
+            filter: brightness(0.8) contrast(1.2);
+        }
+        75% {
+            opacity: 0.9;
+            transform: scale(0.9) rotate(270deg);
+            filter: brightness(0.95) contrast(1.05);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) rotate(360deg);
+            filter: brightness(1) contrast(1);
+        }
+    }
+
+    .inspiration-text {
+        font-size: 1rem;
+        line-height: 1.4;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 8px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .inspiration-tagline {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-style: italic;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    .quote-container {
+        margin-bottom: 20px;
+    }
+    
+    .quote-image-wrapper {
+        position: relative;
+        display: inline-block;
+        border: 3px solid rgba(255, 255, 255, 0.8);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    @keyframes quoteReveal {
+        0% {
+            opacity: 0;
+            transform: scale(0) rotate(0deg);
+            filter: brightness(0.2) contrast(1.8) sepia(0.3);
+        }
+        20% {
+            opacity: 0.2;
+            transform: scale(0.2) rotate(72deg);
+            filter: brightness(0.4) contrast(1.6) sepia(0.2);
+        }
+        40% {
+            opacity: 0.4;
+            transform: scale(0.4) rotate(144deg);
+            filter: brightness(0.6) contrast(1.4) sepia(0.1);
+        }
+        60% {
+            opacity: 0.6;
+            transform: scale(0.7) rotate(216deg);
+            filter: brightness(0.8) contrast(1.2);
+        }
+        80% {
+            opacity: 0.8;
+            transform: scale(0.9) rotate(288deg);
+            filter: brightness(0.9) contrast(1.1);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) rotate(360deg);
+            filter: brightness(1) contrast(1);
+        }
+    }
+    
+    .quote-image-wrapper:hover {
+        transform: scale(1.02);
+    }
+    
+    .quote-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        min-height: 300px;
+        object-fit: cover;
+    }
+    
+    .quote-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .quote-text {
+        font-size: var(--quote-size, 28px);
+        color: white;
+        margin-bottom: 15px;
+        line-height: 1.4;
+        font-style: italic;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        font-weight: 300;
+    }
+    
+    .quote-author {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 400;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+    
+    .waves-btn {
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    @keyframes buttonReveal {
+        0% {
+            opacity: 0;
+            transform: scale(0) rotate(0deg);
+            filter: brightness(0.3) contrast(1.5);
+        }
+        30% {
+            opacity: 0.3;
+            transform: scale(0.4) rotate(108deg);
+            filter: brightness(0.5) contrast(1.3);
+        }
+        60% {
+            opacity: 0.6;
+            transform: scale(0.7) rotate(216deg);
+            filter: brightness(0.8) contrast(1.1);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) rotate(360deg);
+            filter: brightness(1) contrast(1);
+        }
+    }
+    
+    .waves-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .image-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .image-modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        position: relative;
+        max-width: 90vw;
+        max-height: 90vh;
+        border: 3px solid rgba(255, 255, 255, 0.8);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .modal-image {
+        width: 100%;
+        height: auto;
+        max-height: 90vh;
+        object-fit: contain;
+    }
+
+    .modal-quote-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .modal-quote-text {
+        font-size: 32px;
+        color: white;
+        margin-bottom: 20px;
+        line-height: 1.4;
+        font-style: italic;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        font-weight: 300;
+    }
+
+    .modal-quote-author {
+        font-size: 20px;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 400;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+
+    .modal-close {
+        position: absolute;
+        top: -50px;
+        right: 0;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 50%;
+        transition: background 0.3s ease;
+    }
+
+    .modal-close:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .no-image-quote {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .no-image-quote .quote-text {
+        color: #333;
+        text-shadow: none;
+    }
+
+    .no-image-quote .quote-author {
+        color: #666;
+        text-shadow: none;
+    }
+
+    @media (max-width: 768px) {
+        .main-container {
+            width: 95%;
+            max-width: none;
+        }
+        
+        .inspiration-content {
+            padding: 16px 20px;
+        }
+        
+        .inspiration-text {
+            font-size: 0.9rem;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+        
+        .inspiration-tagline {
+            font-size: 0.8rem;
+        }
+        
+        .quote-image img {
+            min-height: 250px;
+        }
+        
+        .quote-overlay {
+            padding: 20px;
+        }
+        
+        .quote-text {
+            font-size: calc(var(--quote-size, 28px) * 0.75);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+        
+        .quote-author {
+            font-size: 16px;
+        }
+        
+        .waves-btn {
+            padding: 10px 25px;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .modal-quote-overlay {
+            padding: 25px;
+        }
+
+        .modal-quote-text {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .modal-quote-author {
+            font-size: 18px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .main-container {
+            width: 92%;
+        }
+        
+        .inspiration-content {
+            padding: 14px 16px;
+        }
+        
+        .inspiration-text {
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            line-height: 1.25;
+        }
+        
+        .inspiration-tagline {
+            font-size: 0.75rem;
+        }
+        
+        .quote-image img {
+            min-height: 200px;
+        }
+        
+        .quote-overlay {
+            padding: 15px;
+        }
+        
+        .quote-text {
+            font-size: calc(var(--quote-size, 28px) * 0.6);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+        
+        .quote-author {
+            font-size: 14px;
+        }
+        
+        .waves-btn {
+            padding: 8px 20px;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .modal-quote-overlay {
+            padding: 20px;
+        }
+
+        .modal-quote-text {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .modal-quote-author {
+            font-size: 16px;
+        }
+    }
+
+    @media (max-width: 320px) {
+        .main-container {
+            width: 90%;
+        }
+        
+        .inspiration-content {
+            padding: 12px 14px;
+        }
+        
+        .inspiration-text {
+            font-size: 0.8rem;
+            line-height: 1.2;
+        }
+        
+        .inspiration-tagline {
+            font-size: 0.7rem;
+        }
+        
+        .quote-overlay {
+            padding: 12px;
+        }
+        
+        .quote-text {
+            font-size: calc(var(--quote-size, 28px) * 0.5);
+            margin-bottom: 8px;
+        }
+        
+        .quote-author {
+            font-size: 12px;
+        }
+        
+        .waves-btn {
+            padding: 6px 18px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .modal-quote-text {
+            font-size: 18px;
+        }
+
+        .modal-quote-author {
+            font-size: 14px;
+        }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+        .main-container {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .inspiration-content {
+            padding: 8px 12px;
+        }
+        
+        .inspiration-text {
+            font-size: 0.75rem;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        
+        .inspiration-tagline {
+            font-size: 0.65rem;
+        }
+        
+        .quote-image img {
+            min-height: 150px;
+        }
+        
+        .quote-overlay {
+            padding: 10px;
+        }
+        
+        .quote-text {
+            font-size: calc(var(--quote-size, 28px) * 0.6);
+            font-family: var(--quote-font, serif);
+            margin-bottom: 8px;
+        }
+        
+        .waves-btn {
+            margin-top: 8px;
+            padding: 6px 20px;
+        }
+    }
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="snap-container" id="snapContainer">
+    <!-- Global fixed background layer (persists across sections) -->
+    <div class="home-fixed-bg" id="homeFixedBg">
+        {% if background_images %}
+            {% for bg in background_images %}
+                {% if bg.image %}
+                    <img src="{{ bg.image.url }}"
+                         alt="MindWaves background"
+                         class="background-image"
+                         style="--bg-blur: {{ bg.blur_intensity|default:5 }}px"
+                         loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                         decoding="async"
+                         fetchpriority="low"
+                         data-index="{{ forloop.counter0 }}">
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </div>
+    <!-- Section 1: Hero -->
+    <section class="snap-section section-hero">
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loader"></div>
+        </div>
+
+        <!-- Background moved to .home-fixed-bg above -->
+
+        <!-- Main Container (existing hero content) -->
+        <div class="main-container">
+            <div class="inspiration-section">
+                <div class="inspiration-content">
+                    <p class="inspiration-text">
+                        {% site_text 'home.inspiration.text' default='Find the perfect words to light your path forward. Discover inspiration that speaks to your soul.' %}
+                    </p>
+                    <p class="inspiration-tagline">
+                        {% site_text 'home.inspiration.tagline' default='Transform your mindset with powerful quotes' %}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quote Section -->
+            <div class="quote-container">
+                {% if random_quote %}
+                    {% if random_quote.image %}
+                        <!-- Quote with Image -->
+                        <div class="quote-image-wrapper" onclick="openImageModal()">
+                            <div class="quote-image">
+                                {% if quote_image_url %}
+                                <img src="{{ quote_image_url }}" 
+                                     alt="{{ random_quote.quote_text|default:'Inspirational quote' }}{% if random_quote.quote_author %} — {{ random_quote.quote_author }}{% endif %}"
+                                     id="quoteImage"
+                                     loading="eager"
+                                     decoding="async"
+                                     fetchpriority="high">
+                                {% endif %}
+                            </div>
+                            <div class="quote-overlay">
+                                <div class="quote-text" id="quoteText" style="--quote-size: {{ random_quote.font_size|default:28 }}px; --quote-font: {{ random_quote.font_family|default:'serif' }};">"{% site_text 'quote.'|add:random_quote.pk|add:'.text' default=random_quote.quote_text %}"</div>
+                                {% if random_quote.quote_author %}
+                                    <div class="quote-author" id="quoteAuthor">— {{ random_quote.quote_author }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- Quote without Image -->
+                        <div class="no-image-quote">
+                            <div class="quote-text" id="quoteText" style="--quote-size: {{ random_quote.font_size|default:28 }}px; --quote-font: {{ random_quote.font_family|default:'serif' }};">"{% site_text 'quote.'|add:random_quote.pk|add:'.text' default=random_quote.quote_text %}"</div>
+                            {% if random_quote.quote_author %}
+                                <div class="quote-author" id="quoteAuthor">— {{ random_quote.quote_author }}</div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <!-- Default Quote -->
+                    <div class="no-image-quote">
+                        <div class="quote-text">"{% site_text 'home.quote.default' default='Welcome to MindWaves' %}"</div>
+                        <div class="quote-author">— {% site_text 'home.quote.author' default='Your Journey Begins Here' %}</div>
+                    </div>
+                {% endif %}
+                <button class="waves-btn" onclick="getNewQuote()">{% site_text 'home.quote.button' default='waves' %}</button>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator" id="scrollIndicator">
+            <div>{% site_text 'home.scroll.indicator' default='Scroll' %}</div>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- AD BLOCK 1: After Hero Section -->
+    <div style="margin: 30px 0; text-align: center; padding: 0 16px;">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3644944693332995"
+             data-ad-slot="1234567890"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <!-- Section 2: Intro with CTAs and Cards -->
+    <section class="snap-section section-intro">
+        <div class="intro-wrap">
+            <h2 class="intro-title">{% site_text 'home.intro.title' default='What is MindWaves' %}</h2>
+            <p class="intro-sub">{% site_text 'home.intro.sub' default='A calm, clutter‑free space to pause, breathe, and reset.' %}</p>
+            <p class="intro-desc">{% site_text 'home.intro.desc' default='We curate gentle words, soothing visuals, and simple tools to ease tension and support your day. Nothing loud — just small moments that help you feel a little better.' %}</p>
+            <div class="intro-cta">
+                <a href="{% url 'main:video_gallery' %}" class="btn">{% site_text 'home.intro.cta.videos' default='Watch Calming Videos' %}</a>
+                <a href="{% url 'main:youtube_favorites' %}" class="btn">{% site_text 'home.intro.cta.youtube' default='YouTube Favorites' %}</a>
+                <a href="{% url 'main:useful_resources' %}" class="btn">{% site_text 'home.intro.cta.resources' default='Explore Resources' %}</a>
+                <a href="{% url 'main:articles' %}" class="btn">{% site_text 'home.intro.cta.articles' default='Read Articles' %}</a>
+            </div>
+            <div class="intro-cards">
+                <a class="intro-card" href="{% url 'main:video_gallery' %}">
+                    <span class="card-icon">🎬</span>
+                    <h3>{% site_text 'home.cards.videos.title' default='Video Gallery' %}</h3>
+                    <p>{% site_text 'home.cards.videos.text' default='Curated visuals and gentle motion designed to relax your eyes and ease your mind — a quick reset when you feel overwhelmed.' %}</p>
+                </a>
+                <a class="intro-card" href="{% url 'main:youtube_favorites' %}">
+                    <span class="card-icon">🎵</span>
+                    <h3>{% site_text 'home.cards.youtube.title' default='YouTube Favorites' %}</h3>
+                    <p>{% site_text 'home.cards.youtube.text' default='A handpicked list of talks, ambient music, and study-friendly sounds to accompany work, rest, or mindful breaks.' %}</p>
+                </a>
+                <a class="intro-card" href="{% url 'main:useful_resources' %}">
+                    <span class="card-icon">📚</span>
+                    <h3>{% site_text 'home.cards.resources.title' default='Useful Resources' %}</h3>
+                    <p>{% site_text 'home.cards.resources.text' default='Practical links and simple tools — from focus helpers to gentle reminders — all in one calm, clutter‑free place.' %}</p>
+                </a>
+                <a class="intro-card" href="{% url 'main:articles' %}">
+                    <span class="card-icon">📝</span>
+                    <h3>{% site_text 'home.cards.articles.title' default='Articles' %}</h3>
+                    <p>{% site_text 'home.cards.articles.text' default='Psychology notes, thoughts and stories. Short reads crafted to support calm and clarity.' %}</p>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Image Modal -->
+<div class="image-modal" id="imageModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeImageModal()">&times;</button>
+        <img class="modal-image" id="modalImage" src="" alt="">
+        <div class="modal-quote-overlay" id="modalQuoteOverlay">
+            <div class="modal-quote-text" id="modalQuoteText"></div>
+            <div class="modal-quote-author" id="modalQuoteAuthor"></div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+    let currentQuoteData = null;
+    let imagesLoaded = 0;
+    let totalImages = 0;
+
+    function preloadImages() {
+        const backgroundImages = document.querySelectorAll('.background-image');
+        totalImages = backgroundImages.length;
+        
+        if (totalImages === 0) {
+            hideLoadingOverlay();
+            return;
+        }
+
+        backgroundImages.forEach((img, index) => {
+            // Create a new Image object for preloading
+            const preloadImg = new Image();
+            
+            preloadImg.onload = function() {
+                imagesLoaded++;
+                img.classList.add('loaded');
+                
+                // Show a random image only after all images are loaded
+                if (imagesLoaded === totalImages) {
+                    showRandomBackground();
+                    hideLoadingOverlay();
+                }
+            };
+            
+            preloadImg.onerror = function() {
+                imagesLoaded++;
+                // In case of error, continue anyway
+                if (imagesLoaded === totalImages) {
+                    showRandomBackground();
+                    hideLoadingOverlay();
+                }
+            };
+            
+            preloadImg.src = img.src;
+        });
+        
+        // Таймаут на случай очень медленной загрузки
+        setTimeout(() => {
+            if (imagesLoaded < totalImages) {
+                console.log('Image loading timeout, showing page anyway');
+                showRandomBackground();
+                hideLoadingOverlay();
+            }
+        }, 5000); // 5 секунд максимум ожидания
+    }
+
+    function showRandomBackground() {
+        const backgrounds = document.querySelectorAll('.background-image');
+        if (backgrounds.length > 0) {
+            const randomIndex = Math.floor(Math.random() * backgrounds.length);
+            backgrounds.forEach((bg, index) => {
+                if (index === randomIndex) {
+                    bg.style.opacity = '1';
+                } else {
+                    bg.style.opacity = '0';
+                }
+            });
+        }
+    }
+
+    function hideLoadingOverlay() {
+        const overlay = document.getElementById('loadingOverlay');
+        overlay.classList.add('hidden');
+        // Полностью убираем overlay через 0.5 секунды (время transition)
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 500);
+    }
+
+    function openImageModal() {
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalQuoteText = document.getElementById('modalQuoteText');
+        const modalQuoteAuthor = document.getElementById('modalQuoteAuthor');
+        const quoteImage = document.getElementById('quoteImage');
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+
+        if (quoteImage) {
+            modalImage.src = quoteImage.src;
+            modalQuoteText.textContent = quoteText.textContent;
+            modalQuoteAuthor.textContent = quoteAuthor ? quoteAuthor.textContent : '';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeImageModal() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    function getNewQuote() {
+        const randomQuoteUrl = '{% url "main:random_quote" %}';
+        const sep = randomQuoteUrl.includes('?') ? '&' : '?';
+        const url = `${randomQuoteUrl}${sep}_=${Date.now()}`;
+        fetch(url, { cache: 'no-store' })
+            .then(response => response.json())
+            .then(data => {
+                if (!data.error) {
+                    currentQuoteData = data;
+                    updateQuoteDisplay(data);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    }
+
+    function updateQuoteDisplay(data) {
+        const container = document.querySelector('.quote-container');
+        const quoteSection = container.querySelector('.quote-image-wrapper, .no-image-quote');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        // Add fade out animation to current quote
+        quoteSection.style.transition = 'all 0.2s ease';
+        quoteSection.style.opacity = '0';
+        quoteSection.style.transform = 'scale(0.8) rotate(-10deg)';
+        
+        setTimeout(() => {
+            if (data.image_url) {
+                // Create image version with newspaper reveal animation
+                quoteSection.outerHTML = `
+                    <div class="quote-image-wrapper" onclick="openImageModal()" style="opacity: 0; transform: scale(0) rotate(0deg); animation: quoteReveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s both;">
+                        <div class="quote-image">
+                            <img src="${data.image_url}" alt="${data.title || 'Quote Image'}" id="quoteImage" loading="lazy">
+                        </div>
+                        <div class="quote-overlay">
+                            <div class="quote-text" id="quoteText" style="font-family: ${data.font_family}; color: white;">"${data.text}"</div>
+                            ${data.author ? `<div class="quote-author" id="quoteAuthor">— ${data.author}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Create no-image version with newspaper reveal animation
+                quoteSection.outerHTML = `
+                    <div class="no-image-quote" style="opacity: 0; transform: scale(0) rotate(0deg); animation: quoteReveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s both;">
+                        <div class="quote-text" id="quoteText" style="font-family: ${data.font_family}; color: ${data.text_color};">"${data.text}"</div>
+                        ${data.author ? `<div class="quote-author" id="quoteAuthor">— ${data.author}</div>` : ''}
+                    </div>
+                `;
+            }
+
+            const newSection = container.querySelector('.quote-image-wrapper, .no-image-quote');
+            if (prefersReducedMotion && newSection) {
+                newSection.style.opacity = '1';
+                newSection.style.transform = 'none';
+                newSection.style.animation = 'none';
+            }
+
+            // Apply responsive font sizing
+            applyResponsiveFontSize();
+        }, 200);
+    }
+
+    function applyResponsiveFontSize() {
+        const quoteElement = document.getElementById('quoteText');
+        if (quoteElement && currentQuoteData) {
+            let fontSize = currentQuoteData.font_size || 28;
+            
+            if (window.innerWidth <= 320) {
+                fontSize = fontSize * 0.5;
+            } else if (window.innerWidth <= 480) {
+                fontSize = fontSize * 0.6;
+            } else if (window.innerWidth <= 768) {
+                fontSize = fontSize * 0.75;
+            }
+            
+            quoteElement.style.fontSize = fontSize + 'px';
+        }
+    }
+
+    // Handle window resize
+    window.addEventListener('resize', applyResponsiveFontSize);
+
+    // Close modal on escape key or click outside
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeImageModal();
+        }
+    });
+
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeImageModal();
+        }
+    });
+
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        preloadImages();
+        getNewQuote();
+        // Scroll indicator hide/show logic
+        const snap = document.getElementById('snapContainer');
+        const indicator = document.getElementById('scrollIndicator');
+        const dismissed = sessionStorage.getItem('mw_scroll_hint_dismissed') === '1';
+        if (indicator) {
+            if (dismissed) indicator.classList.add('hide');
+            const onScroll = () => {
+                if (snap.scrollTop > 10) {
+                    indicator.classList.add('hide');
+                    sessionStorage.setItem('mw_scroll_hint_dismissed', '1');
+                    snap.removeEventListener('scroll', onScroll);
+                }
+            };
+            snap.addEventListener('scroll', onScroll, { passive: true });
+            // Click to scroll to next section
+            indicator.addEventListener('click', () => {
+                const sections = document.querySelectorAll('.snap-section');
+                if (sections.length > 1) {
+                    sections[1].scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

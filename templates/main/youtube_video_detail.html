@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load site_text %}
+
+{% block title %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title %} - Curated YouTube Video | MindWaves{% endblock %}
+{% block seo_h1 %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title %} - Curated YouTube Content for Focus and Relaxation{% endblock %}
+
+{% block meta_description %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.text' default=video.description|default:'A carefully curated YouTube video for relaxation, focus, and mental wellness. Escape the dopamine rush with mindful, healing content.' %}{% endblock %}
+{% block meta_keywords %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title as yt_title %}{{ yt_title|lower }}, curated youtube, focus music, relaxation video, meditation video, study music, chill music, mindful content, mental wellness{% endblock %}
+
+{% block og_title %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title %} - Curated YouTube Video | MindWaves{% endblock %}
+{% block og_description %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.text' default=video.description|default:'A carefully curated YouTube video for relaxation, focus, and mental wellness.' %}{% endblock %}
+{% block og_type %}video.other{% endblock %}
+{% block og_image %}https://{{ request.get_host }}{% url 'main:social_card_youtube' pk=video.pk %}{% endblock %}
+
+{% block twitter_title %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title %} - Curated YouTube Video{% endblock %}
+{% block twitter_description %}{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.text' default=video.description|default:'A carefully curated YouTube video for relaxation, focus, and mental wellness.' %}{% endblock %}
+{% block twitter_image %}https://{{ request.get_host }}{% url 'main:social_card_youtube' pk=video.pk %}{% endblock %}
+{% block twitter_card %}player{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+            "url": "https://{{ request.get_host }}{{ request.path }}",
+            "name": "{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title|escapejs %}",
+            "description": "{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.text' default=video.description|default:'A carefully curated YouTube video for relaxation, focus, and mental wellness' %}",
+            "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+            "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+            "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+        },
+        {
+            "@type": "VideoObject",
+            "@id": "https://{{ request.get_host }}{{ request.path }}#videoobject",
+            "name": "{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title|escapejs %}",
+            "description": "{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.text' default=video.description|default:'A carefully curated YouTube video for relaxation, focus, and mental wellness' %}",
+            "thumbnailUrl": "{{ video.get_preview_url|default:'' }}",
+            "uploadDate": "{{ video.created_at|date:'c' }}",
+            "duration": "{% if video.duration %}PT{{ video.duration }}S{% endif %}",
+            "embedUrl": "{{ video.get_embed_url }}",
+            "url": "{{ video.youtube_url }}",
+            "mainEntityOfPage": {"@id": "https://{{ request.get_host }}{{ request.path }}#webpage"},
+            "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+            "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+            "author": {
+                "@type": "Organization",
+                "name": "MindWaves"
+            },
+            "genre": ["Relaxation", "Focus Music", "Mental Wellness", "Study Music"],
+            "keywords": "curated youtube, focus music, relaxation video, meditation video, study music, chill music",
+            "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}",
+            "isFamilyFriendly": true,
+            "contentRating": "General Audiences"
+        }
+    ]
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .youtube-detail-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 120px 20px 60px;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        color: white;
+    }
+    
+    .video-player {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        aspect-ratio: 16/9;
+    }
+    
+    .video-player iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+    
+    .video-info {
+        text-align: center;
+        margin-bottom: 16px;
+    }
+    
+    .video-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #fff, #f0f0f0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .share-row { margin: 8px auto 24px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .share-btn { display:inline-block; padding:6px 10px; border-radius:10px; font-weight:600; text-decoration:none; border:1px solid #e7e9ec; background:#fff; color:#111; box-shadow:0 2px 6px rgba(0,0,0,.06); font-size:.88rem; }
+    .share-btn:hover { transform: translateY(-1px); box-shadow:0 4px 10px rgba(0,0,0,.1); }
+    .share-btn.telegram { border-color:#27A7E7; }
+    .share-btn.whatsapp { border-color:#25D366; }
+    .share-btn.facebook { border-color:#1877F2; }
+    .share-btn.x { border-color:#111; }
+    
+    .video-description {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 20px;
+    }
+    
+    .video-meta {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+    
+    .meta-item { background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
+    
+    .youtube-link { display: inline-block; background: #ff0000; color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: background 0.3s ease; }
+    .youtube-link:hover { background: #cc0000; text-decoration: none; color: white; }
+    .youtube-fallback { text-align: center; padding: 40px; background: rgba(255,255,255,0.1); border-radius: 15px; margin: 20px 0; }
+    .youtube-fallback p { margin-bottom: 15px; opacity: 0.8; }
+    
+    .youtube-consent-placeholder { position: relative; cursor: pointer; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; }
+    .youtube-preview-image { width: 100%; height: 100%; object-fit: cover; }
+    .play-button-consent { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; transition: transform 0.2s; }
+    .youtube-consent-placeholder:hover .play-button-consent { transform: translate(-50%, -50%) scale(1.1); }
+    .consent-message { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; color: white; text-align: center; }
+    .consent-message p { margin: 0 0 12px; font-size: 0.9rem; opacity: 0.9; }
+    .consent-message a { color: #4285f4; text-decoration: none; }
+    .consent-message a:hover { text-decoration: underline; }
+    .consent-button { background: #ff0000; color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .consent-button:hover { background: #cc0000; }
+    
+    .related-videos { margin-top: 60px; }
+    .related-title { font-size: 1.8rem; font-weight: 600; text-align: center; margin-bottom: 30px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto; }
+    .related-item { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 15px; text-decoration: none; color: white; transition: transform 0.3s ease, background 0.3s ease; }
+    .related-item:hover { transform: translateY(-5px); background: rgba(255,255,255,0.15); text-decoration: none; color: white; }
+    .related-thumbnail { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+    .related-item-title { font-size: 0.9rem; font-weight: 500; line-height: 1.3; }
+    
+    @media (max-width: 768px) {
+        .video-title { font-size: 2rem; }
+        .youtube-detail-container { padding: 100px 15px 40px; }
+        .video-meta { gap: 15px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="youtube-detail-container">
+    <div class="video-player">
+        <div id="youtube-consent-container">
+            <div class="youtube-consent-placeholder">
+                <img src="{{ video.get_preview_url }}" alt="{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title %}" class="youtube-preview-image">
+                <div class="play-button-consent">
+                    <svg viewBox="0 0 68 48" width="68" height="48">
+                        <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 17.59 0 24s.06 10.95 1.48 15.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 46.86 34 47 34 47s21.79-.14 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 30.41 68 24s-.06-10.95-1.48-15.26z" fill="#ff0000"></path>
+                        <path d="M45 24 27 14 27 34" fill="#fff"></path>
+                    </svg>
+                </div>
+                <div class="consent-message">
+                    <p>By playing this video, YouTube may set cookies on your device. <a href="https://policies.google.com/technologies/cookies" target="_blank">Learn more</a></p>
+                    <button id="load-youtube-video" class="consent-button">I agree - Play video</button>
+                </div>
+            </div>
+        </div>
+        <div id="youtube-iframe-container" style="display: none;">
+            <!-- iframe will be loaded here -->
+        </div>
+    </div>
+    
+    <div class="video-info">
+        <h2 class="video-title">{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title %}</h2>
+        <div class="share-row">
+          {% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title as yt_title %}
+          {% with share_title=yt_title %}
+          {% with share_url="https://"|add:request.get_host|add:request.path %}
+          <a class="share-btn telegram" href="https://t.me/share/url?url={{ share_url|urlencode }}&text={{ share_title|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Telegram">Telegram</a>
+          <a class="share-btn whatsapp" href="https://api.whatsapp.com/send?text={{ share_title|urlencode }}%20{{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a class="share-btn x" href="https://twitter.com/intent/tweet?url={{ share_url|urlencode }}&text={{ share_title|urlencode }}" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+          <a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Facebook">Facebook</a>
+          {% endwith %}
+          {% endwith %}
+        </div>
+        
+        {% if video.description %}
+        <p class="video-description">{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.text' default=video.description %}</p>
+        {% endif %}
+        
+        <div class="video-meta">
+            {% if video.category %}
+            <span class="meta-item">{{ video.category.name }}</span>
+            {% endif %}
+            {% if video.duration %}
+            <span class="meta-item">{{ video.duration|floatformat:0 }} min</span>
+            {% endif %}
+            <span class="meta-item">Curated Content</span>
+        </div>
+        
+        <a href="{{ video.youtube_url }}" target="_blank" rel="noopener" class="youtube-link">{% site_text 'youtube.watch' default='Watch on YouTube' %}</a>
+    </div>
+    
+    {% if related_videos %}
+    <div class="related-videos">
+        <h3 class="related-title">{% site_text 'youtube.related' default='More Curated Videos' %}</h3>
+        <div class="related-grid">
+            {% for related in related_videos %}
+            <a href="{% url 'main:youtube_video_detail' related.pk %}" class="related-item">
+                {% if related.get_preview_url %}
+                <img src="{{ related.get_preview_url }}" alt="{% site_text 'youtube.video.'|add:related.pk|stringformat:'s'|add:'.title' default=related.title %}" class="related-thumbnail">
+                {% endif %}
+                <div class="related-item-title">{% site_text 'youtube.video.'|add:related.pk|stringformat:'s'|add:'.title' default=related.title %}</div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const consentContainer = document.getElementById('youtube-consent-container');
+    const iframeContainer = document.getElementById('youtube-iframe-container');
+    const loadButton = document.getElementById('load-youtube-video');
+    
+    if (loadButton && consentContainer && iframeContainer) {
+        loadButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            
+            // Create iframe with data-src initially, then move to src after consent
+            const iframe = document.createElement('iframe');
+            const embedUrl = "{{ video.get_embed_url_with_params }}";
+            
+            // Set data-src first (blocks loading)
+            iframe.setAttribute('data-src', embedUrl);
+            iframe.title = "{% site_text 'youtube.video.'|add:video.pk|stringformat:'s'|add:'.title' default=video.title %}";
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('frameborder', '0');
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.aspectRatio = '16/9';
+            iframe.style.borderRadius = '12px';
+            
+            // Move data-src to src to load the video
+            iframe.src = embedUrl;
+            
+            // Replace consent with iframe
+            iframeContainer.appendChild(iframe);
+            iframeContainer.style.display = 'block';
+            consentContainer.style.display = 'none';
+        });
+        
+        // Also allow clicking on placeholder itself
+        consentContainer.addEventListener('click', function() {
+            loadButton.click();
+        });
+    }
+});
+</script>
+{% endblock %}

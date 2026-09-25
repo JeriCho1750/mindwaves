@@ -1,0 +1,432 @@
+{% extends 'base.html' %}
+
+{% load site_text %}
+{% load static %}
+
+{% block title %}{% site_text 'tired.meta.title' default="When You're Tired — Gentle Support & Mental Wellness | MindWaves" %}{% endblock %}
+{% block seo_h1 %}{% site_text 'tired.meta.h1' default="When You're Tired — You Are Not Alone" %}{% endblock %}
+
+{% block meta_description %}{% site_text 'tired.meta.description' default="It's okay to feel tired. Find gentle words, understanding, and small steps toward relief. Rest is healing, not weakness." %}{% endblock %}
+{% block meta_keywords %}{% site_text 'tired.meta.keywords' default="tired, mental exhaustion, gentle support, burnout, healing, emotional wellness, you're not alone" %}{% endblock %}
+
+{% block og_title %}{% site_text 'tired.og.title' default="When You're Tired — Gentle Support | MindWaves" %}{% endblock %}
+{% block og_description %}{% site_text 'tired.og.description' default='Feeling tired and overwhelmed? Gentle support and understanding to help you through.' %}{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block twitter_title %}{% site_text 'tired.twitter.title' default="When You're Tired — Gentle Support | MindWaves" %}{% endblock %}
+{% block twitter_description %}{% site_text 'tired.twitter.description' default='Compassionate words and small steps for mental exhaustion and burnout.' %}{% endblock %}
+{% block og_image %}https://{{ request.get_host }}{% static 'images/og-tired-1200x630.jpg' %}{% endblock %}
+{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-tired-1200x630.jpg' %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(180deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);
+    }
+    .tired-section {
+        padding: 80px 0 30px 0;
+        min-height: 100vh;
+        color: white;
+    }
+    .tired-content {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .tired-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 18px 18px 16px 18px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        opacity: 0;
+        animation: fadeInUp 1s ease 0.6s forwards;
+        margin-bottom: 18px;
+    }
+    .tired-text {
+        font-size: 1.13rem;
+        line-height: 1.5;
+        margin-bottom: 0;
+        opacity: 0;
+        animation: fadeInUp 1s ease 0.4s forwards;
+        text-align: justify;
+    }
+    .tired-card.tired-intro {
+        background: rgba(255,255,255,0.10);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 18px 30px;
+        margin-bottom: 30px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.2);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1.18rem;
+    }
+    .feedback-form {
+        background: rgba(255,255,255,0.15);
+        padding: 30px 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        max-width: 500px;
+        margin: 0 auto;
+        color: #222;
+    }
+    .feedback-form .hp-field {
+        position: absolute;
+        left: -5000px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+    .feedback-form label {
+        color: #222;
+        font-weight: 600;
+    }
+    .feedback-form input, .feedback-form textarea {
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+    }
+    .feedback-form button {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .feedback-form button:hover {
+        background: #764ba2;
+    }
+    .success-message {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        text-align: center;
+    }
+    .support-message {
+        background: rgba(255,255,255,0.08);
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 25px;
+        border: 1px solid rgba(255,255,255,0.15);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #f0f8ff;
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @media (max-width: 900px) {
+        .tired-section { padding: 50px 0 10px 0; }
+        .tired-card { padding: 10px 6px 8px 6px; margin-bottom: 10px; }
+        .tired-text { font-size: 1.01rem; }
+        .tired-card.tired-intro {
+            padding: 12px 10px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            font-size: 1.08rem;
+        }
+        .support-message {
+            padding: 15px;
+            font-size: 1.05rem;
+        }
+    }
+    @media (max-width: 600px) {
+        .tired-section { padding: 40px 0 4px 0; }
+        .tired-card { padding: 6px 2px 4px 2px; margin-bottom: 6px; }
+        .tired-text { font-size: 0.97rem; }
+        .tired-card.tired-intro {
+            padding: 8px 4px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 0.98rem;
+        }
+        .support-message {
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+    }
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+        .tired-card,
+        .tired-text {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+
+    .support-cta {
+        margin: 22px auto 0;
+        max-width: 640px;
+        background: rgba(255,255,255,0.70);
+        border: 1px solid rgba(255,255,255,0.35);
+        border-radius: 14px;
+        padding: 14px 14px;
+        text-align: center;
+        color: #111827;
+    }
+    .support-cta p { margin: 0 0 12px 0; line-height: 1.6; color: rgba(17,24,39,0.85); }
+    .support-cta a { margin: 0 auto; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tired-section">
+    <div class="container">
+        <div class="tired-content">
+            <div class="tired-card tired-intro">
+                <div class="tired-text" style="text-align: left;">
+                    <p>{% site_text 'tired.intro.p1' default="It's okay to feel tired. It's okay to need a break. You don't have to be strong all the time." %}</p>
+                    <p>{% site_text 'tired.intro.p2' default="Sometimes life feels overwhelming. Sometimes you just need to rest. That's completely normal and okay." %}</p>
+                    <p>{% site_text 'tired.intro.p3' default='Here are some gentle reminders:' %}</p>
+                    <ul style="text-align: left; margin-left: 1.2em;">
+                        <li>{% site_text "tired.reminders.1" default="You don't have to be productive every moment" %}</li>
+                        <li>{% site_text 'tired.reminders.2' default='Rest is not a waste of time' %}</li>
+                        <li>{% site_text 'tired.reminders.3' default="It's okay to ask for help" %}</li>
+                        <li>{% site_text 'tired.reminders.4' default='Your feelings are valid' %}</li>
+                        <li>{% site_text 'tired.reminders.5' default='Tomorrow is a new day' %}</li>
+                    </ul>
+                    <p>{% site_text "tired.intro.p4" default="Take a deep breath. You're doing better than you think." %}</p>
+                    
+                    <div class="support-message">{% site_text 'tired.support_message' default='If you feel tired, lost, or just need a warm word, you can write to me. I am not a psychologist, but sometimes a friendly word or advice is all we need to feel a little better. This is a place for support, not professional help, but you are not alone.' %}</div>
+                </div>
+            </div>
+            <div class="tired-card">
+                <div class="success-message" role="status" aria-live="polite" tabindex="-1" id="form-status"{% if not sent %} style="display:none"{% endif %}>{% site_text 'tired.form.success' default='Thank you for your message! I will try to answer as soon as possible.' %}</div>
+                <div class="notice" role="note" aria-label="Privacy notice" style="background: rgba(255,255,255,0.12); color: #f8f9fa; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 12px 14px; margin: 0 auto 16px; max-width: 640px; text-align: left;">
+                    <strong>{% site_text 'tired.form.privacy' default='Privacy notice:' %}</strong> {% site_text 'tired.form.privacy_body' default='Your message is private and will be kept confidential. Your email is only needed so I can reply. Replies may be delayed; please also check your Spam folder in case my response lands there. Important: I am not a psychologist or licensed mental health professional. This is friendly support only and not medical or crisis advice. If you are in immediate danger or thinking about harming yourself, please contact local emergency services or a crisis hotline in your country.' %}
+                </div>
+                <form method="post" class="feedback-form" autocomplete="off" id="tired-feedback-form">
+                    {% csrf_token %}
+                    <input type="text" name="contact_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="hidden" name="form_guard" id="tiredFormGuard" value="">
+                    {% if turnstile_enabled and turnstile_site_key %}
+                        <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="light"></div>
+                    {% endif %}
+                    <noscript>
+                        <p style="color:#b71c1c; font-weight:600;">{% site_text 'tired.form.enable_js' default='Please enable JavaScript to send this form.' %}</p>
+                    </noscript>
+                    <div id="form-errors" role="alert" aria-live="assertive">
+                        {{ form.non_field_errors }}
+                    </div>
+                    <div>
+                        {{ form.email.label_tag }}<br>
+                        {{ form.email }}
+                        <div id="email-errors">
+                            {{ form.email.errors }}
+                        </div>
+                    </div>
+                    <div>
+                        {{ form.message.label_tag }}<br>
+                        {{ form.message }}
+                        <div id="message-errors">
+                            {{ form.message.errors }}
+                        </div>
+                    </div>
+                    <button type="submit">{% site_text 'tired.form.send' default='Send' %}</button>
+                </form>
+
+                <div class="support-cta" aria-label="Support MindWaves">
+                    <p>{% site_text 'tired.support.cta_text' default='If this space helped, your support keeps it online.' %}</p>
+                    <a class="mw-donate-btn" href="{% url 'main:support' %}" onclick="if(window.gtag){gtag('event','donate_click',{event_category:'engagement', event_label:'tired_cta', method:'support_page'});}">{% site_text 'tired.support.cta' default='Keep this space alive' %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+  "name": "{% site_text 'tired.og.title' default="When You're Tired — Gentle Support | MindWaves" %}",
+  "url": "https://{{ request.get_host }}{{ request.path }}",
+  "description": "{% site_text 'tired.meta.description' default="It's okay to feel tired. Gentle words, understanding, and small steps toward relief." %}",
+  "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+  "publisher": {"@id": "https://{{ request.get_host }}/#organization"}
+}
+</script>
+{% endblock %}
+
+{% block extra_js %}
+{% if turnstile_enabled and turnstile_site_key %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+<script>
+    (function() {
+        const status = document.getElementById('form-status');
+        const errors = document.getElementById('form-errors');
+        // If success message exists, move focus and scroll into view
+        if (status && status.style.display !== 'none') {
+            status.focus({preventScroll: true});
+            status.scrollIntoView({behavior: 'smooth', block: 'center'});
+        } else if (errors && errors.textContent.trim().length > 0) {
+            errors.setAttribute('tabindex', '-1');
+            errors.focus({preventScroll: true});
+            errors.scrollIntoView({behavior: 'smooth', block: 'center'});
+        }
+    })();
+
+    // Enhance a11y: mark fields with errors
+    (function() {
+        const emailInput = document.querySelector('input[name="email"]');
+        const messageInput = document.querySelector('textarea[name="message"]');
+        const emailErrors = document.getElementById('email-errors');
+        const messageErrors = document.getElementById('message-errors');
+
+        function applyAria(input, errEl) {
+            if (!input || !errEl) return;
+            const hasError = errEl.textContent.trim().length > 0;
+            if (hasError) {
+                input.setAttribute('aria-invalid', 'true');
+                const existing = input.getAttribute('aria-describedby');
+                const toAdd = errEl.id;
+                if (existing && existing.length > 0 && existing.split(' ').indexOf(toAdd) === -1) {
+                    input.setAttribute('aria-describedby', existing + ' ' + toAdd);
+                } else if (!existing) {
+                    input.setAttribute('aria-describedby', toAdd);
+                }
+            } else {
+                input.removeAttribute('aria-invalid');
+            }
+
+        }
+
+        applyAria(emailInput, emailErrors);
+        applyAria(messageInput, messageErrors);
+    })();
+
+    (function() {
+        const guardField = document.getElementById('tiredFormGuard');
+        if (!guardField) {
+            return;
+        }
+        setTimeout(function() {
+            guardField.value = 'human-ready';
+        }, 600);
+    })();
+
+    (function() {
+        const form = document.getElementById('tired-feedback-form');
+        if (!form || !window.fetch) {
+            return;
+        }
+
+        const status = document.getElementById('form-status');
+        const errors = document.getElementById('form-errors');
+        const emailErrors = document.getElementById('email-errors');
+        const messageErrors = document.getElementById('message-errors');
+        const emailInput = form.querySelector('input[name="email"]');
+        const messageInput = form.querySelector('textarea[name="message"]');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        function clearErrors() {
+            if (errors) errors.textContent = '';
+            if (emailErrors) emailErrors.textContent = '';
+            if (messageErrors) messageErrors.textContent = '';
+        }
+
+        function setFieldErrors(payload) {
+            clearErrors();
+            if (!payload) return;
+            if (payload.non_field_errors && errors) {
+                errors.textContent = (payload.non_field_errors || []).join(' ');
+            }
+            if (payload.errors) {
+                if (payload.errors.email && emailErrors) {
+                    emailErrors.textContent = payload.errors.email.join(' ');
+                }
+                if (payload.errors.message && messageErrors) {
+                    messageErrors.textContent = payload.errors.message.join(' ');
+                }
+            }
+            if (emailInput && emailErrors && emailErrors.textContent.trim().length > 0) {
+                emailInput.setAttribute('aria-invalid', 'true');
+                emailInput.setAttribute('aria-describedby', 'email-errors');
+            }
+            if (messageInput && messageErrors && messageErrors.textContent.trim().length > 0) {
+                messageInput.setAttribute('aria-invalid', 'true');
+                messageInput.setAttribute('aria-describedby', 'message-errors');
+            }
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (submitBtn) submitBtn.disabled = true;
+            if (status) status.style.display = 'none';
+            clearErrors();
+
+            try {
+                const resp = await fetch(form.action || window.location.href, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: new FormData(form),
+                    credentials: 'same-origin'
+                });
+
+                let data = null;
+                try {
+                    data = await resp.json();
+                } catch (_) {
+                    data = null;
+                }
+
+                if (resp.ok && data && data.success) {
+                    form.reset();
+                    const guardField = document.getElementById('tiredFormGuard');
+                    if (guardField) {
+                        setTimeout(function() {
+                            guardField.value = 'human-ready';
+                        }, 600);
+                    }
+
+                    if (status) {
+                        status.style.display = '';
+                        status.focus({preventScroll: true});
+                        status.scrollIntoView({behavior: 'smooth', block: 'center'});
+                    }
+                } else {
+                    setFieldErrors(data || {non_field_errors: ['Failed to send. Please try again.']});
+                    if (errors && errors.textContent.trim().length > 0) {
+                        errors.setAttribute('tabindex', '-1');
+                        errors.focus({preventScroll: true});
+                        errors.scrollIntoView({behavior: 'smooth', block: 'center'});
+                    }
+                }
+            } catch (_e) {
+                setFieldErrors({non_field_errors: ['Network error. Please try again.']});
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    })();
+    </script>
+    {% endblock %}

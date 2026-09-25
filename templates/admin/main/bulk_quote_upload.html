@@ -1,0 +1,272 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_modify %}
+
+{% block extrahead %}{{ block.super }}
+<script type="text/javascript" src="{% url 'admin:jsi18n' %}"></script>
+{{ media }}
+<style>
+    .bulk-upload-container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .form-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 1px solid #e1e1e1;
+        border-radius: 6px;
+        background: #f9f9f9;
+    }
+    
+    .form-section h3 {
+        margin-top: 0;
+        color: #333;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 10px;
+    }
+    
+    .help-text {
+        background: #e8f4fd;
+        border-left: 4px solid #667eea;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 4px;
+    }
+    
+    .example-box {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+    
+    .submit-button {
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .submit-button:hover {
+        transform: translateY(-2px);
+    }
+    
+    .file-upload-area {
+        border: 2px dashed #667eea;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        background: #f8f9ff;
+        margin: 15px 0;
+    }
+    
+    .file-upload-area:hover {
+        background: #f0f2ff;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const formatSelect = document.querySelector('select[name="data_format"]');
+    const jsonExample = document.getElementById('json-example');
+    const csvExample = document.getElementById('csv-example');
+    
+    function updateExamples() {
+        const selectedFormat = formatSelect.value;
+        
+        if (selectedFormat === 'json') {
+            jsonExample.style.display = 'block';
+            csvExample.style.display = 'none';
+        } else {
+            jsonExample.style.display = 'none';
+            csvExample.style.display = 'block';
+        }
+    }
+    
+    // Initial update
+    updateExamples();
+    
+    // Update on change
+    formatSelect.addEventListener('change', updateExamples);
+    
+    // Handle file upload to disable/enable manual data entry
+    const fileInput = document.querySelector('input[name="quote_file"]');
+    const manualDataSection = document.getElementById('manual-data-section');
+    const textarea = document.querySelector('textarea[name="quote_data"]');
+    
+    function toggleManualData() {
+        if (fileInput.files.length > 0) {
+            manualDataSection.style.opacity = '0.5';
+            textarea.disabled = true;
+            textarea.placeholder = 'Disabled - file uploaded';
+        } else {
+            manualDataSection.style.opacity = '1';
+            textarea.disabled = false;
+            textarea.placeholder = 'Enter quote data here...';
+        }
+    }
+    
+    fileInput.addEventListener('change', toggleManualData);
+    toggleManualData(); // Initial state
+});
+</script>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+    &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+    &rsaquo; <a href="{% url 'admin:main_quoteimage_changelist' %}">Quotes with Images</a>
+    &rsaquo; Bulk Upload
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="bulk-upload-container">
+            <h1>📦 Bulk Quote Upload</h1>
+    
+    <div class="help-text">
+        <strong>💡 Quick Guide:</strong> Upload multiple quotes at once using JSON or CSV files, or enter data manually. 
+        You can upload images separately and they will be automatically matched by filename.
+    </div>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-section">
+            <h3>📝 Quote Data</h3>
+            <p>Choose your data format and enter your quotes:</p>
+            
+            <div style="margin-bottom: 20px;">
+                <label>{{ form.data_format.label }}</label>
+                {{ form.data_format }}
+                <small>{{ form.data_format.help_text }}</small>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label>{{ form.quote_file.label }}</label>
+                {{ form.quote_file }}
+                <small>{{ form.quote_file.help_text }}</small>
+            </div>
+            
+            <div class="example-box" id="json-example" style="display: none;">
+JSON Format Example:
+[
+  {
+    "title": "Inspiration 1",
+    "quote_text": "Life is beautiful",
+    "author": "John Doe",
+    "font_family": "serif",
+    "font_size": 28,
+    "text_color": "#333333",
+    "image_filename": "image1.webp"
+  },
+  {
+    "title": "Motivation 2",
+    "quote_text": "Never give up",
+    "author": "Jane Smith",
+    "font_family": "sans-serif",
+    "font_size": 32,
+    "text_color": "#ffffff",
+    "image_filename": "image2.webp"
+  }
+]
+            </div>
+            
+            <div class="example-box" id="csv-example" style="display: none;">
+CSV Format Example:
+TITLE|QUOTE_TEXT|AUTHOR|FONT_FAMILY|FONT_SIZE|TEXT_COLOR|IMAGE_FILENAME
+"Inspiration 1"|"Life is beautiful"|John Doe|serif|28|#333333|image1.webp
+"Motivation 2"|"Never give up"|Jane Smith|sans-serif|32|#ffffff|image2.webp
+"Wisdom 3"|"Be yourself"||Georgia, serif|24|#000000|image3.webp
+            </div>
+            
+            <p><strong>OR</strong> enter data manually:</p>
+            <div id="manual-data-section">
+                {{ form.quote_data }}
+                {% if form.quote_data.errors %}
+                    <div class="errors">{{ form.quote_data.errors }}</div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>🖼️ Image Files</h3>
+            <p>Select all image files that correspond to your quotes:</p>
+            
+            <div class="file-upload-area">
+                <input type="file" name="image_files" id="id_image_files" multiple accept=".webp,.jpg,.jpeg,.png">
+                <br>
+                <small>Select all image files that correspond to the quotes. Images will be matched by filename.</small>
+                {% if form.image_files.errors %}
+                    <div class="errors">{{ form.image_files.errors }}</div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>⚙️ Default Settings</h3>
+            <p>These settings will be used for quotes that don't specify their own values:</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label>{{ form.default_font_family.label }}</label>
+                    {{ form.default_font_family }}
+                    <small>{{ form.default_font_family.help_text }}</small>
+                </div>
+                
+                <div>
+                    <label>{{ form.default_font_size.label }}</label>
+                    {{ form.default_font_size }}
+                    <small>{{ form.default_font_size.help_text }}</small>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <label>{{ form.default_text_color.label }}</label>
+                {{ form.default_text_color }}
+                <small>{{ form.default_text_color.help_text }}</small>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <label>
+                    {{ form.set_all_active }}
+                    {{ form.set_all_active.label }}
+                </label>
+                <small>{{ form.set_all_active.help_text }}</small>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button type="submit" class="submit-button">
+                🚀 Upload Quotes
+            </button>
+        </div>
+    </form>
+    
+    <div class="help-text" style="margin-top: 30px;">
+        <strong>📋 Format Notes:</strong>
+        <ul>
+            <li>Use <code>|</code> as separator (not comma)</li>
+            <li>Title and quote text are required</li>
+            <li>Author is optional (leave empty if not needed)</li>
+            <li>Font families: serif, sans-serif, cursive, monospace, Georgia, Arial, Helvetica, Times New Roman</li>
+            <li>Font size: 16-48 pixels</li>
+            <li>Text color: hex code (e.g., #333333, #ffffff)</li>
+            <li>Image filename: just the filename, images should be uploaded separately</li>
+        </ul>
+    </div>
+</div>
+{% endblock %} 

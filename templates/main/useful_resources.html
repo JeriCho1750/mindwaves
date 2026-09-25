@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load site_text %}
+{% load translations %}
+
+{% block title %}{% site_text 'useful_resources.meta.title' default='Useful Resources — Tools, Links & Bots for Support | MindWaves' %}{% endblock %}
+{% block seo_h1 %}{% site_text 'useful_resources.meta.h1' default='Useful Resources — Gentle Tools for Daily Support' %}{% endblock %}
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}{% site_text 'useful_resources.meta.description' default='Curated tools, links, and Telegram bots for productivity, focus, and inspiration. Simple, gentle resources to support your mental wellness.' %}{% endblock %}
+{% block meta_keywords %}{% site_text 'useful_resources.meta.keywords' default='useful resources, tools, links, telegram bots, productivity, focus, inspiration, mental wellness' %}{% endblock %}
+
+{% block og_title %}{% site_text 'useful_resources.og.title' default='Useful Resources — Curated Tools & Links | MindWaves' %}{% endblock %}
+{% block og_description %}{% site_text 'useful_resources.og.description' default='Helpful tools and links to support your focus and wellbeing, gently and simply.' %}{% endblock %}
+
+{% block og_image %}https://{{ request.get_host }}{% static 'images/og-useful-resources-1200x630.jpg' %}{% endblock %}
+
+{% block twitter_title %}{% site_text 'useful_resources.twitter.title' default='Useful Resources — Gentle Tools | MindWaves' %}{% endblock %}
+{% block twitter_description %}{% site_text 'useful_resources.twitter.description' default='Curated tools, links, and bots to support focus, productivity, and wellbeing.' %}{% endblock %}
+
+{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-useful-resources-1200x630.jpg' %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+      "name": "{% site_text 'useful_resources.meta.title' default='Useful Resources — Tools, Links & Bots for Support | MindWaves' %}",
+      "description": "{% site_text 'useful_resources.meta.description' default='Curated tools, links, and Telegram bots for productivity, focus, and inspiration. Simple, gentle resources to support your mental wellness.' %}",
+      "url": "https://{{ request.get_host }}{{ request.path }}",
+      "image": "https://{{ request.get_host }}{% static 'images/og-useful-resources-1200x630.jpg' %}",
+      "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+      "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+      "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}",
+      "mainEntity": {"@id": "https://{{ request.get_host }}{{ request.path }}#itemlist"}
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#itemlist",
+      "itemListElement": [
+        {% for resource in resources %}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.counter }},
+          "url": "https://{{ request.get_host }}{% url 'main:useful_resource_detail' resource.pk %}"
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .resources-section { padding: 80px 0 30px 0; min-height: 100vh; background: linear-gradient(180deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%); color: white; }
+    .resources-description { background: rgba(255,255,255,0.10); backdrop-filter: blur(20px); border-radius: 20px; padding: 18px 30px; margin: 0 auto 30px auto; text-align: center; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 1100px; font-size: 1.16rem; line-height: 1.7; white-space: pre-wrap; }
+    .resources-description p { margin: 0.6em 0; }
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; margin-bottom: 50px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+    .resource-card { background: rgba(255,255,255,0.12); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.10); padding: 32px 24px 24px 24px; display: flex; flex-direction: column; align-items: center; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid rgba(255,255,255,0.18); min-height: 320px; opacity: 1; animation: none; }
+    .resource-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 20px 40px rgba(0,0,0,0.13); }
+    .resource-image { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; margin-bottom: 18px; background: #e3f0fa; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .resource-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; color: #fff; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.2em; }
+    .resource-description { font-size: 1.05rem; color: #eaf6ff; margin-bottom: 18px; text-align: center; display: -webkit-box; -webkit-line-clamp: 5; line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; min-height: 5.4em; }
+    .resource-tags { display: none !important; }
+    .resource-link { display:inline-block; background:#fff; color:#3a7bd5; font-weight:700; padding:10px 28px; border-radius:8px; text-decoration:none; transition: background 0.2s, color 0.2s; margin-top:10px; box-shadow:0 2px 8px rgba(0,0,0,0.08) }
+    .resource-link.secondary { background:#eaf2ff; color:#2b5db3; }
+    .resource-link:hover { background:#3a7bd5; color:#fff }
+    .resource-link.secondary:hover { background:#3a7bd5; color:#fff }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+    .crypto-wallet { background: rgba(0,0,0,0.10); border-radius: 8px; padding: 12px; margin: 14px 0 0 0; display: flex; flex-direction: column; gap: 8px; }
+    .crypto-header { display: flex; align-items: center; gap: 10px; }
+    .crypto-icon { width: 28px; height: 28px; flex-shrink: 0; }
+    .crypto-label { font-weight: 600; color: #fff; font-size: 1.05rem; }
+    .crypto-address-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .crypto-address { font-family: monospace; font-size: 0.95rem; color: #eaf6ff; word-break: break-all; flex: 1; text-align: left; line-height: 1.3; }
+    .copy-btn { background: #3a7bd5; color: #fff; border: none; border-radius: 6px; padding: 6px 14px; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; white-space: nowrap; flex-shrink: 0; }
+    .copy-btn:hover { background: #00d2ff; color: #3a7bd5; }
+    @media (max-width: 900px) { .resources-section { padding: 50px 0 10px 0; } .resources-description { padding: 12px 10px; margin-bottom: 18px; border-radius: 12px; font-size: 1.08rem; } .resources-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; } .resource-card { padding: 22px 14px 18px 14px; min-height: 280px; } }
+    @media (max-width: 600px) { .resources-section { padding: 40px 0 4px 0; } .resources-description { padding: 10px 8px; border-radius: 12px; font-size: 1rem; } .resources-grid { grid-template-columns: 1fr; gap: 12px; } .resource-card { padding: 20px 12px; min-height: 260px; } .crypto-wallet { padding: 10px; } .crypto-address-row { flex-direction: column; align-items: stretch; gap: 8px; } .crypto-address { text-align: center; font-size: 0.85rem; } .copy-btn { width: 100%; padding: 8px; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="resources-section">
+  <div class="resources-description">
+    {% site_text 'useful_resources.page.description' default="Sometimes, the right tool or a simple link can make all the difference. Here you'll find a curated list of mental health tools, support links for relaxation, and gentle productivity resources that help you feel a little more grounded.\n\nMany resources on the internet are overwhelming. This page is intentionally small and practical: a few trusted links, a few helpful bots, and simple ideas you can try in minutes. If you're tired, stressed, or simply want to build better habits, start with one resource and see what feels supportive." %}
+  </div>
+  <div class="resources-grid">
+    {% for resource in resources %}
+    {% with rid=resource.pk|stringformat:"s" %}
+    {% with title_key='resource.'|add:rid|add:'.title' text_key='resource.'|add:rid|add:'.text' %}
+    <div class="resource-card">
+      {% if resource.image %}
+        {% trans_field resource 'title' as t_title %}
+        <img src="{{ resource.image.url }}" alt="{{ t_title|default:resource.title }}" class="resource-image" data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="image">
+      {% endif %}
+      {% trans_field resource 'title' as t_title %}
+      {% trans_field resource 'description' as t_desc %}
+      <div class="resource-title" data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="title">{{ t_title|default:resource.title }}</div>
+      <div class="resource-description" data-mw-model="usefulresource" data-mw-id="{{ resource.id }}" data-mw-field="description" data-mw-rich="1" title="{{ t_desc|default:resource.description|striptags }}">{{ t_desc|default:resource.description|striptags }}</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+        <a href="{{ resource.url }}" class="resource-link" target="_blank" rel="noopener">{% site_text 'resources.visit' default='Visit' %}</a>
+        <a href="{% url 'main:useful_resource_detail' resource.pk %}" class="resource-link secondary resource-details-btn" role="button"
+           data-title="{{ t_title|default:resource.title }}"
+           data-image="{% if resource.image %}{{ resource.image.url }}{% else %}{% endif %}"
+           data-description="{{ t_desc|default:resource.description|striptags }}"
+           data-url="{{ resource.url|escapejs }}">{% site_text 'resources.details' default='Details' %}</a>
+      </div>
+    </div>
+    {% endwith %}
+    {% endwith %}
+    {% empty %}
+    <div style="grid-column: 1 / -1; text-align: center; color: #fff;">{% site_text 'empty.resources' default='No resources yet. Please check back later!' %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+<!-- Modal and extra_js unchanged -->
+<div id="resource-modal-backdrop" class="resource-modal-backdrop" onclick="closeResourceModal()"></div>
+<div id="resource-modal" class="resource-modal" role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle" aria-hidden="true">
+  <div class="card">
+    <span class="close-x" onclick="closeResourceModal()">×</span>
+    <div class="inner">
+      <h3 id="resourceModalTitle"></h3>
+      <div class="meta">
+        <img id="resourceModalImage" alt="" style="display:none;"/>
+      </div>
+      <div id="resourceModalDesc" class="desc"></div>
+      <div class="actions">
+        <a id="resourceModalVisit" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">{% site_text 'resources.visit' default='Visit' %}</a>
+        <a class="btn" href="#" onclick="closeResourceModal();return false;">{% site_text 'common.close' default='Close' %}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="resource-detail" class="resource-detail-layer" aria-hidden="true">
+  <div class="resource-detail-wrap">
+    <div class="resource-detail-card">
+      <span class="resource-detail-close" onclick="closeResourceDetail()">×</span>
+      <div class="resource-detail-inner">
+        <h2 id="detailTitle" class="resource-detail-title"></h2>
+        <div class="resource-detail-meta"><img id="detailImage" alt="" style="display:none;"></div>
+        <div id="detailDesc" class="resource-detail-desc"></div>
+        <div class="resource-detail-actions">
+          <a id="detailVisit" class="btn" href="#" target="_self" rel="noopener" style="display:none;">{% site_text 'resources.visit' default='Visit' %}</a>
+          <a class="btn" href="#" onclick="closeResourceDetail();return false;">{% site_text 'common.back' default='Back' %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% block extra_js %}
+<script src="{% static 'js/useful_resources.js' %}?v=20250814-1" defer data-cfasync="false"></script>
+<script>
+window.__MW_I18N__ = window.__MW_I18N__ || {};
+window.__MW_I18N__.copied = "{% site_text 'common.copied' default='Wallet address copied!' %}";
+window.__MW_I18N__.copy_failed = "{% site_text 'common.copy_failed' default='Failed to copy. Please copy manually.' %}";
+</script>
+{% endblock %}

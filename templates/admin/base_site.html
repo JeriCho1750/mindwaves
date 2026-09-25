@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}MindWaves Admin | {% block extra_title %}{% endblock %}{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'mindwaves_admin:index' %}">MindWaves Admin</a></h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

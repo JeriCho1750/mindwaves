@@ -1,0 +1,53 @@
+# --- Секреты и окружение ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cert.pem
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+venv/
+env/
+.venv/
+ENV/
+
+# --- Django ---
+staticfiles/
+media/
+*.sqlite3
+db.sqlite3
+
+# --- Дампы БД / бэкапы ---
+backups/
+*.sql
+*.dump
+*.custom
+mindwaves_backup_*
+
+# --- Логи ---
+logs/
+*.log
+translation_status.txt
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- IDE / ОС ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Node (если появится фронтенд-тулинг) ---
+node_modules/
+
+# --- Прочий мусор ---
+*.zip
+*.tmp
+*.bak

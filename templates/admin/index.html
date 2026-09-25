@@ -1,0 +1,158 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans 'Site administration' %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+  <h1 style="margin-bottom: 16px;">Admin Dashboard</h1>
+  <p class="help">Grouped navigation for faster access.</p>
+
+  <style>
+    details { border: 1px solid #e5e5e5; border-radius: 8px; margin: 12px 0; }
+    details > summary { cursor: pointer; padding: 10px 12px; font-weight: 600; background: #f7f7f7; border-radius: 8px; }
+    details[open] > summary { border-bottom: 1px solid #e5e5e5; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .details-body { padding: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .panel { border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 12px; background: #fff; }
+    .panel h3 { margin: 0 0 8px; font-size: 15px; }
+    .panel ul { margin: 0; padding-left: 16px; }
+    .panel a { text-decoration: none; }
+  </style>
+
+  <details open>
+    <summary>Content (Articles, Resources & Quizzes)</summary>
+    <div class="details-body grid">
+      <div class="panel">
+        <h3>Articles</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_articlepost_changelist' %}">Articles</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_articlecategory_changelist' %}">Categories</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_usefulresource_changelist' %}">Resources</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Quizzes</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_interactivetest_changelist' %}">Interactive Tests</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_interactivetestaxis_changelist' %}">Test Axes</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_interactivetestquestion_changelist' %}">Test Questions</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Media (Images & Videos)</summary>
+    <div class="details-body grid">
+      <div class="panel">
+        <h3>Backgrounds & Quotes</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_backgroundimage_changelist' %}">Background Images</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_quoteimage_changelist' %}">Quote Images</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Videos & YouTube</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_video_changelist' %}">Videos</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_videocategory_changelist' %}">Video Categories</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_featuredyoutubevideo_changelist' %}">Featured YouTube</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_youtubecategory_changelist' %}">YouTube Categories</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Translations & Languages</summary>
+    <div class="details-body grid">
+      <div class="panel">
+        <h3>UI Texts</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_sitetext_changelist' %}">SiteTexts</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_sitetexttranslation_changelist' %}">SiteText Translations</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Content Translations</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_contenttranslation_changelist' %}">Content Translations</a></li>
+          <li><a href="{% url 'main:translations_admin' %}">Translation Manager (UI)</a></li>
+        </ul>
+      </div>
+      {# Languages & Cache models are not registered in admin; links removed to avoid NoReverseMatch #}
+    </div>
+  </details>
+
+  <details>
+    <summary>Interaction & Feedback</summary>
+    <div class="details-body grid">
+      <div class="panel">
+        <h3>User Interaction</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_tiredpage_changelist' %}">Tired Pages</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_tiredfeedback_changelist' %}">Tired Feedbacks</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Reports</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_telegramreport_changelist' %}">Telegram Reports</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Glossary</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_glossary_changelist' %}">Glossaries</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_glossaryentry_changelist' %}">Glossary Entries</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Analytics</summary>
+    <div class="details-body grid">
+      <div class="panel">
+        <h3>Traffic</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_visitorsession_changelist' %}">Visitor Sessions</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_pageview_changelist' %}">Page Views</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_dailystats_changelist' %}">Daily Stats</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>System & Utilities</summary>
+    <div class="details-body grid">
+      <div class="panel">
+        <h3>Auth</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:auth_user_changelist' %}">Users</a></li>
+          <li><a href="{% url 'mindwaves_admin:auth_group_changelist' %}">Groups</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Static Pages</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_aboutpage_changelist' %}">About Page</a></li>
+          <li><a href="{% url 'mindwaves_admin:main_tiredpage_changelist' %}">Tired Page</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Cache</h3>
+        <ul>
+          <li><a href="{% url 'mindwaves_admin:main_translationcache_changelist' %}">Translation Cache</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</div>
+{% endblock %}

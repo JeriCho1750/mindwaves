@@ -1,0 +1,161 @@
+services:
+  # PostgreSQL database
+  db:
+    image: postgres:15
+    container_name: mindwaves_db
+    environment:
+      POSTGRES_DB: mindwaves
+      POSTGRES_USER: mindwaves_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mindwaves_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mindwaves_user -d mindwaves"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: mindwaves_redis
+    volumes:
+      - redis_data:/data
+    networks:
+      - mindwaves_network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # Django application
+  web:
+    image: mindwaves-app:latest
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: mindwaves_web
+    user: "0:0"
+    env_file:
+      - ./.env
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+      - ./logs:/app/logs
+    entrypoint: ["/app/docker-entrypoint.sh"]
+    command: [
+      "gunicorn",
+      "mindwaves.wsgi:application",
+      "--bind", "0.0.0.0:8000",
+      "--workers", "3",
+      "--threads", "2",
+      "--timeout", "600",
+      "--graceful-timeout", "120",
+      "--keep-alive", "120",
+      "--max-requests", "1000",
+      "--max-requests-jitter", "100"
+    ]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - mindwaves_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+
+  # Analytics Cron for automated reports
+  analytics-cron:
+    image: mindwaves-app:latest
+    container_name: mindwaves_analytics_cron
+    env_file:
+      - ./.env
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks:
+      - mindwaves_network
+    restart: unless-stopped
+    entrypoint: ["/app/analytics-cron-entrypoint.sh"]
+    command: []
+    deploy:
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "analytics_scheduler.py"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  # Nginx web server
+  nginx:
+    image: nginx:alpine
+    container_name: mindwaves_nginx
+    ports:
+      - "127.0.0.1:80:80"
+    volumes:
+      - static_volume:/var/www/static
+      - media_volume:/var/www/media
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      web:
+        condition: service_healthy
+    networks:
+      - mindwaves_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_volume:
+  media_volume:
+
+networks:
+  mindwaves_network:
+    driver: bridge

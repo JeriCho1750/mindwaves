@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load site_text %}
+
+{% block title %}{% site_text 'quote.'|add:quote.pk|add:'.title' default=quote.title %} - Inspirational Quote | MindWaves{% endblock %}
+{% block seo_h1 %}{% site_text 'quote.'|add:quote.pk|add:'.title' default=quote.title %} - Inspirational Quote by {{ quote.quote_author|default:"MindWaves" }}{% endblock %}
+
+{% block meta_description %}{% site_text 'quote.'|add:quote.pk|add:'.text' default=quote.quote_text %} - Find inspiration and motivation with this powerful quote on MindWaves.{% endblock %}
+
+{% block meta_keywords %}inspirational quotes, motivation, {{ quote.quote_author|default:"inspiration" }}, positive thinking, mindfulness, personal growth{% endblock %}
+
+{% block og_title %}{% site_text 'quote.'|add:quote.pk|add:'.title' default=quote.title %} - Inspirational Quote{% endblock %}
+
+{% block og_description %}{% site_text 'quote.'|add:quote.pk|add:'.text' default=quote.quote_text %} - Find inspiration and motivation.{% endblock %}
+
+{% block seo_h1_container %}{% endblock %}
+
+{% block og_image %}https://{{ request.get_host }}{% url 'main:social_card_quote' pk=quote.pk %}{% endblock %}
+
+{% block twitter_title %}{% site_text 'quote.'|add:quote.pk|add:'.title' default=quote.title %} - Inspirational Quote{% endblock %}
+
+{% block twitter_description %}{% site_text 'quote.'|add:quote.pk|add:'.text' default=quote.quote_text %} - Find inspiration and motivation.{% endblock %}
+
+{% block twitter_image %}https://{{ request.get_host }}{% url 'main:social_card_quote' pk=quote.pk %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+            "url": "https://{{ request.get_host }}{{ request.path }}",
+            "name": "{% site_text 'quote.'|add:quote.pk|add:'.title' default=quote.title|escapejs %}",
+            "description": "{% site_text 'quote.'|add:quote.pk|add:'.text' default=quote.quote_text|escapejs %}",
+            "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+            "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+            "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+        },
+        {
+            "@type": "Quotation",
+            "@id": "https://{{ request.get_host }}{{ request.path }}#quotation",
+            "text": "{% site_text 'quote.'|add:quote.pk|add:'.text' default=quote.quote_text|escapejs %}",
+            "author": {
+                "@type": "Person",
+                "name": "{{ quote.quote_author|default:'Unknown'|escapejs }}"
+            },
+            "url": "https://{{ request.get_host }}{{ request.path }}",
+            "datePublished": "{{ quote.created_at|date:'c' }}",
+            "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}",
+            "mainEntityOfPage": {"@id": "https://{{ request.get_host }}{{ request.path }}#webpage"},
+            "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+            "publisher": {"@id": "https://{{ request.get_host }}/#organization"}
+        }
+    ]
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .quote-detail-container {
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .quote-image {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 10px;
+        margin: 20px 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .quote-text {
+        font-size: 24px;
+        font-family: {{ quote.font_family|default:'serif' }};
+        color: {{ quote.text_color|default:'#333' }};
+        line-height: 1.6;
+        margin: 20px 0;
+        font-style: italic;
+    }
+    
+    .quote-author {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 20px;
+    }
+    
+    .quote-title {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    
+    .breadcrumb {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #666;
+    }
+    
+    .breadcrumb a {
+        color: #667eea;
+        text-decoration: none;
+    }
+    
+    .breadcrumb a:hover {
+        text-decoration: underline;
+    }
+    
+    .share-buttons {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+    
+    .share-button {
+        display: inline-block;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+    
+    .share-twitter { background: #1da1f2; }
+    .share-facebook { background: #4267b2; }
+    .share-linkedin { background: #0077b5; }
+    
+    @media (max-width: 768px) {
+        .quote-detail-container {
+            margin: 20px auto;
+            padding: 15px;
+        }
+        
+        .quote-text {
+            font-size: 20px;
+        }
+        
+        .quote-title {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="quote-detail-container">
+    <div class="breadcrumb">
+        <a href="{% url 'main:home' %}">Home</a> &gt;
+        <span>Quote</span> &gt;
+        <span>{{ quote.title }}</span>
+    </div>
+    
+    <h1 class="quote-title">{% site_text 'quote.'|add:quote.pk|add:'.title' default=quote.title %}</h1>
+    
+    {% if quote.image %}
+        <img src="{{ quote.image.url }}" alt="{% site_text 'quote.'|add:quote.pk|add:'.title' default=quote.title %}" class="quote-image" loading="eager" decoding="async" fetchpriority="high" width="{{ quote.image.width }}" height="{{ quote.image.height }}">
+    {% endif %}
+    
+    <div class="quote-text">"{% site_text 'quote.'|add:quote.pk|add:'.text' default=quote.quote_text %}"</div>
+    
+    {% if quote.quote_author %}
+        <div class="quote-author">— {{ quote.quote_author }}</div>
+    {% endif %}
+    
+    <div class="share-buttons">
+        <h3>{% site_text 'quote.share_title' default='Share this quote:' %}</h3>
+        {% with share_url="https://"|add:request.get_host|add:request.path %}
+        <a href="https://twitter.com/intent/tweet?text={% site_text 'quote.'|add:quote.pk|add:'.text' default=quote.quote_text %}&url={{ share_url|urlencode }}" 
+           class="share-button share-twitter" target="_blank">{% site_text 'quote.share.twitter' default='Twitter' %}</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" 
+           class="share-button share-facebook" target="_blank">{% site_text 'quote.share.facebook' default='Facebook' %}</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode }}" 
+           class="share-button share-linkedin" target="_blank">{% site_text 'quote.share.linkedin' default='LinkedIn' %}</a>
+        {% endwith %}
+    </div>
+</div>
+{% endblock %} 

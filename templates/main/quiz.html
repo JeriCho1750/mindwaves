@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load site_text %}
+{% load translations %}
+
+{% block title %}{% trans_field test 'seo_title' %}{% endblock %}
+{% block seo_h1 %}{% trans_field test 'title' %}{% endblock %}
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}{% trans_field test 'seo_description' %}{% endblock %}
+{% block meta_keywords %}{% trans_field test 'seo_keywords' %}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .ls-section { padding: 80px 0 40px 0; min-height: 100vh; background: linear-gradient(180deg, #1f2937 0%, #111827 55%, #0b1020 100%); color: #fff; }
+  .ls-wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+  .ls-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 22px 18px; backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .ls-head { margin-bottom: 16px; }
+  .ls-title { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.2px; }
+  .ls-sub { margin-top: 8px; opacity: 0.92; line-height: 1.6; }
+  .ls-q { padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.10); }
+  .ls-q:first-of-type { border-top: 0; }
+  .ls-q-text { font-size: 1.05rem; line-height: 1.55; }
+  .ls-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .ls-opt { position: relative; }
+  .ls-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .ls-opt label { display:flex; align-items:center; justify-content:center; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); cursor:pointer; font-weight: 700; user-select:none; }
+  .ls-opt input:checked + label { background: rgba(99, 102, 241, 0.28); border-color: rgba(99, 102, 241, 0.65); box-shadow: 0 0 0 3px rgba(99,102,241,0.16); }
+  .ls-legend { margin-top: 10px; display:flex; justify-content:space-between; gap: 12px; font-size: 0.92rem; opacity: 0.9; }
+  .ls-actions { margin-top: 18px; display:flex; gap: 12px; flex-wrap: wrap; }
+  .ls-btn { appearance:none; border:0; border-radius: 14px; padding: 12px 16px; font-weight: 900; cursor:pointer; color:#fff; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%); box-shadow: 0 12px 28px rgba(0,0,0,0.28); }
+  .ls-btn.secondary { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); box-shadow: none; font-weight: 800; }
+  .ls-note { margin-top: 14px; opacity: 0.85; font-size: 0.98rem; line-height: 1.6; }
+  @media (max-width: 640px){
+    .ls-title { font-size: 1.35rem; }
+    .ls-scale { gap: 8px; }
+    .ls-opt label { height: 40px; border-radius: 10px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="ls-section">
+  <div class="ls-wrap">
+    <div class="ls-card">
+      <div class="ls-head">
+        <div class="ls-title">{% trans_field test 'title' %}</div>
+        <div class="ls-sub">{% trans_field test 'intro' %}</div>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+
+        {% for q in questions %}
+          <div class="ls-q">
+            <div class="ls-q-text">{{ forloop.counter }}. {% trans_field q 'text' %}</div>
+            <div class="ls-scale" role="radiogroup" aria-label="q{{ q.id }}">
+              {% for v in '12345' %}
+                {% with val=v|add:'0' %}
+                <div class="ls-opt">
+                  <input type="radio" id="q{{ q.id }}_{{ v }}" name="q{{ q.id }}" value="{{ v }}">
+                  <label for="q{{ q.id }}_{{ v }}">{{ v }}</label>
+                </div>
+                {% endwith %}
+              {% endfor %}
+            </div>
+            <div class="ls-legend">
+              <span>{% site_text 'quiz.legend.low' default='Not really' %}</span>
+              <span>{% site_text 'quiz.legend.high' default='Very true' %}</span>
+            </div>
+          </div>
+        {% endfor %}
+
+        <div class="ls-actions">
+          <button class="ls-btn" type="submit">{% site_text 'quiz.submit' default='See results' %}</button>
+          <a class="ls-btn secondary" href="{% url 'main:articles' %}">{% site_text 'quiz.back' default='Back to articles' %}</a>
+        </div>
+
+        <div class="ls-note">
+          {% site_text 'quiz.note' default='Tip: Answer fast. Overthinking reduces signal quality.' %}
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,339 @@
+<!-- templates/includes/header.html -->
+{% load i18n %}
+{% load site_text %}
+<style>
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 90px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+    }
+    
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        margin-right: 28px; /* keep Home away from the logo */
+    }
+    
+    .nav-links {
+        display: flex;
+        column-gap: 24px;  /* even horizontal spacing */
+        row-gap: 0;
+        transition: right 0.3s;
+        align-items: center;
+    }
+     
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        transition: opacity 0.3s;
+        /* Align each item consistently even if it wraps to 2 lines */
+        display: inline-flex;
+        align-items: center;
+        text-align: center;
+        line-height: 1.2;
+        padding: 6px 4px; /* small inner padding to normalize clickable area */
+    }
+     
+    .nav-links a:hover {
+        opacity: 0.8;
+    }
+
+    .burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 38px;
+        height: 38px;
+        cursor: pointer;
+        z-index: 101;
+    }
+    .burger span {
+        display: block;
+        width: 26px;
+        height: 4px;
+        margin: 3px 0;
+        background: #fff;
+        border-radius: 2px;
+        transition: 0.3s;
+    }
+
+    /* Language switcher */
+    .lang-switcher { position: relative; }
+    .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 8px;
+        color: #fff;
+        background: rgba(0,0,0,0.18);
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+        line-height: 1;
+    }
+    .lang-flag { font-size: 16px; }
+    .lang-code { font-weight: 600; letter-spacing: 0.4px; }
+
+    .lang-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        min-width: 160px;
+        background: rgba(35,35,50,0.98);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        display: none;
+    }
+    .lang-menu.open { display: block; }
+    .lang-menu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        color: #e6eefc;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        font-size: 14px;
+    }
+    .lang-menu a:last-child { border-bottom: 0; }
+    .lang-menu a:hover { background: rgba(255,255,255,0.06); }
+
+    /* Active language highlight */
+    .lang-menu a.active { background: rgba(255,255,255,.12); position: relative; }
+    .lang-menu a.active::after { content: '✓'; position: absolute; right: 10px; color: #8bd2ff; font-weight: 700; }
+
+    /* Ensure header layout for centering */
+    .header { display: flex; align-items: center; gap: 8px; }
+    .header .logo { flex: 0 0 auto; }
+    .header .burger { flex: 0 0 auto; }
+
+    /* Mobile inline language switcher (always visible, centered) */
+    .lang-mobile { display: none; position: relative; z-index: 120; }
+    .lang-mobile .lang-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.10); color: #fff; border: 1px solid rgba(255,255,255,.18); }
+    .lang-mobile .lang-menu { position: absolute; left: 50%; transform: translateX(-50%); top: calc(100% + 8px); background: rgba(22,24,34,.98); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; min-width: 180px; padding: 6px 0; display: none; max-height: 60vh; overflow-y: auto; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+    .lang-mobile .lang-menu.open { display: block; }
+    .lang-mobile .lang-menu a { display: flex; align-items: center; gap: 10px; padding: 10px 14px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .lang-mobile .lang-menu a:last-child { border-bottom: 0; }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 900px) {
+        .header { padding: 10px 20px; }
+        .logo { font-size: 20px; margin-right: 18px; }
+        .nav-links { column-gap: 18px; }
+        .nav-links a { font-size: 14px; }
+    }
+    @media (max-width: 768px) {
+        .header { padding: 10px 10px; }
+        .burger { display: flex; }
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100vw;
+            height: 100vh;
+            width: 260px;
+            background: rgba(40,40,60,0.98);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            padding: 70px 0 16px 0;
+            box-shadow: -2px 0 16px #0005;
+            transition: right 0.3s;
+            overflow-y: auto;
+        }
+        .nav-links.open { right: 0; }
+        .nav-links a {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 1.05rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            justify-content: flex-start; /* left-align in the drawer */
+        }
+        .lang-switcher { align-self: stretch; padding: 10px 14px; width: 100%; }
+        /* Render language menu inline inside the drawer for better visibility */
+        .lang-menu { position: static; width: 100%; margin-top: 6px; display: none; }
+        .lang-menu.open { display: block; }
+        .lang-menu a { padding: 12px 16px; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        /* Mobile-only trigger link */
+        .lang-trigger { display: block; width: 100%; padding: 16px 20px; color: #fff; text-decoration: none; border-top: 1px solid rgba(255,255,255,0.08); }
+        /* Place: [logo] [lang-mobile centered] [burger] */
+        .header { justify-content: space-between; }
+        .header .logo { order: 1; }
+        .lang-mobile { display: flex; order: 2; flex: 1 1 auto; justify-content: center; }
+        .header .burger { order: 3; }
+        /* Hide drawer language switcher on mobile */
+        .nav-links .lang-switcher { display: none; }
+    }
+    @media (max-width: 480px) {
+        .header { padding: 7px 7px; }
+        .logo { font-size: 18px; }
+        .nav-links { width: 100vw; padding-top: 60px; }
+        .nav-links a { font-size: 1rem; padding: 15px 18px; }
+    }
+</style>
+
+<header class="header">
+    <a href="{% url 'main:home' %}" class="logo">MindWaves</a>
+    <div class="burger" id="burgerMenu" aria-label="Open menu" tabindex="0">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    {% with current_code=request.LANGUAGE_CODE|upper %}
+    {% with current_lang=request.LANGUAGE_CODE|lower %}
+    <!-- Mobile inline language switcher (outside burger, centered) -->
+    <div class="lang-mobile" id="langMobile">
+        <button class="lang-btn" id="langBtnMobile" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="lang-flag">{% if current_code == 'EN' %}🇬🇧{% elif current_code == 'DE' %}🇩🇪{% elif current_code == 'FR' %}🇫🇷{% elif current_code == 'ES' %}🇪🇸{% elif current_code == 'IT' %}🇮🇹{% elif current_code == 'PT' %}🇵🇹{% elif current_code == 'NL' %}🇳🇱{% elif current_code == 'PL' %}🇵🇱{% elif current_code == 'UK' %}🇺🇦{% else %}🌐{% endif %}</span>
+            <span class="lang-code">{% if current_code == 'UK' %}UA{% else %}{{ current_code }}{% endif %}</span>
+        </button>
+        <div class="lang-menu" id="langMenuMobile" role="menu">
+            <a data-lang="en" href="/en/" role="menuitem" class="{% if current_lang == 'en' %}active{% endif %}">🇬🇧 {% trans "EN" %}</a>
+            <a data-lang="de" href="/de/" role="menuitem" class="{% if current_lang == 'de' %}active{% endif %}">🇩🇪 {% trans "DE" %}</a>
+            <a data-lang="fr" href="/fr/" role="menuitem" class="{% if current_lang == 'fr' %}active{% endif %}">🇫🇷 {% trans "FR" %}</a>
+            <a data-lang="es" href="/es/" role="menuitem" class="{% if current_lang == 'es' %}active{% endif %}">🇪🇸 {% trans "ES" %}</a>
+            <a data-lang="it" href="/it/" role="menuitem" class="{% if current_lang == 'it' %}active{% endif %}">🇮🇹 {% trans "IT" %}</a>
+            <a data-lang="pt" href="/pt/" role="menuitem" class="{% if current_lang == 'pt' %}active{% endif %}">🇵🇹 {% trans "PT" %}</a>
+            <a data-lang="nl" href="/nl/" role="menuitem" class="{% if current_lang == 'nl' %}active{% endif %}">🇳🇱 {% trans "NL" %}</a>
+            <a data-lang="pl" href="/pl/" role="menuitem" class="{% if current_lang == 'pl' %}active{% endif %}">🇵🇱 {% trans "PL" %}</a>
+            <a data-lang="uk" href="/uk/" role="menuitem" class="{% if current_lang == 'uk' %}active{% endif %}">🇺🇦 {% trans "UA" %}</a>
+        </div>
+    </div>
+    {% endwith %}
+    {% endwith %}
+    <div class="nav-backdrop" id="navBackdrop"></div>
+    <nav class="nav-links" id="navLinks">
+        <a href="{% url 'main:home' %}">{% site_text 'nav.home' default='Home' %}</a>
+        <a href="{% url 'main:video_gallery' %}">{% site_text 'nav.video' default='Video' %}</a>
+        <a href="{% url 'main:youtube_favorites' %}">{% site_text 'nav.youtube' default='YouTube Favorites' %}</a>
+        <a href="{% url 'main:articles' %}">{% site_text 'nav.articles' default='Articles' %}</a>
+        <a href="{% url 'main:glossary_list' %}">{% site_text 'nav.glossary' default='Glossary' %}</a>
+        <a href="{% url 'main:tired' %}">{% site_text 'nav.tired' default="When You're Tired" %}</a>
+        <a href="{% url 'main:useful_resources' %}">{% site_text 'nav.resources' default='Useful Resources' %}</a>
+        
+        <a href="{% url 'main:about' %}">{% site_text 'nav.about' default='About' %}</a>
+
+        <a href="{% url 'main:support' %}">{% site_text 'nav.support' default='Support' %}</a>
+
+        {% with current_code=request.LANGUAGE_CODE|upper %}
+        {% with current_lang=request.LANGUAGE_CODE|lower %}
+        <!-- Desktop/Tablet language switcher inside drawer (hidden on mobile) -->
+        <div class="lang-switcher">
+            <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+                <span class="lang-flag">{% if current_code == 'EN' %}🇬🇧{% elif current_code == 'DE' %}🇩🇪{% elif current_code == 'FR' %}🇫🇷{% elif current_code == 'ES' %}🇪🇸{% elif current_code == 'IT' %}🇮🇹{% elif current_code == 'PT' %}🇵🇹{% elif current_code == 'NL' %}🇳🇱{% elif current_code == 'PL' %}🇵🇱{% elif current_code == 'UK' %}🇺🇦{% else %}🌐{% endif %}</span>
+                <span class="lang-code">{% if current_code == 'UK' %}UA{% else %}{{ current_code }}{% endif %}</span>
+            </button>
+            <a href="#" class="lang-trigger" id="langTrigger" aria-controls="langMenu" aria-expanded="false" style="display:none;">{% trans "Languages" %}</a>
+            <div class="lang-menu" id="langMenu" role="menu">
+                <a data-lang="en" href="/en/" role="menuitem" class="{% if current_lang == 'en' %}active{% endif %}">🇬🇧 {% trans "EN" %}</a>
+                <a data-lang="de" href="/de/" role="menuitem" class="{% if current_lang == 'de' %}active{% endif %}">🇩🇪 {% trans "DE" %}</a>
+                <a data-lang="fr" href="/fr/" role="menuitem" class="{% if current_lang == 'fr' %}active{% endif %}">🇫🇷 {% trans "FR" %}</a>
+                <a data-lang="es" href="/es/" role="menuitem" class="{% if current_lang == 'es' %}active{% endif %}">🇪🇸 {% trans "ES" %}</a>
+                <a data-lang="it" href="/it/" role="menuitem" class="{% if current_lang == 'it' %}active{% endif %}">🇮🇹 {% trans "IT" %}</a>
+                <a data-lang="pt" href="/pt/" role="menuitem" class="{% if current_lang == 'pt' %}active{% endif %}">🇵🇹 {% trans "PT" %}</a>
+                <a data-lang="nl" href="/nl/" role="menuitem" class="{% if current_lang == 'nl' %}active{% endif %}">🇳🇱 {% trans "NL" %}</a>
+                <a data-lang="pl" href="/pl/" role="menuitem" class="{% if current_lang == 'pl' %}active{% endif %}">🇵🇱 {% trans "PL" %}</a>
+                <a data-lang="uk" href="/uk/" role="menuitem" class="{% if current_lang == 'uk' %}active{% endif %}">🇺🇦 {% trans "UA" %}</a>
+            </div>
+        </div>
+        {% endwith %}
+        {% endwith %}
+    </nav>
+</header>
+<script>
+    const burger = document.getElementById('burgerMenu');
+    const navLinks = document.getElementById('navLinks');
+    const backdrop = document.getElementById('navBackdrop');
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const langTrigger = document.getElementById('langTrigger');
+
+    // Mobile inline language elements
+    const langBtnMobile = document.getElementById('langBtnMobile');
+    const langMenuMobile = document.getElementById('langMenuMobile');
+
+    function openDrawer(){ navLinks.classList.add('open'); backdrop.classList.add('show'); document.body.classList.add('no-scroll'); }
+    function closeDrawer(){ navLinks.classList.remove('open'); backdrop.classList.remove('show'); document.body.classList.remove('no-scroll'); langMenu && langMenu.classList.remove('open'); }
+
+    burger.addEventListener('click', ()=>{ navLinks.classList.contains('open') ? closeDrawer() : openDrawer(); });
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeDrawer(); langMenuMobile.classList.remove('open'); }});
+
+    // Close drawer when clicking any link (except the lang trigger in drawer)
+    navLinks.querySelectorAll('a').forEach(a=>{ a.addEventListener('click', (ev)=>{ if(a.id !== 'langTrigger'){ closeDrawer(); }}); });
+
+    // Drawer language
+    const mq = window.matchMedia('(max-width: 768px)');
+    function applyLangTrigger(){ langTrigger && (langTrigger.style.display = mq.matches ? 'block' : 'none'); }
+    applyLangTrigger(); mq.addEventListener('change', applyLangTrigger);
+    langBtn && langBtn.addEventListener('click', (e)=>{ e.stopPropagation(); langMenu.classList.toggle('open'); });
+    langTrigger && langTrigger.addEventListener('click', (e)=>{ e.preventDefault(); e.stopPropagation(); langMenu.classList.toggle('open'); langTrigger.setAttribute('aria-expanded', langMenu.classList.contains('open')); });
+
+    // Mobile inline language
+    langBtnMobile.addEventListener('click', (e)=>{ e.stopPropagation(); langMenuMobile.classList.toggle('open'); });
+    document.addEventListener('click', (e)=>{
+        if (!langBtnMobile.contains(e.target) && !langMenuMobile.contains(e.target)) { langMenuMobile.classList.remove('open'); }
+        if (langBtn && !langBtn.contains(e.target) && !langMenu.contains(e.target) && (!langTrigger || !langTrigger.contains(e.target))) { langMenu && langMenu.classList.remove('open'); }
+    });
+
+    // Path-aware language links for BOTH menus + persist via set_language
+    (function(){
+        function buildLangHref(lang){
+            const path = window.location.pathname;
+            const parts = path.split('/').filter(Boolean);
+            let p = parts.slice();
+            if (p.length && /^[a-z]{2}$/i.test(p[0])) p[0] = lang; else p.unshift(lang);
+            return '/' + p.join('/') + '/';
+        }
+        function getCookie(name){
+            const m = document.cookie.match('(?:^|; )' + name.replace(/([.$?*|{}\\(\\)\[\]\\/\\+^])/g,'\\$1') + '=([^;]*)');
+            return m ? decodeURIComponent(m[1]) : '';
+        }
+        async function persistLang(lang, nextUrl){
+            try {
+                await fetch('/i18n/setlang/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRFToken': getCookie('csrftoken') },
+                    body: new URLSearchParams({ language: lang, next: nextUrl }).toString(),
+                    credentials: 'same-origin'
+                });
+            } catch(e) { /* silent */ }
+        }
+        function wireMenu(menuSelector){
+            const links = document.querySelectorAll(menuSelector + ' a[data-lang]');
+            links.forEach(a=>{
+                const lang = a.getAttribute('data-lang');
+                const href = buildLangHref(lang);
+                a.href = href;
+                a.addEventListener('click', async (ev)=>{
+                    ev.preventDefault();
+                    await persistLang(lang, href);
+                    window.location.assign(href);
+                });
+            });
+        }
+        wireMenu('#langMenu');
+        wireMenu('#langMenuMobile');
+    })();
+
+    // Close drawer on viewport resize to desktop
+    window.addEventListener('resize', ()=>{ if(window.innerWidth > 768){ closeDrawer(); }});
+</script>

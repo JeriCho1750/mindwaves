@@ -1,0 +1,120 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Translations | {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 980px;">
+  <h1 style="margin-bottom: 16px;">🌐 Translation Manager</h1>
+  <p class="help">Manage AI translations for Articles and Resources. Use grouped sections below.</p>
+
+  <form method="post" class="module aligned" style="padding:16px; border:1px solid #ddd; border-radius:8px; background:#fff;">
+    {% csrf_token %}
+
+    <style>
+      details { border: 1px solid #e5e5e5; border-radius: 8px; margin: 10px 0; }
+      details > summary { cursor: pointer; padding: 10px 12px; font-weight: 600; background: #f7f7f7; border-radius: 8px; }
+      details[open] > summary { border-bottom: 1px solid #e5e5e5; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+      .details-body { padding: 12px; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .btn-row button { margin: 0 !important; }
+      .label { min-width: 220px; font-weight: 600; }
+    </style>
+
+    <!-- Parameters -->
+    <details open>
+      <summary>Parameters</summary>
+      <div class="details-body">
+        <div class="form-row">
+          <label for="id_lang"><strong>Language</strong></label>
+          <select id="id_lang" name="lang">
+            {% for code, name in languages %}
+              <option value="{{ code }}">{{ code }} — {{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label><strong>Target content</strong></label>
+          <div>
+            <label style="margin-right:12px;"><input type="checkbox" name="models" value="articles" checked> Articles</label>
+            <label><input type="checkbox" name="models" value="resources"> Resources</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="id_include_content"><strong>Include article content</strong></label>
+          <input id="id_include_content" type="checkbox" name="include_content">
+          <span class="help">Translating full content is expensive. You can cap length below.</span>
+        </div>
+
+        <div class="form-row">
+          <label for="id_max_chars"><strong>Max content chars</strong></label>
+          <input id="id_max_chars" type="number" name="max_chars" value="3500" min="500" step="100">
+        </div>
+
+        <div class="form-row">
+          <label for="id_limit"><strong>Limit objects</strong></label>
+          <input id="id_limit" type="number" name="limit" value="0" min="0" step="1">
+          <span class="help">0 = all</span>
+        </div>
+
+        <div class="form-row">
+          <label for="id_overwrite"><strong>Overwrite existing translations</strong></label>
+          <input id="id_overwrite" type="checkbox" name="overwrite">
+        </div>
+
+        <div class="form-row">
+          <label for="id_continue"><strong>Continue on errors</strong></label>
+          <input id="id_continue" type="checkbox" name="continue_on_errors" checked>
+          <span class="help">Do not abort whole run on provider/limit hiccups</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- Maintenance (clear/missing) -->
+    <details>
+      <summary>Maintenance</summary>
+      <div class="details-body">
+        <div class="form-row">
+          <label for="id_clear_all"><strong>Clear all translations</strong></label>
+          <input id="id_clear_all" type="checkbox" name="clear_all">
+          <span class="help">Deletes ContentTranslation for selected models and language(s)</span>
+        </div>
+        <div class="form-row">
+          <label for="id_also_translate"><strong>Also translate after clear</strong></label>
+          <input id="id_also_translate" type="checkbox" name="also_translate">
+          <span class="help">Runs missing-only translation right after clearing</span>
+        </div>
+        <div class="form-row">
+          <label for="id_translate_missing"><strong>Translate missing only</strong></label>
+          <input id="id_translate_missing" type="checkbox" name="translate_missing">
+          <span class="help">Incremental mode: keep existing translations intact</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- Actions (buttons grouped) -->
+    <details>
+      <summary>Actions</summary>
+      <div class="details-body">
+        <div class="btn-row" style="margin-bottom:6px;">
+          <span class="label">Single run (current form):</span>
+          <button type="submit" name="action" value="run_single" class="default">Run translation</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:6px;">
+          <span class="label">Batch (all languages):</span>
+          <button type="submit" name="action" value="clear_all_batch">🧹 Clear ALL</button>
+          <button type="submit" name="action" value="translate_all_incremental">🌐 Translate ALL (incremental)</button>
+          <button type="submit" name="action" value="clear_and_translate_all">🧹🌐 Clear & Translate ALL (one step)</button>
+        </div>
+      </div>
+    </details>
+
+    {% if last_output %}
+      <h2 style="margin-top: 24px;">Last run output</h2>
+      <pre style="white-space: pre-wrap; background:#111; color:#eaeaea; padding:12px; border-radius:6px; max-height: 520px; overflow:auto;">{{ last_output }}</pre>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

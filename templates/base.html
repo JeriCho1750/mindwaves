@@ -1,0 +1,626 @@
+{% load static %}
+{% load i18n_links %}
+{% load site_text %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+<head>
+    <!-- Google Tag Manager - lazy loaded after consent -->
+    <script>
+    (function(){
+        // Cookie consent management
+        var CONSENT_KEY = 'mw_cookie_consent_v1';
+        function addBodyClass(cls) {
+            try {
+                if (document.body) {
+                    document.body.classList.add(cls);
+                    return;
+                }
+            } catch(e) {}
+            try {
+                document.addEventListener('DOMContentLoaded', function(){
+                    try { if (document.body) document.body.classList.add(cls); } catch(_) {}
+                }, { once: true });
+            } catch(e2) {}
+        }
+        function getConsent() {
+            try {
+                var raw = localStorage.getItem(CONSENT_KEY);
+                if (!raw) return null;
+                var parsed = JSON.parse(raw);
+                // Validate: must have analytics property
+                if (parsed && typeof parsed.analytics === 'boolean') return parsed;
+            } catch(e) {}
+            return null;
+        }
+        function setConsent(analytics) {
+            try {
+                localStorage.setItem(CONSENT_KEY, JSON.stringify({
+                    analytics: analytics,
+                    timestamp: Date.now()
+                }));
+            } catch(e) {}
+        }
+        function loadGTM() {
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-WG7C36MQ');
+        }
+        function loadGA() {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VY68HT79LK';
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-VY68HT79LK');
+        }
+        
+        // Expose consent API globally
+        window.MW_CONSENT = {
+            get: getConsent,
+            accept: function() {
+                setConsent(true);
+                // Set cookie for Django backend to read
+                document.cookie = 'mw_analytics_consent=1; path=/; max-age=' + (60*60*24*365) + '; SameSite=Lax';
+                loadGTM();
+                loadGA();
+                addBodyClass('cookie-consent-given');
+                hideBanner();
+            },
+            decline: function() {
+                setConsent(false);
+                // Set cookie indicating decline
+                document.cookie = 'mw_analytics_consent=0; path=/; max-age=' + (60*60*24*365) + '; SameSite=Lax';
+                addBodyClass('cookie-consent-given');
+                hideBanner();
+            }
+        };
+        
+        // Auto-load if previously accepted
+        var c = getConsent();
+        if (c && c.analytics) {
+            // Set cookie for Django backend
+            document.cookie = 'mw_analytics_consent=1; path=/; max-age=' + (60*60*24*365) + '; SameSite=Lax';
+            loadGTM();
+            loadGA();
+            addBodyClass('cookie-consent-given');
+        } else if (c && c.analytics === false) {
+            // Previously declined - set decline cookie
+            document.cookie = 'mw_analytics_consent=0; path=/; max-age=' + (60*60*24*365) + '; SameSite=Lax';
+            addBodyClass('cookie-consent-given');
+        }
+        
+        function hideBanner() {
+            var b = document.getElementById('cookie-consent-banner');
+            if (b) b.style.display = 'none';
+        }
+    })();
+    </script>
+    <!-- End Google Tag Manager loader -->
+    <meta name="google-site-verification" content="your-verification-code-here" />
+    <meta name="google-adsense-account" content="ca-pub-3644944693332995" />
+    
+    <!-- ===== ADVERTISING NETWORKS - VERIFICATION ONLY ===== -->
+    
+    <!-- Google AdSense -->
+    <!--
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3644944693332995"
+         crossorigin="anonymous"></script>
+    -->
+    <!-- Monetag (disabled) -->
+     <!--
+    <meta name="monetag" content="aca03cd4bf06644c0d4982da0778bb9a">
+    <script src="https://quge5.com/88/tag.min.js" data-zone="190438" async data-cfasync="false"></script>
+    
+    <script>(function(s){s.dataset.zone='10279009',s.src='https://gizokraijaw.net/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    -->
+    <!-- Ezoic (disabled) -->
+    <!--
+    <meta name="ezoic-site-verification" content="L8JAxFp4hqRaNydzhkHavwsXpJzsb1" />
+    -->
+    
+    <!-- ===== END ADVERTISING ===== -->
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://{{ request.get_host }}/#website",
+        "name": "MindWaves",
+        "description": "A space of inspiration and healing. Find words that heal, visual therapy, and moments of inspiration.",
+        "url": "https://{{ request.get_host }}",
+        "publisher": {
+            "@type": "Organization",
+            "@id": "https://{{ request.get_host }}/#organization",
+            "name": "MindWaves",
+            "url": "https://{{ request.get_host }}",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://{{ request.get_host }}{% static 'images/logo.png' %}"
+            }
+        }
+    }
+    </script>
+    
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="{% block meta_description %}{% site_text 'base.meta.description' default='MindWaves - A space of inspiration and healing. Find words that heal, visual therapy, and moments of inspiration to help you find inner peace and harmony.' %}{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}{% site_text 'base.meta.keywords' default='inspiration, healing, mindfulness, mental health, visual therapy, quotes, motivation, inner peace, meditation, self-improvement, personal growth, positive thinking' %}{% endblock %}">
+    <meta name="author" content="MindWaves">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+    <meta name="language" content="{{ request.LANGUAGE_CODE|default:'en' }}">
+    <meta name="revisit-after" content="7 days">
+    <meta name="distribution" content="global">
+    <meta name="rating" content="general">
+    
+    <!-- Theme and Mobile Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="msapplication-navbutton-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MindWaves">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static 'images/apple-touch-icon-152x152.png' %}">
+    <link rel="apple-touch-icon" sizes="144x144" href="{% static 'images/apple-touch-icon-144x144.png' %}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{% static 'images/apple-touch-icon-120x120.png' %}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{% static 'images/apple-touch-icon-114x114.png' %}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static 'images/apple-touch-icon-76x76.png' %}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{% static 'images/apple-touch-icon-72x72.png' %}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{% static 'images/apple-touch-icon-60x60.png' %}">
+    <link rel="apple-touch-icon" sizes="57x57" href="{% static 'images/apple-touch-icon-57x57.png' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta property="og:title" content="{% block og_title %}{% site_text 'base.og.title' default='MindWaves — Space of Inspiration' %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% site_text 'base.og.description' default='Find words that heal, visual therapy, and moments of inspiration to help you find inner peace and harmony.' %}{% endblock %}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="{% canonical_url %}">
+    <meta property="og:image" content="{% block og_image %}https://{{ request.get_host }}{% static 'images/og-home-1200x630.jpg' %}{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="MindWaves">
+    {% with lang=request.LANGUAGE_CODE|default:'en' %}
+    {% with lc=lang|slice:":2" %}
+    <meta property="og:locale" content="{% if lc == 'en' %}en_US{% elif lc == 'de' %}de_DE{% elif lc == 'fr' %}fr_FR{% elif lc == 'es' %}es_ES{% elif lc == 'it' %}it_IT{% elif lc == 'pt' %}pt_PT{% elif lc == 'nl' %}nl_NL{% elif lc == 'pl' %}pl_PL{% elif lc == 'uk' %}uk_UA{% else %}en_US{% endif %}">
+    {% if lc != 'en' %}<meta property="og:locale:alternate" content="en_US">{% endif %}
+    {% if lc != 'de' %}<meta property="og:locale:alternate" content="de_DE">{% endif %}
+    {% if lc != 'fr' %}<meta property="og:locale:alternate" content="fr_FR">{% endif %}
+    {% if lc != 'es' %}<meta property="og:locale:alternate" content="es_ES">{% endif %}
+    {% if lc != 'it' %}<meta property="og:locale:alternate" content="it_IT">{% endif %}
+    {% if lc != 'pt' %}<meta property="og:locale:alternate" content="pt_PT">{% endif %}
+    {% if lc != 'nl' %}<meta property="og:locale:alternate" content="nl_NL">{% endif %}
+    {% if lc != 'pl' %}<meta property="og:locale:alternate" content="pl_PL">{% endif %}
+    {% if lc != 'uk' %}<meta property="og:locale:alternate" content="uk_UA">{% endif %}
+    {% endwith %}
+    {% endwith %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}{% site_text 'base.twitter.title' default='MindWaves — Space of Inspiration' %}{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}{% site_text 'base.twitter.description' default='Find words that heal, visual therapy, and moments of inspiration to help you find inner peace and harmony.' %}{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-home-1200x630.jpg' %}{% endblock %}">
+    <meta name="twitter:url" content="{% canonical_url %}">
+    <meta name="twitter:domain" content="{{ request.get_host }}">
+    {% site_text_safe 'base.twitter.site' default='' as twsite %}
+    {% if twsite %}<meta name="twitter:site" content="{{ twsite }}">{% endif %}
+    <link rel="canonical" href="{% block canonical_url %}{% canonical_url %}{% endblock %}">
+    {% hreflang_alternates as alternates %}
+    {% for alt in alternates %}
+    <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.href }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ alternates.0.href }}">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+    
+    <!-- Use Google Fonts for better performance -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+    
+    <title>{% block title %}{% site_text 'base.meta.title' default='MindWaves — Space of Inspiration' %}{% endblock %}</title>
+    
+    <!-- Structured Data -->
+    <!-- Structured Data -->
+    {% block structured_data %}{% endblock %}
+    
+    <!-- CKEditor content styles are defined inline below -->
+    <style>
+        /* Safer reset: do not wipe default margins/paddings for all elements
+           (this was breaking CKEditor content spacing). */
+        html { box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: inherit; }
+        body { margin: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* CKEditor content-only CSS lacks heading styles, add standard typography */
+        .ck-content h1 { font-size: 2em; margin: 0.67em 0; font-weight: bold; }
+        .ck-content h2 { font-size: 1.5em; margin: 0.83em 0; font-weight: bold; }
+        .ck-content h3 { font-size: 1.17em; margin: 1em 0; font-weight: bold; }
+        .ck-content h4 { font-size: 1em; margin: 1.33em 0; font-weight: bold; }
+        .ck-content h5 { font-size: 0.83em; margin: 1.67em 0; font-weight: bold; }
+        .ck-content h6 { font-size: 0.67em; margin: 2.33em 0; font-weight: bold; }
+        .ck-content p { margin: 1em 0; }
+        .ck-content ul, .ck-content ol { margin: 1em 0; padding-left: 2em; }
+        .ck-content li { margin: 0.5em 0; }
+
+        main {
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* SEO H1 - invisible to users but visible to search engines */
+        .seo-h1 {
+            position: absolute;
+            left: -10000px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            font-size: 0;
+            line-height: 0;
+        }
+
+        .mw-donate-btn {
+            -webkit-tap-highlight-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            border: 0;
+            cursor: pointer;
+            color: #ffffff;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 40%, #ec4899 100%);
+            box-shadow: 0 12px 28px rgba(17, 24, 39, 0.22);
+            transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+            user-select: none;
+            text-shadow: 0 1px 0 rgba(0,0,0,0.12);
+        }
+        .mw-donate-btn:hover {
+            filter: brightness(1.05) saturate(1.02);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 34px rgba(17, 24, 39, 0.26);
+        }
+        .mw-donate-btn:active {
+            transform: translateY(0);
+            filter: brightness(0.995);
+        }
+        .mw-donate-btn:focus-visible {
+            outline: none;
+            box-shadow:
+                0 14px 34px rgba(17, 24, 39, 0.26),
+                0 0 0 4px rgba(99, 102, 241, 0.28);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mw-donate-btn { transition: none; }
+            .mw-donate-btn:hover { transform: none; }
+        }
+    </style>
+    <!-- Cookie Consent Banner Styles -->
+    <style>
+        .cookie-consent-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(17, 24, 39, 0.98);
+            color: #fff;
+            padding: 20px;
+            z-index: 9998;
+            font-size: 0.9rem;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+        }
+        .cookie-consent-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .cookie-consent-text {
+            flex: 1;
+            min-width: 280px;
+            line-height: 1.5;
+        }
+        .cookie-consent-text a {
+            color: #a5b4fc;
+            text-decoration: underline;
+        }
+        .cookie-consent-text a:hover {
+            color: #c7d2fe;
+        }
+        .cookie-consent-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .cookie-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s, filter 0.2s;
+        }
+        .cookie-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+        }
+        .cookie-btn-accept {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #fff;
+        }
+        .cookie-btn-decline {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .cookie-consent-given .cookie-consent-banner {
+            display: none !important;
+        }
+        @media (max-width: 640px) {
+            .cookie-consent-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .cookie-consent-buttons {
+                justify-content: stretch;
+            }
+            .cookie-btn {
+                flex: 1;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+    <style>
+        /* Guide Modal */
+        .guide-modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+            z-index: 9990; display: none; align-items: center;
+            justify-content: center; padding: 20px;
+        }
+        .guide-modal-overlay.active { display: flex; }
+        .guide-modal {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+            max-width: 480px; width: 100%; padding: 32px; color: #fff;
+            position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .guide-modal-close {
+            position: absolute; top: 16px; right: 16px;
+            width: 32px; height: 32px; border-radius: 50%;
+            border: none; background: rgba(255,255,255,0.1);
+            color: #fff; cursor: pointer; font-size: 18px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .guide-modal-close:hover { background: rgba(255,255,255,0.2); }
+        .guide-modal h3 { margin: 0 0 12px 0; font-size: 1.5rem; }
+        .guide-modal p { margin: 0 0 20px 0; opacity: 0.85; }
+        .guide-modal-btn {
+            display: inline-block; padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff; text-decoration: none; border-radius: 8px;
+            font-weight: 600;
+        }
+        .guide-modal-note { font-size: 0.75rem; opacity: 0.6; margin-top: 16px; }
+    </style>
+    {% if request.user.is_staff %}
+    <link rel="stylesheet" href="{% static 'main/inline-edit.css' %}">
+    {% endif %}
+</head>
+<body>
+    <!-- Blocking cookie consent check - runs immediately before banner renders -->
+    <script>
+    (function(){
+        try {
+            var raw = localStorage.getItem('mw_cookie_consent_v1');
+            if (raw) {
+                var c = JSON.parse(raw);
+                if (c && typeof c.analytics === 'boolean') {
+                    // Consent already given, add class to body immediately
+                    document.body.classList.add('cookie-consent-given');
+                }
+            }
+        } catch(e) {}
+    })();
+    </script>
+    <!-- Cookie Consent Banner - hidden by default, shown by JS if no consent -->
+    <div id="cookie-consent-banner" class="cookie-consent-banner" role="dialog" aria-modal="true" aria-label="Cookie consent" style="display:none;">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-text" data-i18n="cookie_text">
+                We use cookies to analyze traffic and improve your experience. By clicking "Accept", you agree to our use of analytics cookies.
+                <a href="/privacy/" data-i18n="privacy_link">Learn more</a>
+            </div>
+            <div class="cookie-consent-buttons">
+                <button class="cookie-btn cookie-btn-decline" onclick="if(window.MW_CONSENT)MW_CONSENT.decline()" data-i18n="cookie_decline">Decline</button>
+                <button class="cookie-btn cookie-btn-accept" onclick="if(window.MW_CONSENT)MW_CONSENT.accept()" data-i18n="cookie_accept">Accept</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Show banner if no consent decision yet
+    (function(){
+        try {
+            var raw = localStorage.getItem('mw_cookie_consent_v1');
+            var showBanner = true;
+            if (raw) {
+                var c = JSON.parse(raw);
+                if (c && typeof c.analytics === 'boolean') {
+                    showBanner = false; // Already decided
+                }
+            }
+            if (showBanner) {
+                var b = document.getElementById('cookie-consent-banner');
+                if (b) b.style.display = 'block';
+            }
+        } catch(e) {}
+    })();
+    </script>
+    <!-- Google Tag Manager (noscript) - only shown if consent given via JS -->
+    <noscript id="gtm-noscript" style="display:none;"><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WG7C36MQ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>
+    // Show GTM noscript only if consent was given (simple check, noscript users miss analytics)
+    (function(){
+        try {
+            var raw = localStorage.getItem('mw_cookie_consent_v1');
+            if (raw) {
+                var c = JSON.parse(raw);
+                if (c && c.analytics) {
+                    document.getElementById('gtm-noscript').style.display = 'block';
+                }
+            }
+        } catch(e) {}
+    })();
+    </script>
+    {% include 'includes/header.html' %}
+    
+    <!-- SEO H1 - invisible to users but visible to search engines -->
+    {% block seo_h1_container %}<h1 class="seo-h1">{% block seo_h1 %}{% site_text 'base.seo_h1' default='MindWaves — Space of Inspiration and Healing' %}{% endblock %}</h1>{% endblock %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+    {% if request.user.is_staff %}
+    <script>
+      window.MW_INLINE = {
+        lang: (document.documentElement.getAttribute('lang') || 'en').slice(0,2),
+        api: function(){ return '/' + this.lang + '/api/inline-edit/'; },
+        csrftoken: (function(){
+          var m = document.cookie.match(/csrftoken=([^;]+)/); return m ? m[1] : '';
+        })()
+      };
+    </script>
+    <!-- CKEditor 5 classic build (frontend, staff-only) -->
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+    <script src="{% static 'main/inline-edit.js' %}"></script>
+    <div id="mw-inline-toggle" aria-hidden="true"></div>
+    <!-- Modal for rich text editing -->
+    <div id="mw-rich-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9999; align-items:center; justify-content:center;">
+      <div style="background:#fff; color:#111; width:min(900px, 95vw); height:min(80vh, 90dvh); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.4); display:flex; flex-direction:column;">
+        <div style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee;">
+          <strong>Edit content</strong>
+          <button id="mw-rich-close" class="mw-btn" style="background:#aaa; padding:6px 10px;">Close</button>
+        </div>
+        <div style="flex:1; padding:10px 12px; display:flex; flex-direction:column; gap:10px;">
+          <textarea id="mw-rich-textarea"></textarea>
+        </div>
+        <div style="padding:10px 12px; border-top:1px solid #eee; display:flex; gap:10px; justify-content:flex-end;">
+          <button id="mw-rich-cancel" class="mw-btn" style="background:#888;">Cancel</button>
+          <button id="mw-rich-save" class="mw-btn on">Save</button>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    <script>
+    (function(){
+        try {
+            var lang = (document.documentElement.getAttribute('lang') || 'en').slice(0,2);
+            var apiUrl = '/' + lang + '/api/engagement/';
+            var fallbackUrl = '/' + lang + '/api/track-time/';
+            var visible = !document.hidden;
+            var lastTs = Date.now();
+            var accMs = 0;
+            var lastSentSec = 0;
+
+            function tick(){
+                var now = Date.now();
+                if (visible) accMs += (now - lastTs);
+                lastTs = now;
+            }
+
+            function send(){
+                tick();
+                var secs = Math.max(1, Math.min(1800, Math.round(accMs/1000)));
+                if (secs <= lastSentSec) return;
+                lastSentSec = secs;
+                if (navigator.sendBeacon) {
+                    var blob = new Blob([JSON.stringify({duration: secs, path: location.pathname})], {type:'application/json'});
+                    var ok = navigator.sendBeacon(apiUrl, blob);
+                    if (!ok) {
+                        try { navigator.sendBeacon(fallbackUrl, blob); } catch(_) {}
+                    }
+                }
+            }
+
+            setInterval(function(){
+                if (!visible) return;
+                send();
+            }, 15000);
+
+            document.addEventListener('visibilitychange', function(){
+                tick();
+                visible = !document.hidden;
+            }, {passive:true});
+            window.addEventListener('pagehide', function(){
+                send();
+            });
+            // Fallback: try on beforeunload if pagehide not fired
+            window.addEventListener('beforeunload', function(){
+                send();
+            });
+        } catch(e) { /* silent */ }
+    })();
+    </script>
+
+    <!-- Guide Modal -->
+    {% if show_guide_modal %}
+    <div class="guide-modal-overlay" id="guideModal">
+        <div class="guide-modal">
+            <button class="guide-modal-close" onclick="closeGuideModal()">&times;</button>
+            <h3>{% site_text 'modal.guide.title' default='7 Days to Calm' %}</h3>
+            <p>{% site_text 'modal.guide.text' default='Get our free practical guide with evidence-based techniques for finding calm. Delivered as a printable PDF.' %}</p>
+            <a href="{% url 'main:guide_7days' %}" class="guide-modal-btn">
+                {% site_text 'modal.guide.cta' default='Get the Free Guide' %}
+            </a>
+            <p class="guide-modal-note">{% site_text 'modal.guide.note' default='No spam. Unsubscribe anytime.' %}</p>
+        </div>
+    </div>
+    <script>
+    (function(){
+        var v = '{{ guide_asset.updated_at|date:"U" }}';
+        var key = 'mw_guide_shown_v1_' + v;
+        if (localStorage.getItem(key)) return;
+        setTimeout(function(){
+            var modal = document.getElementById('guideModal');
+            if (modal) modal.classList.add('active');
+            localStorage.setItem(key, '1');
+        }, (parseInt('{{ guide_asset.modal_delay_seconds|default:"0" }}', 10) || 0) * 1000);
+        window.closeGuideModal = function(){
+            document.getElementById('guideModal').classList.remove('active');
+        };
+    })();
+    </script>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load site_text %}
+
+{% block title %}{% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %} - Gallery Image | MindWaves{% endblock %}
+
+{% block meta_description %}Gallery image: {% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %}. Find inspiration and visual therapy on MindWaves.{% endblock %}
+
+{% block meta_keywords %}gallery images, visual therapy, inspiration, mindfulness, {% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title as g_title %}{{ g_title|lower }}{% endblock %}
+
+{% block og_title %}{% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %} - Gallery Image{% endblock %}
+
+{% block og_description %}Gallery image: {% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %}. Find inspiration and visual therapy.{% endblock %}
+
+{% block og_image %}https://{{ request.get_host }}{{ gallery_image.image.url }}{% endblock %}
+
+{% block twitter_title %}{% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %} - Gallery Image{% endblock %}
+
+{% block twitter_description %}Gallery image: {% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %}. Find inspiration and visual therapy.{% endblock %}
+
+{% block twitter_image %}https://{{ request.get_host }}{{ gallery_image.image.url }}{% endblock %}
+
+{% block seo_h1_container %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+      "url": "https://{{ request.get_host }}{{ request.path }}",
+      "name": "{% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title|escapejs %}",
+      "description": "Gallery image for inspiration and visual therapy",
+      "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+      "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+      "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://{{ request.get_host }}{{ request.path }}#imageobject",
+      "name": "{% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title|escapejs %}",
+      "description": "Gallery image for inspiration and visual therapy",
+      "image": "https://{{ request.get_host }}{{ gallery_image.image.url }}",
+      "url": "https://{{ request.get_host }}{{ request.path }}",
+      "datePublished": "{{ gallery_image.created_at|date:'c' }}",
+      "mainEntityOfPage": {"@id": "https://{{ request.get_host }}{{ request.path }}#webpage"},
+      "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+      "publisher": {"@id": "https://{{ request.get_host }}/#organization"},
+      "inLanguage": "{{ request.LANGUAGE_CODE|default:'en' }}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .gallery-detail-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .gallery-image {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 10px;
+        margin: 20px 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .gallery-title {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .breadcrumb a {
+        color: #667eea;
+        text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .image-info {
+        margin: 20px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .download-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        margin-top: 20px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        .gallery-detail-container {
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .gallery-title {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gallery-detail-container">
+    <div class="breadcrumb">
+        <a href="{% url 'main:home' %}">{% site_text 'breadcrumbs.home' default='Home' %}</a> &gt;
+        <a href="{% url 'main:home' %}">{% site_text 'breadcrumbs.gallery' default='Gallery' %}</a> &gt;
+        {% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %}
+    </div>
+
+    <h1 class="gallery-title">{% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %}</h1>
+
+    <img src="{{ gallery_image.image.url }}" alt="{% site_text 'gallery.'|add:gallery_image.pk|stringformat:'s'|add:'.title' default=gallery_image.title %}" class="gallery-image" loading="eager" decoding="async" fetchpriority="high" width="{{ gallery_image.image.width }}" height="{{ gallery_image.image.height }}">
+
+    <div class="image-info">
+        <p><strong>{% site_text 'gallery.labels.added' default='Added:' %}</strong> {{ gallery_image.created_at|date:"F j, Y" }}</p>
+    </div>
+
+    <a href="{{ gallery_image.image.url }}" download class="download-btn">{% site_text 'gallery.download' default='Download Image' %}</a>
+</div>
+{% endblock %}

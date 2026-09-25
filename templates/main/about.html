@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load site_text %}
+
+{% block title %}{% site_text 'about.meta.title' default='About — MindWaves | Gentle Space for Healing & Clarity' %}{% endblock %}
+{% block seo_h1 %}{% site_text 'about.meta.h1' default='About MindWaves — A Gentle Space for Support' %}{% endblock %}
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}{% site_text 'about.meta.description' default='MindWaves is a calm space for support and healing. Simple guidance, tools, and inspiration to help you feel steady and seen.' %}{% endblock %}
+{% block meta_keywords %}{% site_text 'about.meta.keywords' default='about MindWaves, mental wellness, healing, mindfulness, gentle support, inspiration, clarity' %}{% endblock %}
+
+{% block og_title %}{% site_text 'about.og.title' default='About — MindWaves | Healing & Clarity' %}{% endblock %}
+{% block og_description %}{% site_text 'about.og.description' default='A gentle space for mental wellness with guidance, inspiration, and useful tools.' %}{% endblock %}
+
+{% block og_image %}https://{{ request.get_host }}{% static 'images/og-about-1200x630.jpg' %}{% endblock %}
+
+{% block twitter_title %}{% site_text 'about.twitter.title' default='About MindWaves — Gentle Support' %}{% endblock %}
+{% block twitter_description %}{% site_text 'about.twitter.description' default='Calm guidance, tools, and inspiration for healing and clarity.' %}{% endblock %}
+
+{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-about-1200x630.jpg' %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+  "name": "{% site_text 'about.meta.title' default='About — MindWaves | Gentle Space for Healing & Clarity' %}",
+  "description": "{% site_text 'about.meta.description' default='MindWaves is a calm space for support and healing. Simple guidance, tools, and inspiration to help you feel steady and seen.' %}",
+  "url": "https://{{ request.get_host }}{{ request.path }}",
+  "image": "https://{{ request.get_host }}{% static 'images/og-about-1200x630.jpg' %}",
+  "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+  "publisher": {"@id": "https://{{ request.get_host }}/#organization"}
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-section {
+        padding: 120px 0 60px;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 30%, #f093fb 70%, #f5f7fa 100%);
+        color: white;
+    }
+    .about-content {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: 0.2px;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.1s forwards;
+    }
+    .hero-subtitle {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        margin: 0 auto 18px auto;
+        max-width: 820px;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.2s forwards;
+    }
+    .primary-cta {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.3s forwards;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 2;
+    }
+    .about-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 40px;
+        opacity: 0;
+        animation: fadeInUp 1s ease 0.2s forwards;
+    }
+    .about-text {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        opacity: 0;
+        animation: fadeInUp 1s ease 0.4s forwards;
+    }
+    .about-text:last-child {
+        margin-bottom: 0;
+    }
+    .about-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 60px 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        opacity: 0;
+        animation: fadeInUp 1s ease 0.6s forwards;
+    }
+    .about-card.about-intro {
+        background: rgba(255,255,255,0.10);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 18px 30px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.2);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1.18rem;
+    }
+    @media (max-width: 900px) {
+        .about-card.about-intro {
+            padding: 12px 10px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            font-size: 1.08rem;
+        }
+    }
+    @media (max-width: 600px) {
+        .about-card.about-intro {
+            padding: 8px 4px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 0.98rem;
+        }
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @media (max-width: 768px) {
+        .about-title {
+            font-size: 2.5rem;
+        }
+        .about-text {
+            font-size: 1.1rem;
+        }
+        .about-card {
+            padding: 40px 30px;
+            margin: 0 20px;
+        }
+    }
+    .donation-block {
+        background: rgba(255,255,255,0.70);
+        border-radius: 16px;
+        padding: 30px 20px 20px 20px;
+        margin: 40px auto 0 auto;
+        max-width: 550px;
+        text-align: center;
+        color: #2b2b2b;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        border: 1px solid rgba(255,255,255,0.35);
+    }
+    .donation-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 18px;
+        color: #111827;
+    }
+    .donation-note {
+        font-size: 0.98rem;
+        color: rgba(17,24,39,0.85);
+        margin-bottom: 14px;
+        opacity: 0.95;
+    }
+    .kofi-btn {
+        display: inline-block;
+        margin: 4px 0 8px 0;
+    }
+    .crypto-wallet {
+        background: rgba(0,0,0,0.10);
+        border-radius: 8px;
+        padding: 12px;
+        margin: 14px 0 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .crypto-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .crypto-icon {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+    }
+    .crypto-label {
+        font-weight: 600;
+        color: #fff;
+        font-size: 1.05rem;
+    }
+    .crypto-address-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+    .crypto-address {
+        font-family: monospace;
+        font-size: 0.95rem;
+        color: #eaf6ff;
+        word-break: break-all;
+        flex: 1;
+        text-align: left;
+        line-height: 1.3;
+    }
+    .copy-btn {
+        background: #3a7bd5;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 14px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.2s;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .copy-btn:hover {
+        background: #00d2ff;
+        color: #3a7bd5;
+    }
+    @media (max-width: 600px) {
+        .donation-block { 
+            padding: 18px 8px 10px 8px; 
+            max-width: 95%;
+        }
+        .crypto-wallet { 
+            padding: 10px;
+        }
+        .crypto-address-row { 
+            flex-direction: column; 
+            align-items: stretch; 
+            gap: 8px; 
+        }
+        .crypto-address {
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .copy-btn { 
+            width: 100%; 
+            padding: 8px;
+        }
+    }
+    @media (min-width: 601px) and (max-width: 1200px) {
+        .donation-block {
+            max-width: 600px;
+        }
+        .crypto-address {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <div class="about-content">
+            <!-- Hero with CTA -->
+            <h2 class="hero-title">{% site_text 'about.hero.title' default='About MindWaves' %}</h2>
+            <p class="hero-subtitle">{% site_text 'about.hero.subtitle' default='I started this project as a quiet corner for the mind — a place to pause and breathe. No pressure, no noise — just small pieces of support that help you stay steady.' %}</p>
+            <a href="#donate" class="mw-donate-btn primary-cta" onclick="if(window.gtag){gtag('event','donate_click',{event_category:'engagement', event_label:'about_hero', method:'cta_scroll'});}">{% site_text 'about.hero.cta' default='Keep this space alive' %}</a>
+
+            <div class="about-card about-intro">
+                <div class="about-text">
+                    <p style="margin-bottom: 18px; line-height: 1.8; text-align: justify;">{% site_text 'about.intro.p1' default="You know that feeling when your mind won't quiet down? When stress builds up and you need something that actually works? I live with this every day. In a country at war, with a small child, I'm constantly looking for ways to find moments of calm in the chaos." %}</p>
+                    <p style="margin-bottom: 18px; line-height: 1.8; text-align: justify;">{% site_text 'about.intro.p2' default="Every piece of content here — I try on myself first. If a short video helps me feel the beauty of our world again, if calming music actually quiets my racing thoughts, if something genuinely reduces my stress level — then I share it here. Simple as that. No fluff, just what works when you really need it." %}</p>
+                    <p style="margin-bottom: 18px; line-height: 1.8; text-align: justify;">{% site_text 'about.intro.p3' default="This isn't a corporate wellness platform or academic research project. It's one person sharing what helps them survive difficult days, hoping it might help you too. Sometimes it's nature videos that remind us beauty still exists. Sometimes it's music that slows down an anxious mind. Always, it's something real." %}</p>
+
+                    <div style="background-color: rgba(255,255,255,0.15); padding: 15px; border-left: 4px solid #2c3e50; margin: 18px 0; border-radius: 5px; backdrop-filter: blur(10px);">
+                        <p style="margin-bottom: 0; line-height: 1.8; color: #2c3e50; font-weight: 600;"><strong style="color: #2c3e50;">{% site_text 'about.intro.callout.strong' default='I spend my evenings and weekends building this' %}</strong> — {% site_text 'about.intro.callout.text' default="curating content, improving the site, making sure everything works smoothly. It's a labor of love. If you have the desire and opportunity, you can always support the project." %}</p>
+                    </div>
+
+                    <p style="margin-bottom: 18px; line-height: 1.8; text-align: justify;">{% site_text 'about.intro.p4' default='If this little corner of the internet has given you even one moment of peace, that means everything. Thank you for being here.' %}</p>
+                    <p style="margin-bottom: 10px; line-height: 1.8; text-align: justify; font-size: 0.95rem; opacity: 0.9;">{% site_text 'about.intro.note' default='Currently running on free hosting, so you might occasionally experience slower loading times or brief outages. Your support helps move toward more reliable infrastructure.' %}</p>
+                </div>
+
+                <!-- Donate Section -->
+                <div class="donation-block" id="donate">
+                    <div class="donation-title">{% site_text 'donation.support_title' default='Keep this space alive' %}</div>
+                    <div class="donation-note">{% site_text 'donation.note' default='MindWaves is a small independent project. Your support keeps it online.' %}</div>
+
+                    <div class="kofi-btn">
+                        <a class="mw-donate-btn" href='https://ko-fi.com/D1D61FYB5A' target='_blank' rel="noopener" onclick="if(window.gtag){gtag('event','donate_click',{event_category:'engagement', event_label:'kofi_button', method:'kofi'});}">{% site_text 'donation.kofi_cta' default='Keep this space alive' %}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

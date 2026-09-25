@@ -1,0 +1,18 @@
+{% extends "admin/change_form.html" %}
+
+{% block object-tools-items %}
+  {% if mw_langs and mw_object_id %}
+    <li>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-right:10px;">
+        {% for code in mw_langs %}
+          {% if code == mw_current_lang %}
+            <strong style="padding:3px 8px;border:1px solid #bbb;border-radius:6px;background:#f3f3f3;">{{ code|upper }}</strong>
+          {% else %}
+            <a href="?lang={{ code }}" style="padding:3px 8px;border:1px solid #bbb;border-radius:6px;text-decoration:none;">{{ code|upper }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

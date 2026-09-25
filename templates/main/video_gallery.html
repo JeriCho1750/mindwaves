@@ -1,0 +1,1154 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load site_text %}
+
+{% block title %}{% site_text 'video_gallery.meta.title' default='Video Gallery | MindWaves' %}{% endblock %}
+{% block seo_h1 %}{% site_text 'video_gallery.meta.h1' default='Video Gallery — Calming Visuals for Inner Peace' %}{% endblock %}
+{% block seo_h1_container %}{% endblock %}
+
+{% block meta_description %}{% site_text 'video_gallery.meta.description' default='Curated calming visuals and motion designed to relax your eyes and ease your mind.' %}{% endblock %}
+{% block meta_keywords %}calming videos, nature therapy, visual therapy, relaxation, mindful content, inner peace, mental wellness{% endblock %}
+
+{% block og_title %}{% site_text 'video_gallery.og.title' default='Video Gallery' %}{% endblock %}
+{% block og_description %}{% site_text 'video_gallery.og.description' default='Relaxing video selection' %}{% endblock %}
+
+{% block og_image %}https://{{ request.get_host }}{% static 'images/og-video-gallery-1200x630.jpg' %}{% endblock %}
+
+{% block twitter_title %}{% site_text 'video_gallery.twitter.title' default='Video Gallery' %}{% endblock %}
+{% block twitter_description %}{% site_text 'video_gallery.twitter.description' default='Curated visuals for a quick reset' %}{% endblock %}
+
+{% block twitter_image %}https://{{ request.get_host }}{% static 'images/og-video-gallery-1200x630.jpg' %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://{{ request.get_host }}{{ request.path }}#webpage",
+  "name": "{% site_text 'video_gallery.meta.title' default='Video Gallery | MindWaves' %}",
+  "description": "{% site_text 'video_gallery.meta.description' default='Curated calming visuals and motion designed to relax your eyes and ease your mind.' %}",
+  "url": "https://{{ request.get_host }}{{ request.path }}",
+  "image": "https://{{ request.get_host }}{% static 'images/og-video-gallery-1200x630.jpg' %}",
+  "isPartOf": {"@id": "https://{{ request.get_host }}/#website"},
+  "publisher": {"@id": "https://{{ request.get_host }}/#organization"}
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Page background follows section gradient (no body override) */
+
+    .video-fixed-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(180deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);
+        pointer-events: none;
+    }
+
+    .video-gallery {
+        padding: 120px 0 60px;
+        min-height: 100svh;
+        position: relative; /* create stacking context above fixed bg */
+        z-index: 1;
+        contain: paint; /* isolate paints from rest of page to avoid gradient flashes */
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+        contain: layout paint; /* isolate grid from rest of page during scroll */
+        will-change: contents;
+    }
+
+    .video-card {
+        background: #ffffff; /* match YouTube Favorites */
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+        transition: transform .2s ease, box-shadow .2s ease;
+        cursor: pointer;
+        color: inherit;
+        text-decoration: none;
+        will-change: transform;
+        backface-visibility: hidden;
+        transform: translateZ(0);
+        contain: layout paint; /* isolate layout & paint */
+        content-visibility: auto; /* avoid rendering offscreen content */
+        contain-intrinsic-size: 320px 240px; /* reserve size for 4:3 */
+    }
+
+    @media (hover: hover) {
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+        }
+    }
+
+    .video-thumbnail-container {
+        /* Screenshot-like proportion (~4:3) */
+        width: 100%;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        position: relative;
+        background: #0b0e12;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        will-change: transform; /* stabilize during scroll */
+        backface-visibility: hidden;
+        transform: translateZ(0);
+    }
+
+    /* Play overlay */
+    .play-overlay {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(0,0,0,0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 28px;
+        line-height: 1;
+        opacity: 0;
+        transition: opacity .18s ease;
+        pointer-events: none;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+    .video-card:hover .play-overlay,
+    .js-video-card:focus-visible .play-overlay {
+        opacity: 1;
+    }
+
+    /* Disable overlay on touch devices */
+    @media (pointer: coarse) {
+        .play-overlay { display: none !important; }
+    }
+
+    .video-thumbnail {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        will-change: transform;          /* promote to its own layer */
+        transform: translateZ(0);        /* GPU acceleration hint */
+        backface-visibility: hidden;     /* reduce paint during fast scroll */
+    }
+
+    /* Card titles removed by request: keep cards visually clean */
+
+    /* Full hiding of the PIP button */
+    video::-webkit-media-controls-picture-in-picture-button {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        pointer-events: none !important;
+    }
+
+    video::-moz-media-controls-picture-in-picture-button {
+        display: none !important;
+    }
+
+    video::--webkit-media-controls-picture-in-picture-button {
+        display: none !important;
+    }
+
+    /* Hiding all PIP elements */
+    *[data-testid*="pip"],
+    *[class*="pip"],
+    *[class*="picture-in-picture"],
+    *[aria-label*="Picture in picture"],
+    *[title*="Picture in picture"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* Modal styles */
+    .video-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        touch-action: none;
+    }
+
+    .video-modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        position: relative;
+        max-width: 90vw;
+        max-height: 90dvh;
+        width: auto;
+        height: auto;
+        touch-action: none;
+    }
+
+    .modal-video {
+        max-width: 100%;
+        max-height: 90dvh;
+        border-radius: 10px;
+        position: relative;
+        touch-action: none;
+    }
+
+    .modal-loading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+        align-items: center;
+        gap: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        letter-spacing: 0.03em;
+        z-index: 2002;
+    }
+
+    .modal-loading.show { display: inline-flex; }
+
+    .modal-loading .spinner {
+        width: 18px;
+        height: 18px;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: modalSpin 0.8s linear infinite;
+    }
+
+    @keyframes modalSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .modal-controls {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 15px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 10px 20px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        z-index: 2001;
+        opacity: 1;
+        visibility: visible;
+        transition: all 0.3s ease;
+    }
+
+    .modal-controls.hide {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .control-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .control-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .control-btn.active {
+        background: rgba(255, 255, 255, 0.3);
+        color: #4facfe;
+    }
+
+    .modal-close {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        z-index: 2001;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-close.hide {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .modal-close:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        padding: 20px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-nav.hide {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .modal-nav:hover {
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    .modal-nav.prev {
+        left: -80px;
+    }
+
+    .modal-nav.next {
+        right: -80px;
+    }
+
+    .gallery-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 60px;
+        color: #f2f4f8;
+    }
+
+    .gallery-description {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(8px);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-top: -30px;
+        margin-bottom: 16px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .gallery-description p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.92);
+        margin: 0;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Mobile swipe indicator */
+    .swipe-indicator {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        text-align: center;
+        display: none;
+        z-index: 2001;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 8px 16px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        opacity: 1;
+        visibility: visible;
+        transition: all 0.3s ease;
+    }
+
+    .swipe-indicator.hide {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    /* Mobile touch zones */
+    .touch-zone {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 80px;
+        z-index: 1999;
+        background: transparent;
+        display: none;
+    }
+
+    .touch-zone.left {
+        left: 0;
+    }
+
+    .touch-zone.right {
+        right: 0;
+    }
+
+    .touch-zone.center {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 200px;
+        height: 200px;
+        top: 50%;
+        border-radius: 50%;
+    }
+
+    .touch-zone {
+        pointer-events: auto;
+        touch-action: none;
+    }
+
+    @media (max-width: 1024px) {
+        .gallery-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .gallery-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .modal-nav {
+            display: none;
+        }
+
+        .modal-controls {
+            top: 15px;
+            gap: 10px;
+            padding: 8px 15px;
+        }
+
+        .control-btn {
+            font-size: 1rem;
+            min-width: 35px;
+            min-height: 35px;
+            padding: 6px 8px;
+        }
+
+        .modal-close {
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            padding: 8px;
+        }
+
+        .swipe-indicator {
+            display: block;
+        }
+
+        .touch-zone {
+            display: block;
+        }
+
+        .gallery-description {
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-description p {
+            font-size: 1.1rem;
+        }
+
+        .video-gallery {
+            padding: 100px 0 40px;
+        }
+
+        /* Improved touch area for mobile */
+        .modal-content {
+            width: 100vw;
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-video {
+            max-width: 95vw;
+            max-height: 85dvh;
+        }
+    }
+
+    @media (max-width: 640px) {
+        /* Slightly tighter vertical rhythm on phones */
+        .video-gallery { padding: 90px 0 36px; }
+
+        .gallery-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+            contain: content;
+        }
+
+        /* Lighter shadows and fewer transitions on mobile to reduce jank */
+        .video-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,.10);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+    
+        /* Two cards per viewport height on mobile */
+        .video-thumbnail-container {
+            aspect-ratio: auto;           /* let explicit height drive layout on phones */
+            height: calc((100svh - 138px - 12px) / 2); /* top/bottom paddings + one grid gap */
+        }
+
+        .modal-controls {
+            top: 10px;
+            gap: 8px;
+            padding: 6px 12px;
+        }
+
+        .control-btn {
+            font-size: 0.9rem;
+            min-width: 30px;
+            min-height: 30px;
+            padding: 5px 6px;
+        }
+
+        .modal-close {
+            top: 10px;
+            right: 10px;
+            font-size: 1.3rem;
+            padding: 6px;
+        }
+    }
+
+    /* Category menu — styles for filter button/menu are provided by includes/category_filter.html */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="video-fixed-bg" aria-hidden="true"></div>
+<section class="video-gallery">
+    <div class="container">
+        <div class="gallery-description">
+            {% site_text 'video_gallery.page.description' default='Research suggests that brief moments of calm can reduce stress and help you feel better. Explore peaceful videos designed to soften the day.' as vg_p1 %}
+            {% site_text 'video_gallery.page.description_2' default='MindWaves Video Gallery is a small collection of relaxing nature videos and gentle visual therapy clips. They are meant for those moments when your mind feels busy, your eyes are tired from screens, or you just want a quiet reset without words. You can watch one short video, or let the gallery guide you through a longer calm session.' as vg_p2 %}
+            {% site_text 'video_gallery.page.description_3' default='If you are looking for calming visuals for stress relief, focus, or digital overwhelm, start with whatever feels easiest: a slow ocean horizon, soft forest light, rain ambience, or a minimal abstract loop. The goal is not to “fix” anything instantly, but to give your nervous system a safe signal: you can pause, breathe, and come back to the present moment.' as vg_p3 %}
+            <p>{{ vg_p1 }}</p>
+            <p>{{ vg_p2 }}</p>
+            <p>{{ vg_p3 }}</p>
+        </div>
+
+        <div class="gallery-grid">
+            {% for video in videos %}
+            {% site_text 'video.'|add:video.pk|add:'.title' default=video.title as v_title %}
+            <div class="video-card js-video-card" role="button" tabindex="0" aria-label="{{ v_title }}" data-index="{{ forloop.counter0 }}" data-url="{{ video.video_file.url|escape }}" data-title="{{ v_title }}" data-description="{{ video.description|escape }}">
+                <div class="video-thumbnail-container">
+                    {% if video.thumbnail %}
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{ video.thumbnail.url }}" alt="{{ v_title }}" class="video-thumbnail js-lazy-thumb" loading="lazy" decoding="async" fetchpriority="low">
+                    {% else %}
+                    <video class="video-thumbnail js-video-thumb" muted preload="none" playsinline disablePictureInPicture data-src="{{ video.video_file.url|escape }}">
+                    </video>
+                    {% endif %}
+                    <div class="play-overlay" aria-hidden="true">▶</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj and page_obj.paginator.num_pages > 1 %}
+        <div style="display:flex;gap:10px;justify-content:center;align-items:center;margin:20px 0 0;flex-wrap:wrap;">
+            {% if page_obj.has_previous %}
+            <a class="share-btn" href="?{% if active_category %}category={{ active_category|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}&page_size={{ page_size }}" aria-label="Previous page">Prev</a>
+            {% endif %}
+            <span style="opacity:0.9;">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+            <a class="share-btn" href="?{% if active_category %}category={{ active_category|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}&page_size={{ page_size }}" aria-label="Next page">Next</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% include 'includes/category_filter.html' %}
+
+<!-- Video Modal -->
+<div class="video-modal" id="videoModal">
+    <div class="modal-content">
+        <div class="modal-controls" id="modalControls">
+            <button class="control-btn" id="repeatBtn" onclick="toggleRepeat()" title="{% site_text 'common.player.repeat' default='Repeat' %}">
+                🔁
+            </button>
+            <button class="control-btn" id="shuffleBtn" onclick="toggleShuffle()" title="{% site_text 'common.player.shuffle' default='Shuffle' %}">
+                🔀
+            </button>
+        </div>
+        <button class="modal-close" id="modalClose" onclick="closeModal()">&times;</button>
+        <button class="modal-nav prev" id="modalPrev" onclick="prevVideo()">&#8249;</button>
+        <button class="modal-nav next" id="modalNext" onclick="nextVideo()">&#8250;</button>
+        <video class="modal-video" id="modalVideo" controls autoplay disablePictureInPicture>
+            <source src="" type="video/mp4">
+        </video>
+        <div class="modal-loading" id="modalLoading">
+            <div class="spinner" aria-hidden="true"></div>
+            <span>{% site_text 'common.player.loading' default='Loading video…' %}</span>
+        </div>
+        <div class="swipe-indicator" id="swipeIndicator">{% site_text 'common.player.swipe_hint' default='Tap center to show controls • Tap left/right edge to change video' %}</div>
+
+        <!-- Touch zones for mobile -->
+        <div class="touch-zone left" onclick="prevVideo()"></div>
+        <div class="touch-zone right" onclick="nextVideo()"></div>
+        <div class="touch-zone center" onclick="toggleControls()"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function(){
+        // Staged thumbnail loading (prevents dozens of parallel image requests)
+        try {
+            const imgs = Array.from(document.querySelectorAll('img.js-lazy-thumb[data-src]'));
+            const vids = Array.from(document.querySelectorAll('video.js-video-thumb[data-src]'));
+
+            function loadImg(img){
+                const src = img.getAttribute('data-src');
+                if (!src) return;
+                img.src = src;
+                img.removeAttribute('data-src');
+            }
+
+            function initVideoThumb(v){
+                // Keep video thumbs network-free; we only remove marker when in view
+                if (v.hasAttribute('data-src')) v.removeAttribute('data-src');
+            }
+
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries, obs) => {
+                    for (const entry of entries) {
+                        if (!entry.isIntersecting) continue;
+                        const el = entry.target;
+                        if (el.tagName === 'IMG') loadImg(el);
+                        else initVideoThumb(el);
+                        obs.unobserve(el);
+                    }
+                }, { rootMargin: '250px 0px', threshold: 0.01 });
+                imgs.forEach(el => io.observe(el));
+                vids.forEach(el => io.observe(el));
+            } else {
+                imgs.forEach(loadImg);
+                vids.forEach(initVideoThumb);
+            }
+        } catch(e) {}
+    })();
+
+    let videos = [];
+    // One-time guards to prevent duplicate bindings across partial reloads/caching
+    if (!window.__mwVGInitialized) { window.__mwVGInitialized = true; window.__mwVG_VERSION = 'v-mobile-gestures-2'; }
+
+    let currentVideoIndex = 0;
+    let isRepeatMode = false;
+    let isShuffleMode = false;
+    let shuffledIndices = [];
+    let shuffledPosition = 0;
+    let controlsVisible = false;
+    let controlsTimeout;
+
+    // ===== Mobile gesture controller (clean implementation) =====
+    class MobileVideoController {
+        constructor(modalEl, videoEl, { onNext, onPrev, onClose, onTap, threshold = 45 } = {}) {
+            this.modalEl = modalEl;
+            this.videoEl = videoEl;
+            this.onNext = onNext;
+            this.onPrev = onPrev;
+            this.onClose = onClose;
+            this.onTap = onTap;
+            this.threshold = threshold;
+            this.tapMaxMove = 12;
+            this.tapMaxTime = 250;
+            this.active = false;
+            this.startX = 0; this.startY = 0; this.deltaX = 0; this.deltaY = 0; this.startTime = 0;
+
+            this._onPointerDown = (e)=>{ if (e.pointerType !== 'touch') return; this._onStart(e); try{ this.videoEl.setPointerCapture && this.videoEl.setPointerCapture(e.pointerId);}catch(_){} };
+            this._onPointerMove = (e)=>{ if (e.pointerType !== 'touch') return; this._onMove(e); };
+            this._onPointerUp =   (e)=>{ if (e.pointerType !== 'touch') return; this._onEnd(e); };
+            this._onTouchStartBound = (e)=> this._onStart(e);
+            this._onTouchMoveBound = (e)=> this._onMove(e);
+            this._onTouchEndBound = (e)=> this._onEnd(e);
+
+            this.videoEl.addEventListener('pointerdown', this._onPointerDown, { passive: true });
+            this.videoEl.addEventListener('pointermove', this._onPointerMove, { passive: false });
+            this.videoEl.addEventListener('pointerup',   this._onPointerUp,   { passive: false });
+            this.modalEl.addEventListener('pointerdown', this._onPointerDown, { passive: true });
+            this.modalEl.addEventListener('pointermove', this._onPointerMove, { passive: false });
+            this.modalEl.addEventListener('pointerup',   this._onPointerUp,   { passive: false });
+
+            // Fallback to Touch Events if Pointer Events are not supported
+            if (!('onpointerdown' in window)) {
+                this.videoEl.addEventListener('touchstart', this._onTouchStartBound, { passive: true });
+                this.videoEl.addEventListener('touchmove', this._onTouchMoveBound, { passive: false });
+                this.videoEl.addEventListener('touchend', this._onTouchEndBound, { passive: false });
+                this.modalEl.addEventListener('touchstart', this._onTouchStartBound, { passive: true });
+                this.modalEl.addEventListener('touchmove', this._onTouchMoveBound, { passive: false });
+                this.modalEl.addEventListener('touchend', this._onTouchEndBound, { passive: false });
+            }
+        }
+
+        destroy() {
+            this.videoEl.removeEventListener('pointerdown', this._onPointerDown);
+            this.videoEl.removeEventListener('pointermove', this._onPointerMove);
+            this.videoEl.removeEventListener('pointerup',   this._onPointerUp);
+            this.modalEl.removeEventListener('pointerdown', this._onPointerDown);
+            this.modalEl.removeEventListener('pointermove', this._onPointerMove);
+            this.modalEl.removeEventListener('pointerup',   this._onPointerUp);
+            this.videoEl.removeEventListener('touchstart', this._onTouchStartBound);
+            this.videoEl.removeEventListener('touchmove', this._onTouchMoveBound);
+            this.videoEl.removeEventListener('touchend', this._onTouchEndBound);
+            this.modalEl.removeEventListener('touchstart', this._onTouchStartBound);
+            this.modalEl.removeEventListener('touchmove', this._onTouchMoveBound);
+            this.modalEl.removeEventListener('touchend', this._onTouchEndBound);
+        }
+
+        _onStart(e) {
+            const t = e.touches ? e.touches[0] : e; // pointer or touch
+            this.startX = t.clientX;
+            this.startY = t.clientY;
+            this.deltaX = 0;
+            this.deltaY = 0;
+            this.startTime = Date.now();
+            this.active = true;
+        }
+
+        _onMove(e) {
+            if (!this.active) return;
+            const t = e.touches ? e.touches[0] : e;
+            this.deltaX = t.clientX - this.startX;
+            this.deltaY = t.clientY - this.startY;
+            // Prevent page scroll on vertical drag intent
+            if (Math.abs(this.deltaY) > 10 && e.cancelable) { e.preventDefault(); }
+        }
+
+        _onEnd() {
+            if (!this.active) return;
+            this.active = false;
+            const time = Date.now() - this.startTime;
+            const ax = Math.abs(this.deltaX);
+            const ay = Math.abs(this.deltaY);
+
+            // Tap detection
+            if (time <= this.tapMaxTime && ax < this.tapMaxMove && ay < this.tapMaxMove) {
+                this.onTap && this.onTap();
+                return;
+            }
+
+            // Horizontal swipe => navigate
+            if (ax > ay && ax > this.threshold) {
+                if (this.deltaX < 0) this.onNext && this.onNext();
+                else this.onPrev && this.onPrev();
+            }
+        }
+    }
+
+    // Bind gallery cards (click + keyboard)
+    function bindGalleryEvents() {
+        if (window.__mwGalleryBound) return; // guard
+        const cards = document.querySelectorAll('.js-video-card');
+        cards.forEach(card => {
+            const index = parseInt(card.getAttribute('data-index'), 10) || 0;
+            card.addEventListener('click', () => openModal(index));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(index);
+                }
+            });
+        });
+        window.__mwGalleryBound = true;
+    }
+
+    function createShuffledArray() {
+        shuffledIndices = [...Array(videos.length).keys()];
+        for (let i = shuffledIndices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
+        }
+        shuffledPosition = shuffledIndices.indexOf(currentVideoIndex);
+    }
+
+    function showControls() {
+        const controls = document.getElementById('modalControls');
+        const closeBtn = document.getElementById('modalClose');
+        const prevBtn = document.getElementById('modalPrev');
+        const nextBtn = document.getElementById('modalNext');
+        const swipeIndicator = document.getElementById('swipeIndicator');
+
+        controls.classList.remove('hide');
+        closeBtn.classList.remove('hide');
+        
+        swipeIndicator.classList.remove('hide');
+        
+        prevBtn.classList.remove('hide');
+        nextBtn.classList.remove('hide');
+
+        controlsVisible = true;
+
+        // Auto-hide controls after 3 seconds
+        clearTimeout(controlsTimeout);
+        controlsTimeout = setTimeout(hideControls, 3000);
+    }
+
+    function hideControls() {
+        const controls = document.getElementById('modalControls');
+        const closeBtn = document.getElementById('modalClose');
+        const prevBtn = document.getElementById('modalPrev');
+        const nextBtn = document.getElementById('modalNext');
+        const swipeIndicator = document.getElementById('swipeIndicator');
+
+        controls.classList.add('hide');
+        closeBtn.classList.add('hide');
+        prevBtn.classList.add('hide');
+        nextBtn.classList.add('hide');
+        swipeIndicator.classList.add('hide');
+
+        controlsVisible = false;
+        clearTimeout(controlsTimeout);
+    }
+
+    function toggleControls(event) {
+        // Prevent event bubbling only for mobile devices
+        if (event) {
+            event.stopPropagation();
+            event.preventDefault();
+        }
+        
+        if (controlsVisible) {
+            hideControls();
+        } else {
+            showControls();
+        }
+    }
+
+    function openModal(index) {
+        currentVideoIndex = index;
+        const modal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        
+        modalVideo.src = videos[index].url;
+        modal.classList.add('active');
+        
+        // Stop body scrolling
+        document.body.style.overflow = 'hidden';
+
+        // Show controls initially, then hide after 3 seconds
+        showControls();
+
+        // Update shuffle position if shuffle is active
+        if (isShuffleMode && shuffledIndices.length > 0) {
+            shuffledPosition = shuffledIndices.indexOf(currentVideoIndex);
+        }
+
+        // Full PIP disable
+        modalVideo.disablePictureInPicture = true;
+        modalVideo.setAttribute('disablePictureInPicture', '');
+        
+        // Additional PIP protection
+        modalVideo.addEventListener('loadedmetadata', function() {
+            this.disablePictureInPicture = true;
+        });
+
+        // Initialize mobile gesture controller
+        if (window.__mwMobileVC) { try { window.__mwMobileVC.destroy(); } catch(e){} }
+        window.__mwMobileVC = new MobileVideoController(modal, modalVideo, {
+            onNext: nextVideo,
+            onPrev: prevVideo,
+            onClose: closeModal,
+            onTap: () => toggleControls()
+        });
+        showLoadingSpinner();
+        modalVideo.addEventListener('loadeddata', hideLoadingSpinner, { once: true });
+        modalVideo.addEventListener('error', hideLoadingSpinner, { once: true });
+        // Minimal debug marker (can be removed later)
+        window.__mwVCReady = true;
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('videoModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+
+        hideLoadingSpinner();
+        // Cleanup video
+        const modalVideo = document.getElementById('modalVideo');
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+        hideControls();
+        
+        // Restore body scrolling
+        document.body.style.overflow = 'auto';
+
+        // Destroy gesture controller to avoid leaks / duplicate handlers
+        if (window.__mwMobileVC) {
+            try { window.__mwMobileVC.destroy(); } catch(e){}
+            window.__mwMobileVC = null;
+        }
+    }
+
+    function showLoadingSpinner() {
+        const spinner = document.getElementById('modalLoading');
+        if (spinner) {
+            spinner.classList.add('show');
+        }
+    }
+
+    function hideLoadingSpinner() {
+        const spinner = document.getElementById('modalLoading');
+        if (spinner) {
+            spinner.classList.remove('show');
+        }
+    }
+
+    function nextVideo() {
+        if (isShuffleMode) {
+            shuffledPosition = (shuffledPosition + 1) % shuffledIndices.length;
+            currentVideoIndex = shuffledIndices[shuffledPosition];
+        } else {
+            currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+        }
+        
+        const modalVideo = document.getElementById('modalVideo');
+        showLoadingSpinner();
+        modalVideo.src = videos[currentVideoIndex].url;
+        modalVideo.disablePictureInPicture = true;
+        modalVideo.addEventListener('loadeddata', hideLoadingSpinner, { once: true });
+        modalVideo.addEventListener('error', hideLoadingSpinner, { once: true });
+        showControls();
+    }
+
+    function prevVideo() {
+        if (isShuffleMode) {
+            shuffledPosition = (shuffledPosition - 1 + shuffledIndices.length) % shuffledIndices.length;
+            currentVideoIndex = shuffledIndices[shuffledPosition];
+        } else {
+            currentVideoIndex = (currentVideoIndex - 1 + videos.length) % videos.length;
+        }
+        
+        const modalVideo = document.getElementById('modalVideo');
+        showLoadingSpinner();
+        modalVideo.src = videos[currentVideoIndex].url;
+        modalVideo.disablePictureInPicture = true;
+        modalVideo.addEventListener('loadeddata', hideLoadingSpinner, { once: true });
+        modalVideo.addEventListener('error', hideLoadingSpinner, { once: true });
+        showControls();
+    }
+
+    function toggleRepeat() {
+        isRepeatMode = !isRepeatMode;
+        const repeatBtn = document.getElementById('repeatBtn');
+        
+        if (isRepeatMode) {
+            repeatBtn.classList.add('active');
+        } else {
+            repeatBtn.classList.remove('active');
+        }
+
+        const modalVideo = document.getElementById('modalVideo');
+        modalVideo.loop = isRepeatMode;
+        showControls();
+    }
+
+    function toggleShuffle() {
+        isShuffleMode = !isShuffleMode;
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        
+        if (isShuffleMode) {
+            shuffleBtn.classList.add('active');
+            createShuffledArray();
+        } else {
+            shuffleBtn.classList.remove('active');
+        }
+        showControls();
+    }
+
+    // Handle video end event
+    document.getElementById('modalVideo').addEventListener('ended', function() {
+        if (!isRepeatMode) {
+            nextVideo();
+        }
+    });
+
+    // Keyboard controls
+    if (!window.__mwKeyBound) {
+    document.addEventListener('keydown', function(e) {
+        const modal = document.getElementById('videoModal');
+        if (modal.classList.contains('active')) {
+            switch(e.key) {
+                case 'Escape':
+                    closeModal();
+                    break;
+                case 'ArrowLeft':
+                    prevVideo();
+                    break;
+                case 'ArrowRight':
+                    nextVideo();
+                    break;
+                case 'r':
+                case 'R':
+                    toggleRepeat();
+                    break;
+                case 's':
+                case 'S':
+                    toggleShuffle();
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    toggleControls();
+                    break;
+            }
+        }
+    });
+    window.__mwKeyBound = true;
+    }
+
+    // Close modal when clicking outside video (desktop only)
+    document.getElementById('videoModal').addEventListener('click', function(e) {
+        if (e.target === this && window.innerWidth > 768) {
+            closeModal();
+        }
+    });
+
+    // Mouse movement to show controls on desktop
+    if (window.innerWidth > 768) {
+        document.getElementById('videoModal').addEventListener('mousemove', function() {
+            if (document.getElementById('videoModal').classList.contains('active')) {
+                showControls();
+            }
+        });
+    }
+
+    // Hide controls when video starts playing on mobile
+    document.getElementById('modalVideo').addEventListener('play', function() {
+        if (window.innerWidth <= 768) {
+            setTimeout(hideControls, 1000);
+        }
+    });
+
+    // Prevent context menu on long press (mobile)
+    const modal = document.getElementById('videoModal');
+    modal.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // Update mobile status on window resize
+    window.addEventListener('resize', function() {
+        const prev = document.getElementById('modalPrev');
+        const next = document.getElementById('modalNext');
+        if (!prev || !next) return;
+        if (window.innerWidth <= 768) {
+            prev.style.display = 'none';
+            next.style.display = 'none';
+        } else {
+            prev.style.display = 'block';
+            next.style.display = 'block';
+        }
+    });
+
+    // Disable PIP for all videos on the page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Build videos array from DOM cards to avoid template JS encoding issues
+        videos = Array.from(document.querySelectorAll('.js-video-card')).map(card => ({
+            url: card.dataset.url || '',
+            title: card.dataset.title || '',
+            description: card.dataset.description || ''
+        }));
+        // Add additional styles for full PIP hiding
+        const style = document.createElement('style');
+        style.textContent = `
+            video::-webkit-media-controls-picture-in-picture-button {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+                width: 0 !important;
+                height: 0 !important;
+                pointer-events: none !important;
+            }
+            video::-moz-media-controls-picture-in-picture-button {
+                display: none !important;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Отключаем PIP для всех видео на странице
+        const allVideos = document.querySelectorAll('video');
+        allVideos.forEach(video => {
+            video.disablePictureInPicture = true;
+            video.setAttribute('disablePictureInPicture', '');
+            video.removeAttribute('pip');
+        });
+
+        // Observer for new video elements
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'childList') {
+                    const addedNodes = Array.from(mutation.addedNodes);
+                    addedNodes.forEach(node => {
+                        if (node.tagName === 'VIDEO') {
+                            node.disablePictureInPicture = true;
+                            node.setAttribute('disablePictureInPicture', '');
+                            node.removeAttribute('pip');
+                        }
+                        if (node.querySelectorAll) {
+                            const videos = node.querySelectorAll('video');
+                            videos.forEach(video => {
+                                video.disablePictureInPicture = true;
+                                video.setAttribute('disablePictureInPicture', '');
+                                video.removeAttribute('pip');
+                            });
+                        }
+                    });
+                }
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        // Bind gallery interactions
+        bindGalleryEvents();
+    });
+</script>
+{% endblock %}
